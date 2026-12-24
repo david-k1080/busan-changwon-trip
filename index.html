@@ -381,6 +381,92 @@ button { cursor: pointer; }
   min-height: 30px;
   flex-shrink: 0;
 }
+.proof-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ribbon-edge);
+  background: var(--ribbon-bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  cursor: pointer;
+}
+.proof-btn:active { transform: scale(0.98); }
+.alert-row.is-clickable { cursor: pointer; }
+.alert-row.is-clickable:active { background: #F8ECEA; }
+.alert-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.alert-open-hint {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #8F2D29;
+  background: #F6E0DE;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 22, 18, 0.86);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  z-index: 120;
+}
+.lightbox.open { display: flex; }
+.lightbox-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 86vh;
+  background: var(--card);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.lightbox-close {
+  border: none;
+  background: var(--paper-2);
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lightbox-body {
+  overflow-y: auto;
+  background: #F7F2E8;
+  padding: 10px;
+  text-align: center;
+}
+.lightbox-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+}
 
 /* ===== Votes & Comments ===== */
 .vote-wrap {
@@ -688,10 +774,13 @@ button { cursor: pointer; }
       <span class="alert-badge">팩트체크 완료</span>
     </div>
     <div class="alert-list">
-      <div class="alert-row">
+      <div class="alert-row is-clickable" data-proof="res-hotel.jpg" data-proof-title="시티호텔 G&amp;G 예약 확정 (#1808928223)">
         <span class="alert-tag">🏨 숙소</span>
         <div class="alert-body">
-          <div class="alert-title">시티호텔 G&amp;G · 3인 추가요금 확인</div>
+          <div class="alert-title-row">
+            <span class="alert-title">시티호텔 G&amp;G · 3인 추가요금 확인</span>
+            <span class="alert-open-hint">캡처 ▸</span>
+          </div>
           <div class="alert-sub">아고다 #1808928223 현재 성인 2명 예약 상태</div>
         </div>
       </div>
@@ -850,6 +939,18 @@ button { cursor: pointer; }
 
 <div class="toast" id="toast">저장되었어요</div>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="예약 확인 사진">
+  <div class="lightbox-card">
+    <div class="lightbox-head">
+      <span id="lbTitle">예약 확인 사진</span>
+      <button class="lightbox-close" id="lbClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lbImg" src="" alt="예약 확인 스크린샷">
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   const STORE_KEY = 'bc26_zine_v2';
@@ -873,9 +974,11 @@ button { cursor: pointer; }
       title: '초량 신발원 외전 만두 포장 (선택 · 부산역 앞)', place: '부산역 5번 출구 도보 1분 · 동구 대영로243번길 64',
       note: '※ 휴게소가 아니라 부산역 앞 초량 차이나타운 노포(1951년) 포장 전용 별관! 부산 도착 후 선택 코스. 토요일 정상영업(외전 10~21시/본관 11~20:45). 네이버 미리주문 추천: 고기만두(4,800)·새우만두(6,500)·군만두(5,500).' },
     { id: 'd1-5', day: 1, start: '17:00', end: '17:30', status: 'confirmed', wx: '💨 -3°C · 바람 29km/h',
+      proof: 'res-hotel.jpg', proofTitle: '시티호텔 G&G 예약 확정 (#1808928223)',
       title: '시티호텔 G&G 체크인 (예약 확정)', place: '아고다 #1808928223 · SUNGMO YANG',
       note: '178,166원(결제예정) · 모던룸 1개 · 주차·커피&차·Wi-Fi · 연락처 010-6331-7719. ⚠️ 성인 2명으로 예약됨(3명 투숙 추가요금 확인 필수!) · 당일 취소/노쇼 100%.' },
     { id: 'd1-7', day: 1, start: '19:30', end: '21:30', status: 'confirmed', wx: '💨 -4°C · 바람 25km/h',
+      proof: 'res-tuna.jpg', proofTitle: '삿뽀로참치 서면본점 예약 확정 (12/26 19:30 · 3명)',
       title: '삿뽀로참치 서면본점 (3명 예약 확정!)', place: '부산진구 부전로20번길 42',
       note: '✅ 12/26(토) 오후 7:30 · 3명 예약 확정 (16:30~24:00, 0507-1357-2663, ★4.6). 삿뽀로모듬 29,000 / 뱃살모듬 38,000 / 참다랑어모듬 48,000 / 특선 69,000원. 숙성참치라 부드럽고 가성비 좋음!' },
     { id: 'd1-8', day: 1, start: '21:30', end: '23:30', status: 'recommended', wx: '🌙 -5°~-6°C · 맑음',
@@ -994,6 +1097,7 @@ button { cursor: pointer; }
           </div>
           ${it.place ? `<div class="c-place">📍 ${esc(it.place)}</div>` : ''}
           ${it.note ? `<p class="c-note">${esc(it.note)}</p>` : ''}
+          ${(() => { const def = DEFAULT_ITEMS.find(x => x.id === it.id); const pf = it.proof || (def && def.proof); const pt = it.proofTitle || (def && def.proofTitle) || it.title; return pf ? `<button class="proof-btn" type="button" data-proof="${esc(pf)}" data-proof-title="${esc(pt)}">🧾 예약 확인 캡처 보기 ▸</button>` : ''; })()}
           <div class="vote-wrap">
             <div class="vote-head">
               <span>동의 체크</span>
@@ -1176,6 +1280,25 @@ button { cursor: pointer; }
       history.replaceState(null, '', location.pathname);
       save(); renderAll(); toast('초기화 완료');
     });
+  });
+
+  const PROOF_MAP = {
+    'res-hotel.jpg': 'res-hotel.jpg',
+    'res-tuna.jpg': 'res-tuna.jpg'
+  };
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTitle = document.getElementById('lbTitle');
+  const closeLb = () => { lightbox.classList.remove('open'); lbImg.src = ''; };
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-proof]');
+    if (!btn) return;
+    const key = btn.getAttribute('data-proof');
+    lbTitle.textContent = btn.getAttribute('data-proof-title') || '예약 확인 사진';
+    lbImg.src = PROOF_MAP[key] || key;
+    lightbox.classList.add('open');
   });
 
   renderAll();
