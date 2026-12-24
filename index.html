@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>부산·창원 3인 여행 코스 · 보성·성모·은수</title>
+<meta property="og:title" content="부산·창원 3인 여행 코스 (12/26~28)">
+<meta property="og:description" content="보성 · 성모 · 은수의 겨울 로드트립 타임테이블 · 수정 · 동의 · 코멘트">
+<meta property="og:image" content="map.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF5EA;
+  --paper-2: #F3EBDA;
+  --card: #FFFDF8;
+  --ink: #3B2E26;
+  --ink-2: #6B594C;
+  --ink-3: #958274;
+  --line: #E3D6BE;
+  --line-dash: #CBB99B;
+  --ribbon-bg: #F4E2BE;
+  --ribbon-edge: #D6BA84;
+  --rose: #D96B68;
+  --rose-soft: #FBE6E4;
+  --gold: #C99133;
+  --gold-soft: #FAF0D7;
+  --sea: #5089A0;
+  --sea-soft: #E3F0F4;
+  --sage: #638B69;
+  --sage-soft: #E6F0E7;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --font-serif: 'Gowun Batang', 'Hahmlet', Georgia, serif;
+  --font-hand: 'Gaegu', 'Gowun Batang', cursive;
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(rgba(180, 145, 95, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(217, 107, 104, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px, 43px 43px;
+  background-position: 0 0, 14px 19px;
+}
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: calc(108px + var(--safe-bottom));
+}
+
+/* ===== Hero Watercolor Map ===== */
+.hero-map-box {
+  position: relative;
+  width: 100%;
+  background: var(--paper);
+  overflow: hidden;
+}
+.hero-map-box img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+.hero-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 76px;
+  background: linear-gradient(to bottom, rgba(250,245,234,0), var(--paper));
+  pointer-events: none;
+}
+
+.intro-bar {
+  padding: 4px 18px 14px;
+  text-align: center;
+}
+.intro-sub {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* ===== Summary Ratio Card ===== */
+.summary-card {
+  margin: 6px 16px 14px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(107, 89, 76, 0.06);
+}
+.sum-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sum-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+.sum-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+.ratio-track {
+  height: 11px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  background: var(--paper-2);
+}
+.ratio-seg { height: 100%; border-radius: 999px; transition: width .25s ease; }
+.legend {
+  margin-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.leg-item { display: inline-flex; align-items: center; gap: 5px; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ===== Budget Card ===== */
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.b-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed var(--line);
+}
+.b-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.b-name { color: var(--ink-2); }
+.b-name small { color: var(--ink-3); font-size: 11px; margin-left: 4px; }
+.b-val { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.b-total {
+  margin-top: 9px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6B470D;
+  flex-wrap: wrap;
+}
+.driver-toggle {
+  margin-top: 8px;
+  width: 100%;
+  border: 1px dashed var(--line-dash);
+  background: var(--paper);
+  color: var(--ink-2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.driver-toggle.on {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  border-style: solid;
+  color: #9E3330;
+}
+
+/* ===== Sticky Filter & Action Bar ===== */
+.sticky-tools {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(250, 245, 234, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  min-width: 0;
+  flex: 1;
+}
+.f-chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.f-chip.active {
+  background: var(--ink);
+  color: var(--card);
+  border-color: var(--ink);
+}
+.share-mini {
+  border: 1px solid var(--rose);
+  background: var(--rose-soft);
+  color: #A93F3C;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ===== Day Ribbon Banner ===== */
+.day-block {
+  padding: 22px 16px 6px;
+}
+.ribbon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 22px;
+  background: var(--ribbon-bg);
+  border: 1.5px solid var(--ribbon-edge);
+  border-radius: 10px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(190, 155, 95, 0.25);
+}
+.ribbon::before, .ribbon::after {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  opacity: 0.7;
+}
+.day-meta {
+  margin-top: 7px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.day-add-inline {
+  margin-top: 6px;
+  border: 1px dashed var(--line-dash);
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ===== Vertical Storybook Timeline ===== */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 52px 20px minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.tl-time {
+  text-align: right;
+  padding-top: 12px;
+}
+.t-start {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.t-dur {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.tl-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tl-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -14px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--line-dash) 0 5px, transparent 5px 10px);
+}
+.tl-item:last-child .tl-rail::before { bottom: 55%; }
+.tl-dot {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dot-c, var(--sea));
+  border: 2.5px solid var(--card);
+  box-shadow: 0 0 0 1.5px var(--dot-c, var(--sea));
+}
+.tl-item.is-rec .tl-dot {
+  background: var(--paper);
+}
+
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 14px;
+  box-shadow: 0 3px 10px rgba(107, 89, 76, 0.05);
+  min-width: 0;
+}
+.tl-item.is-rec .card {
+  border-style: dashed;
+  background: #FFFBF2;
+}
+.tl-item.is-tbd .card {
+  border-color: var(--gold);
+  background: #FFFDF5;
+}
+
+.c-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.c-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.tag-confirmed { background: var(--ink); color: #FFFDF8; }
+.tag-recommended { background: var(--sage-soft); color: var(--sage); }
+.tag-tbd { background: var(--gold-soft); color: #8A5E14; }
+.tag-cat { color: var(--ink-2); background: var(--paper-2); }
+.tag-wx { color: #366478; background: var(--sea-soft); font-weight: 700; }
+
+.c-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.c-place {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.c-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.btn-edit {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 34px;
+  flex-shrink: 0;
+}
+
+/* ===== Votes (보성 · 성모 · 은수) ===== */
+.vote-wrap {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+}
+.vote-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.agree-pill {
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.agree-pill.all { background: var(--sage-soft); color: var(--sage); }
+
+.vote-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.v-btn {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  transition: transform .1s ease;
+}
+.v-btn:active { transform: scale(0.96); }
+.v-btn small { font-size: 10px; font-weight: 600; margin-top: 2px; opacity: 0.9; }
+.v-btn.ok { background: var(--sage-soft); color: #2D5A35; border-color: #B4D2B8; }
+.v-btn.hold { background: var(--gold-soft); color: #8A5E14; border-color: #E8CF93; }
+.v-btn.no { background: var(--rose-soft); color: #9E3330; border-color: #EAB6B4; }
+
+/* ===== Comments ===== */
+.cmt-toggle {
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--sea);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 2px;
+  min-height: 32px;
+}
+.cmt-box {
+  margin-top: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cmt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.cmt-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.cmt-who { font-weight: 800; margin-right: 4px; }
+.cmt-ts { font-size: 10.5px; color: var(--ink-3); margin-left: 4px; }
+.cmt-del { border: 0; background: transparent; color: var(--ink-3); font-size: 12px; min-width: 26px; min-height: 26px; }
+.cmt-authors { display: flex; gap: 5px; }
+.a-pick {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.a-pick.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.cmt-input-row { display: flex; gap: 6px; }
+.cmt-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.cmt-send {
+  min-height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--rose);
+  color: #FFFDF8;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 14px;
+}
+
+/* ===== Footer Note ===== */
+.footer-note {
+  margin: 22px 16px 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-align: center;
+}
+.footer-btns {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.foot-btn {
+  border: 1px solid var(--line-dash);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* ===== FAB ===== */
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(18px + var(--safe-bottom));
+  z-index: 40;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--rose);
+  color: #FFFDF8;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(169, 63, 60, 0.3);
+}
+
+/* ===== Modal ===== */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(59, 46, 38, 0.45);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.backdrop.open { display: flex; }
+@media (min-width: 640px) {
+  .backdrop { align-items: center; padding: 20px; }
+}
+.sheet {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 22px 22px 0 0;
+  padding: 18px 16px calc(22px + var(--safe-bottom));
+}
+@media (min-width: 640px) {
+  .sheet { border-radius: 18px; }
+}
+.sheet h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+}
+.f-grid { display: flex; flex-direction: column; gap: 10px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fld label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-bottom: 4px;
+}
+.fld input, .fld select, .fld textarea {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 14px;
+}
+.fld textarea { min-height: 76px; resize: vertical; }
+.m-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+.btn-save {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 14px;
+  font-weight: 800;
+}
+.btn-cancel {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  font-weight: 700;
+}
+.btn-del {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #EAB6B4;
+  border-radius: 12px;
+  background: var(--rose-soft);
+  color: #9E3330;
+  font-weight: 800;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + var(--safe-bottom));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--ink);
+  color: var(--card);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .2s ease;
+  z-index: 95;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Illustrated Watercolor Travel Map -->
+  <div class="hero-map-box">
+    <img src="map.jpg" alt="부산·창원 3인 여행 수채화 코스 지도">
+    <div class="hero-fade"></div>
+  </div>
+
+  <div class="intro-bar">
+    <p class="intro-sub">
+      2026.12.26(토) — 12.28(월) · <strong>보성 · 성모 · 은수</strong><br>
+      아래로 스크롤하며 시간대별 코스를 확인하고, 동의·코멘트를 남겨 주세요.
+    </p>
+    <span class="scroll-hint">↓ 시간대별 타임테이블 내려보기</span>
+  </div>
+
+  <!-- Visual Time Ratio Summary -->
+  <section class="summary-card">
+    <div class="sum-head">
+      <span class="sum-title">전체 일정 시간 배분</span>
+      <span class="sum-badge" id="agreeSummary">전원 동의 0/0</span>
+    </div>
+    <div class="ratio-track" id="ratioBar"></div>
+    <div class="legend" id="ratioLegend"></div>
+  </section>
+
+  <!-- Estimated Budget Summary -->
+  <section class="summary-card" id="budgetCard">
+    <div class="sum-head">
+      <span class="sum-title">예상 경비 (2박 3일 · 3인 추정)</span>
+      <span class="sum-badge" style="background:var(--gold-soft); color:#8A5E14;">실제+추정</span>
+    </div>
+    <div class="budget-list">
+      <div class="b-row"><span class="b-name">1박 부산 숙소<small>시티호텔 G&amp;G 확정</small></span><span class="b-val">178,166원</span></div>
+      <div class="b-row"><span class="b-name">2박 창원 숙소<small>미정 추정</small></span><span class="b-val">약 120,000원</span></div>
+      <div class="b-row"><span class="b-name">주유비<small>왕복 ~900km · 연비13 · 추풍령가</small></span><span class="b-val">약 121,000원</span></div>
+      <div class="b-row"><span class="b-name">통행료<small>왕복 추정</small></span><span class="b-val">약 45,000원</span></div>
+      <div class="b-row"><span class="b-name">식비·술자리·휴게소<small>3명·참치회·어시장 포함</small></span><span class="b-val">약 540,000원</span></div>
+    </div>
+    <div class="b-total" id="budgetTotal"></div>
+    <button type="button" class="driver-toggle" id="btnDriverPerk">🚗 은수 단독 운전 배려: 주유·통행료 보성·성모 분담 보기</button>
+  </section>
+
+  <!-- Sticky Filter + Share Bar -->
+  <div class="sticky-tools">
+    <div class="filters" id="filterBar">
+      <button class="f-chip active" data-f="all">전체</button>
+      <button class="f-chip" data-f="confirmed">확정</button>
+      <button class="f-chip" data-f="recommended">추천</button>
+      <button class="f-chip" data-f="tbd">논의</button>
+    </div>
+    <button class="share-mini" id="btnShareLink">🔗 공유 링크</button>
+  </div>
+
+  <!-- Vertical Timeline Days -->
+  <main id="main"></main>
+
+  <div class="footer-note">
+    수정한 일정·투표·코멘트는 이 기기에 자동 저장됩니다.<br>
+    다른 친구에게 넘길 때는 <strong>🔗 공유 링크</strong>를 눌러 카톡에 붙여 넣으면 그대로 이어서 볼 수 있어요!
+    <div class="footer-btns">
+      <button class="foot-btn" id="btnCopySummary">텍스트 요약 복사</button>
+      <button class="foot-btn" id="btnReset">초기 일정으로 복원</button>
+    </div>
+    <div style="margin-top:10px; font-size:11px; color:var(--ink-3);">
+      날씨 출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" style="color:inherit;">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" style="color:inherit;">AirKorea · 한국환경공단</a> (12/25 08:14 기준 예보)
+    </div>
+  </div>
+</div>
+
+<button class="fab" id="btnAdd">+ 일정 추가</button>
+
+<!-- Edit / Add Sheet -->
+<div class="backdrop" id="editModal">
+  <div class="sheet">
+    <h2 id="modalTitle">일정 수정</h2>
+    <div class="f-grid">
+      <div class="two">
+        <div class="fld">
+          <label for="fDay">날짜</label>
+          <select id="fDay">
+            <option value="1">1일차 (12/26 토 · 부산)</option>
+            <option value="2">2일차 (12/27 일 · 진해·마산)</option>
+            <option value="3">3일차 (12/28 월 · 대구·서울)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="fStatus">상태</label>
+          <select id="fStatus">
+            <option value="confirmed">확정</option>
+            <option value="recommended">추천</option>
+            <option value="tbd">논의·미정</option>
+          </select>
+        </div>
+      </div>
+      <div class="two">
+        <div class="fld">
+          <label for="fStart">시작</label>
+          <input id="fStart" type="time">
+        </div>
+        <div class="fld">
+          <label for="fEnd">종료</label>
+          <input id="fEnd" type="time">
+        </div>
+      </div>
+      <div class="fld">
+        <label for="fCat">분류</label>
+        <select id="fCat">
+          <option value="move">이동 (바다 블루)</option>
+          <option value="food">식사·술자리 (동백 레드)</option>
+          <option value="meet">카페·만남·구경 (골드)</option>
+          <option value="rest">숙소·휴식 (세이지 그린)</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="fTitle">일정 제목</label>
+        <input id="fTitle" type="text" placeholder="예: 이재모피자 본점">
+      </div>
+      <div class="fld">
+        <label for="fPlace">장소</label>
+        <input id="fPlace" type="text" placeholder="예: 부산 서면 · 진해 장천동">
+      </div>
+      <div class="fld">
+        <label for="fNote">메모</label>
+        <textarea id="fNote" placeholder="영업시간, 주차, 후보 정보 등"></textarea>
+      </div>
+    </div>
+    <div class="m-actions">
+      <button class="btn-del" id="btnDelete" style="display:none;">삭제</button>
+      <button class="btn-cancel" id="btnCancel">취소</button>
+      <button class="btn-save" id="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Sheet -->
+<div class="backdrop" id="confirmModal">
+  <div class="sheet">
+    <h2 id="cTitle">확인</h2>
+    <p id="cDesc" style="margin:0 0 14px; font-size:14px; color:var(--ink-2); line-height:1.5;"></p>
+    <div class="m-actions">
+      <button class="btn-cancel" id="cNo">취소</button>
+      <button class="btn-del" id="cYes">진행</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">저장되었어요</div>
+
+<script>
+(() => {
+  const STORE_KEY = 'bc26_watercolor_state_v1';
+  const MEMBERS = ['보성', '성모', '은수'];
+  const MEMBER_COLORS = ['#5089A0', '#D96B68', '#638B69'];
+
+  const DAYS = [
+    { id: 1, label: '1일차 : 서울 → 부산 서면', meta: '12/26(토) · 부산 -6°/-1°C · 강풍(31km/h) · 미세먼지 좋음' },
+    { id: 2, label: '2일차 : 부산 → 진해·마산', meta: '12/27(일) · 부산 -6°/2°C · 창원 -7°/2°C · 대체로 맑음' },
+    { id: 3, label: '3일차 : 대구 → 서울', meta: '12/28(월) · 대구 -2°/6°C · 낮 12~14시 약한 비(6~8%)' },
+  ];
+
+  const CAT = {
+    move: { label: '이동', color: '#5089A0' },
+    food: { label: '식사·술', color: '#D96B68' },
+    meet: { label: '카페·만남', color: '#C99133' },
+    rest: { label: '숙소·휴식', color: '#638B69' },
+  };
+
+  const DEFAULT_ITEMS = [
+    { id: 'd1-1', day: 1, start: '10:00', end: '10:15', status: 'confirmed', cat: 'meet',
+      wx: '이수역 집결 · 은수 차 탑승',
+      title: '이수역 13·14번 출구 집결', place: '이수역 (4·7호선)',
+      note: '이수역에서 만나 은수 차(자차 단독 운전)로 출발! 보성(마들역 7호선) · 성모(용산 4호선) · 은수(일산고 출발). 동작대로 → 서초IC 진입.' },
+    { id: 'd1-2', day: 1, start: '10:15', end: '12:00', status: 'confirmed', cat: 'move',
+      wx: '경부선 하행 · 1시간 45분',
+      title: '서울 → 금강휴게소 이동', place: '경부고속도로',
+      note: '은수 단독 운전이라 2시간마다 휴식! (중간에 천안호두휴게소에서 호두과자 픽업도 추천)' },
+    { id: 'd1-rest', day: 1, start: '12:00', end: '12:35', status: 'recommended', cat: 'food',
+      wx: '리버뷰 휴식 타임',
+      title: '금강휴게소(부산방향) · 리버뷰 휴식', place: '충북 옥천 · 금강 전망 명소',
+      note: '금강 내려다보는 전국 손꼽히는 뷰 휴게소! 대표: 도리뱅뱅정식(15,000원) · 소고기국밥(10,000원). 은수 스트레칭·커피 타임!' },
+    { id: 'd1-2b', day: 1, start: '12:35', end: '15:00', status: 'confirmed', cat: 'move',
+      wx: '주유 추천: 추풍령(부산)',
+      title: '금강휴게소 → 부산 이동', place: '경부고속도로 약 2시간 25분',
+      note: '주유 필요하면 추풍령(부산)휴게소 추천 (경부선 최저가권 1,748~1,756원 수준).' },
+    { id: 'd1-3', day: 1, start: '15:00', end: '16:00', status: 'confirmed', cat: 'food',
+      wx: '💨 -1°C · 바람 31km/h',
+      title: '국밥 (부산 첫 끼)', place: '서면 · 동구 후보',
+      note: '포항돼지국밥(서면 24시간, ★4.2) · 60년전통 할매국밥(동구, 19:00 마감, 수육백반 1만원) · 태화육개장.' },
+    { id: 'd1-4', day: 1, start: '16:00', end: '16:50', status: 'recommended', cat: 'meet',
+      wx: '💨 -2°C · 바람 30km/h',
+      title: '초량 신발원 만두 포장', place: '동구 대영로243번길 64 (외전)',
+      note: '✅ 토요일 정상영업(외전 10~21시/본관 11~20:45, 화요일 휴무). 본관 대기 길어 옆 별관 「신발원 외전」 네이버 미리주문 포장 추천! 리뷰 찐픽: 고기만두(4,800)·새우만두(6,500)·군만두(5,500).' },
+    { id: 'd1-5', day: 1, start: '17:00', end: '17:30', status: 'confirmed', cat: 'rest',
+      wx: '💨 -3°C · 바람 29km/h',
+      title: '시티호텔 G&G 체크인', place: '부산 서면 · 예약 #1808928223',
+      note: '아고다 모던룸 178,166원. 타워주차 가능 (17시 이전 주차 시 1만 원 추가).' },
+    { id: 'd1-6', day: 1, start: '17:30', end: '19:00', status: 'recommended', cat: 'rest',
+      wx: '💨 -4°C · 바람 27km/h',
+      title: '숙소 휴식 & 정비', place: '시티호텔 G&G',
+      note: '장거리 운전한 은수 피로 풀고 저녁 한잔 전 컨디션 회복.' },
+    { id: 'd1-7', day: 1, start: '19:00', end: '21:30', status: 'confirmed', cat: 'food',
+      wx: '💨 -4°C · 바람 26km/h',
+      title: '참치회 (1차 저녁·술자리)', place: '서면 인근 참치전문점',
+      note: '연말 토요일이라 룸/좌석 미리 예약 추천!' },
+    { id: 'd1-8', day: 1, start: '21:30', end: '23:30', status: 'recommended', cat: 'food',
+      wx: '🌙 -5°~-6°C · 맑음',
+      title: '2차 노포 한잔 or 호텔 만두 파티', place: '서면 · 남포 · 자갈치',
+      note: '수복센타(남포, 01:00) · 백화양곱창(자갈치, 24:00) 또는 서면 포차. 한파(-6°C)라 실내 위주!' },
+
+    { id: 'd2-1', day: 2, start: '09:30', end: '10:30', status: 'recommended', cat: 'food',
+      wx: '☀️ -4°C · 맑음',
+      title: '아침 해장 & 모닝 커피', place: '서면 인근',
+      note: '포항돼지국밥(24시). ※ 할매국밥·평산옥·태화육개장은 일요일 휴무라 피하기.' },
+    { id: 'd2-2', day: 2, start: '10:30', end: '12:00', status: 'tbd', cat: 'food',
+      wx: '☀️ -2°C · 맑음',
+      title: '🚨 이재모피자 (일요일 휴무 주의!)', place: '부산역점 · 전포점 모두 일요일 휴무',
+      note: '⚠️ 팩트체크: 부산역점·전포점 모두 매주 일요일 정기휴무 & 원격줄서기 불가(현장 웨이팅만)! 12/26(토)로 옮기거나 일요일 영업 브런치/국밥으로 교체 추천. (서면중앙점이 좌석 2배)' },
+    { id: 'd2-3', day: 2, start: '12:00', end: '12:20', status: 'confirmed', cat: 'rest',
+      wx: '☀️ -1°C · 맑음',
+      title: '시티호텔 G&G 체크아웃', place: '부산 서면',
+      note: '정시 12:00 체크아웃. 피자 전 짐 먼저 차에 실어두면 편해요.' },
+    { id: 'd2-4', day: 2, start: '12:20', end: '13:30', status: 'confirmed', cat: 'move',
+      wx: '☀️ 창원 -2°C · 맑음',
+      title: '부산 → 진해 이동', place: '약 50분~1시간',
+      note: '서면 → 진해 카페 경자 → 마산 어시장 순서라 한 줄 동선!' },
+    { id: 'd2-5', day: 2, start: '13:30', end: '15:00', status: 'confirmed', cat: 'meet',
+      wx: '☀️ 창원 0°~1°C · 맑음',
+      title: '카페 경자 (배우 박진영 어머님 카페)', place: '창원시 진해구 충장로 665',
+      note: '✅ 팩트체크(네이버 4.61/388건): 화~토 10~22시 · 일요일 13:00~22:00(L.O 21:30) · 월 휴무. 시그니처: 경자라떼·율무크림밀크·흑임자 바스크 치즈케이크. 주차: 옆 공터 3대 또는 풍호동 공영주차장(도보 2분). (리뷰상 복층이라 소리 울림 약간 있음)' },
+    { id: 'd2-6', day: 2, start: '15:00', end: '16:30', status: 'recommended', cat: 'move',
+      wx: '⛅ 창원 1°C · 바람 약함',
+      title: '진해 → 마산 이동 (해안 드라이브)', place: '귀산동 삼귀해안도로 경유 가능',
+      note: '낮 최고 2°C·바람 잦아듦. 가볍게 바다 보며 이동.' },
+    { id: 'd2-7', day: 2, start: '16:30', end: '19:30', status: 'confirmed', cat: 'food',
+      wx: '☀️ 창원 1°~0°C · 맑음',
+      title: '마산 어시장 (해산물·저녁)', place: '창원 마산합포구 어시장',
+      note: '✅ 일요일 정상영업: 신포장어(연중무휴 11:30~24:00 · 무료주차 · 바다뷰 · 장어/꼼장어·해물라면 강추) · 광포복집(일 06:30~21:00, 브레이크 15~16시 · 밀복국 14,000원). ⚠️ 생스쿠바횟집은 매주 일요일 정기휴무!' },
+    { id: 'd2-8', day: 2, start: '19:30', end: '22:00', status: 'recommended', cat: 'food',
+      wx: '🌙 창원 -1°C · 맑음',
+      title: '창원 상남동 2차 & 숙소', place: '상남분수광장 일대',
+      note: '주목(요리주점, 새벽 3~4시) · 락볼링장. 숙소 미정이면 상남동 도보권 추천.' },
+
+    { id: 'd3-1', day: 3, start: '09:00', end: '09:30', status: 'confirmed', cat: 'rest',
+      wx: '☀️ 창원 -2°~7°C · 맑음',
+      title: '창원 체크아웃 & 출발', place: '창원',
+      note: '월요일 출근 정체 피해서 9시 출발 추천.' },
+    { id: 'd3-2', day: 3, start: '09:30', end: '11:00', status: 'confirmed', cat: 'move',
+      wx: '☁️ 대구 1°C · 구름 많음',
+      title: '창원 → 대구 이동', place: '약 1시간 30분',
+      note: '올라오는 길 대구 경유.' },
+    { id: 'd3-3', day: 3, start: '11:00', end: '12:30', status: 'tbd', cat: 'food',
+      wx: '🌦 대구 3°~4°C · 비 6%',
+      title: '대구 아점?', place: '동성로 · 서문시장 · 앞산',
+      note: '경유 여부·메뉴 동의 필요! 오전 영업하는 칼국수·따로국밥·찜갈비·브런치 추천. (12시 전후 약한 빗방울 가능)' },
+    { id: 'd3-4', day: 3, start: '12:30', end: '13:30', status: 'recommended', cat: 'meet',
+      wx: '🌦 대구 5°C · 비 8%',
+      title: '대구 카페 & 잠깐 산책', place: '김광석길 / 근대골목',
+      note: '오후 운전 전 커피 테이크아웃 + 다리 풀기.' },
+    { id: 'd3-5', day: 3, start: '13:30', end: '15:30', status: 'confirmed', cat: 'move',
+      wx: '☁️ 대구 6°C · 비 8%',
+      title: '대구 → 안성휴게소 이동', place: '경부고속도로 약 2시간',
+      note: '은수 단독 운전 복귀길! 중간에 추풍령(서울)휴게소(얼큰칼제비 9,000원·통등심돈가스)도 들를 수 있어요.' },
+    { id: 'd3-rest', day: 3, start: '15:30', end: '16:00', status: 'recommended', cat: 'food',
+      wx: '귀경길 휴식 타임',
+      title: '안성휴게소(서울방향) · 마지막 휴식', place: '안성 / 죽전휴게소 선택 가능',
+      note: '안성(서울): 한우국밥(7,000원) · 죽전(서울): 용인 성산한돈 뼈해장국(11,000원). 서울 진입 전 은수 휴식·커피!' },
+    { id: 'd3-5b', day: 3, start: '16:00', end: '17:30', status: 'confirmed', cat: 'move',
+      wx: '퇴근 정체 전 도착 목표',
+      title: '휴게소 → 서울 진입·하차', place: '약 1시간~1시간 30분',
+      note: '이수역 또는 각자 편한 지점 하차. 월요일 퇴근 정체 전 도착 목표!' },
+    { id: 'd3-6', day: 3, start: '17:30', end: '18:00', status: 'recommended', cat: 'rest',
+      wx: '여행 마무리·정산',
+      title: '도착 & 3인 정산', place: '서울',
+      note: '은수 혼자 고생 많았으니까 주유비·통행료·숙소·식대 깔끔하게 정산!' },
+  ];
+
+  // State shape: { items, votes: {itemId: [v0,v1,v2]}, comments: {itemId: [{id,a,t,ts}]} }
+  function loadFromHash() {
+    try {
+      if (!location.hash.startsWith('#s=')) return null;
+      const raw = decodeURIComponent(escape(atob(location.hash.slice(3))));
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.items)) return parsed;
+    } catch {}
+    return null;
+  }
+
+  function loadState() {
+    const fromHash = loadFromHash();
+    if (fromHash) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(fromHash));
+      return fromHash;
+    }
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return { items: DEFAULT_ITEMS.map(x => ({ ...x })), votes: {}, comments: {} };
+  }
+
+  let state = loadState();
+  let filter = 'all';
+  let activeAuthor = 0;
+  let driverPerk = false;
+  const openCmts = new Set();
+
+  const BUDGET = {
+    hotel1: 178166,
+    hotel2: 120000,
+    fuel: 121000,
+    toll: 45000,
+    food: 540000,
+  };
+  function renderBudget() {
+    const total = BUDGET.hotel1 + BUDGET.hotel2 + BUDGET.fuel + BUDGET.toll + BUDGET.food;
+    const shared = BUDGET.hotel1 + BUDGET.hotel2 + BUDGET.food;
+    const drive = BUDGET.fuel + BUDGET.toll;
+    const el = document.getElementById('budgetTotal');
+    const btn = document.getElementById('btnDriverPerk');
+    if (driverPerk) {
+      const eunsu = Math.round(shared / 3);
+      const other = Math.round(shared / 3 + drive / 2);
+      el.innerHTML = `<span>총 약 ${total.toLocaleString()}원</span><span>은수 약 ${eunsu.toLocaleString()}원 · 보성·성모 각 약 ${other.toLocaleString()}원</span>`;
+      btn.classList.add('on');
+      btn.textContent = '✓ 은수 배려 적용 중 (탭하면 균등 1/3 보기)';
+    } else {
+      const each = Math.round(total / 3);
+      el.innerHTML = `<span>총 약 ${total.toLocaleString()}원</span><span>1인당 약 ${each.toLocaleString()}원</span>`;
+      btn.classList.remove('on');
+      btn.textContent = '🚗 은수 단독 운전 배려: 주유·통행료 보성·성모 분담 보기';
+    }
+  }
+  let editId = null;
+  let confirmCb = null;
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function toMin(hhmm) {
+    const [h, m] = (hhmm || '00:00').split(':').map(Number);
+    return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
+  }
+  function dur(it) {
+    const d = toMin(it.end) - toMin(it.start);
+    return d > 0 ? d : 30;
+  }
+  function fmtDur(m) {
+    const h = Math.floor(m / 60), r = m % 60;
+    if (h && r) return `${h}시간 ${r}분`;
+    if (h) return `${h}시간`;
+    return `${r}분`;
+  }
+  function esc(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 1900);
+  }
+
+  function render() {
+    // Summary bar
+    const totals = { move: 0, food: 0, meet: 0, rest: 0 };
+    let totalM = 0, allAgree = 0;
+    for (const it of state.items) {
+      const d = dur(it);
+      totals[it.cat] = (totals[it.cat] || 0) + d;
+      totalM += d;
+      const vs = state.votes[it.id] || [null, null, null];
+      if (vs[0] === 'ok' && vs[1] === 'ok' && vs[2] === 'ok') allAgree++;
+    }
+    document.getElementById('agreeSummary').textContent = `전원 동의 ${allAgree}/${state.items.length}`;
+    document.getElementById('ratioBar').innerHTML = Object.entries(CAT).map(([k, m]) => {
+      const p = totalM ? (totals[k] / totalM) * 100 : 0;
+      return p > 0 ? `<div class="ratio-seg" style="width:${p.toFixed(1)}%; background:${m.color}"></div>` : '';
+    }).join('');
+    document.getElementById('ratioLegend').innerHTML = Object.entries(CAT).map(([k, m]) => {
+      const p = totalM ? Math.round((totals[k] / totalM) * 100) : 0;
+      return `<span class="leg-item"><span class="leg-dot" style="background:${m.color}"></span>${m.label} ${fmtDur(totals[k])} (${p}%)</span>`;
+    }).join('');
+
+    // Days
+    document.getElementById('main').innerHTML = DAYS.map(day => {
+      let list = state.items.filter(x => Number(x.day) === day.id).sort((a,b) => toMin(a.start) - toMin(b.start));
+      if (filter !== 'all') list = list.filter(x => x.status === filter);
+
+      const rows = list.length ? list.map(it => {
+        const cm = CAT[it.cat] || CAT.meet;
+        const vs = state.votes[it.id] || [null, null, null];
+        const okCnt = vs.filter(v => v === 'ok').length;
+        const cmts = state.comments[it.id] || [];
+        const isOpen = openCmts.has(it.id);
+        const stCls = it.status === 'confirmed' ? 'tag-confirmed' : (it.status === 'recommended' ? 'tag-recommended' : 'tag-tbd');
+        const stTxt = it.status === 'confirmed' ? '확정' : (it.status === 'recommended' ? '추천' : '논의');
+        const rowCls = it.status === 'recommended' ? 'is-rec' : (it.status === 'tbd' ? 'is-tbd' : '');
+
+        return `
+        <div class="tl-item ${rowCls}" style="--dot-c:${cm.color}">
+          <div class="tl-time">
+            <div class="t-start">${esc(it.start)}</div>
+            <div class="t-dur">${fmtDur(dur(it))}</div>
+          </div>
+          <div class="tl-rail"><div class="tl-dot"></div></div>
+          <article class="card">
+            <div class="c-top">
+              <div style="min-width:0; flex:1;">
+                <div class="c-tags">
+                  <span class="tag ${stCls}">${stTxt}</span>
+                  <span class="tag tag-cat">${cm.label}</span>
+                  ${it.wx ? `<span class="tag tag-wx">${esc(it.wx)}</span>` : ''}
+                </div>
+                <h3 class="c-title">${esc(it.title)}</h3>
+              </div>
+              <button class="btn-edit" data-edit="${esc(it.id)}">수정</button>
+            </div>
+            ${it.place ? `<div class="c-place">📍 ${esc(it.place)}</div>` : ''}
+            ${it.note ? `<p class="c-note">${esc(it.note)}</p>` : ''}
+
+            <div class="vote-wrap">
+              <div class="vote-head">
+                <span>동의 체크 (탭해서 변경)</span>
+                <span class="agree-pill ${okCnt === 3 ? 'all' : ''}">${okCnt === 3 ? '3/3 전원 동의!' : `${okCnt}/3 동의`}</span>
+              </div>
+              <div class="vote-grid">
+                ${[0,1,2].map(i => {
+                  const v = vs[i];
+                  const cls = v === 'ok' ? 'ok' : (v === 'hold' ? 'hold' : (v === 'no' ? 'no' : ''));
+                  const txt = v === 'ok' ? '✓ 동의' : (v === 'hold' ? '? 보류' : (v === 'no' ? '✕ 패스' : '미응답'));
+                  return `<button class="v-btn ${cls}" data-vote="${esc(it.id)}" data-m="${i}">${MEMBERS[i]}<small>${txt}</small></button>`;
+                }).join('')}
+              </div>
+
+              <button class="cmt-toggle" data-toggle="${esc(it.id)}">💬 코멘트 ${cmts.length ? `(${cmts.length})` : '남기기'} ${isOpen ? '▲' : '▼'}</button>
+              ${isOpen ? `
+              <div class="cmt-box">
+                ${cmts.length ? cmts.map(c => `
+                  <div class="cmt-row">
+                    <div style="min-width:0; flex:1;">
+                      <span class="cmt-who" style="color:${MEMBER_COLORS[c.a]}">${MEMBERS[c.a]}</span>
+                      <span>${esc(c.t)}</span>
+                      <span class="cmt-ts">${esc(c.ts || '')}</span>
+                    </div>
+                    <button class="cmt-del" data-del-cmt="${esc(it.id)}" data-cid="${esc(c.id)}">✕</button>
+                  </div>
+                `).join('') : `<div style="font-size:12px; color:var(--ink-3);">첫 코멘트를 남겨 보세요!</div>`}
+                <div class="cmt-authors">
+                  ${[0,1,2].map(i => `<button type="button" class="a-pick ${activeAuthor === i ? 'active' : ''}" data-author="${i}">${MEMBERS[i]}</button>`).join('')}
+                </div>
+                <div class="cmt-input-row">
+                  <input class="cmt-input" type="text" placeholder="${MEMBERS[activeAuthor]}님 의견 입력..." data-input="${esc(it.id)}">
+                  <button type="button" class="cmt-send" data-send="${esc(it.id)}">등록</button>
+                </div>
+              </div>` : ''}
+            </div>
+          </article>
+        </div>`;
+      }).join('') : `<div style="text-align:center; padding:18px; border:1px dashed var(--line); border-radius:12px; font-size:13px; color:var(--ink-3);">이 필터에 해당하는 일정이 없어요.</div>`;
+
+      return `
+      <section class="day-block">
+        <div class="ribbon-wrap">
+          <div class="ribbon">${day.label}</div>
+          <div class="day-meta">${day.meta}</div>
+          <button class="day-add-inline" data-add-day="${day.id}">+ 이 날 일정 추가</button>
+        </div>
+        <div class="timeline">${rows}</div>
+      </section>`;
+    }).join('');
+  }
+
+  document.getElementById('filterBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll('.f-chip').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+
+  document.getElementById('main').addEventListener('click', e => {
+    const vb = e.target.closest('[data-vote]');
+    if (vb) {
+      const id = vb.dataset.vote, m = Number(vb.dataset.m);
+      const cur = state.votes[id] || [null, null, null];
+      const next = cur[m] === null ? 'ok' : (cur[m] === 'ok' ? 'hold' : (cur[m] === 'hold' ? 'no' : null));
+      cur[m] = next;
+      state.votes[id] = cur;
+      save(); render(); return;
+    }
+    const eb = e.target.closest('[data-edit]');
+    if (eb) { openEdit(eb.dataset.edit); return; }
+    const ab = e.target.closest('[data-add-day]');
+    if (ab) { openEdit(null, Number(ab.dataset.addDay)); return; }
+    const tb = e.target.closest('[data-toggle]');
+    if (tb) {
+      const id = tb.dataset.toggle;
+      openCmts.has(id) ? openCmts.delete(id) : openCmts.add(id);
+      render(); return;
+    }
+    const au = e.target.closest('[data-author]');
+    if (au) { activeAuthor = Number(au.dataset.author); render(); return; }
+    const sb = e.target.closest('[data-send]');
+    if (sb) {
+      const id = sb.dataset.send;
+      const inp = document.querySelector(`[data-input="${CSS.escape(id)}"]`);
+      const text = (inp?.value || '').trim();
+      if (!text) return;
+      const d = new Date();
+      const ts = `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      state.comments[id] = state.comments[id] || [];
+      state.comments[id].push({ id: Date.now().toString(36), a: activeAuthor, t: text, ts });
+      save(); render(); toast('코멘트가 등록됐어요'); return;
+    }
+    const db = e.target.closest('[data-del-cmt]');
+    if (db) {
+      const id = db.dataset.delCmt, cid = db.dataset.cid;
+      state.comments[id] = (state.comments[id] || []).filter(c => c.id !== cid);
+      save(); render(); toast('코멘트를 지웠어요');
+    }
+  });
+
+  document.getElementById('main').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('[data-input]')) {
+      document.querySelector(`[data-send="${CSS.escape(e.target.dataset.input)}"]`)?.click();
+    }
+  });
+
+  const editModal = document.getElementById('editModal');
+  function openEdit(id, defDay = 1) {
+    editId = id;
+    const isNew = !id;
+    document.getElementById('modalTitle').textContent = isNew ? '새 일정 추가' : '일정 수정';
+    document.getElementById('btnDelete').style.display = isNew ? 'none' : 'inline-block';
+    if (isNew) {
+      document.getElementById('fDay').value = String(defDay);
+      document.getElementById('fStatus').value = 'recommended';
+      document.getElementById('fStart').value = '15:00';
+      document.getElementById('fEnd').value = '16:00';
+      document.getElementById('fCat').value = 'meet';
+      document.getElementById('fTitle').value = '';
+      document.getElementById('fPlace').value = '';
+      document.getElementById('fNote').value = '';
+    } else {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('fDay').value = String(it.day);
+      document.getElementById('fStatus').value = it.status;
+      document.getElementById('fStart').value = it.start;
+      document.getElementById('fEnd').value = it.end;
+      document.getElementById('fCat').value = it.cat;
+      document.getElementById('fTitle').value = it.title;
+      document.getElementById('fPlace').value = it.place || '';
+      document.getElementById('fNote').value = it.note || '';
+    }
+    editModal.classList.add('open');
+  }
+  const closeEdit = () => editModal.classList.remove('open');
+  document.getElementById('btnAdd').addEventListener('click', () => openEdit(null, 1));
+  document.getElementById('btnCancel').addEventListener('click', closeEdit);
+  editModal.addEventListener('click', e => { if (e.target === editModal) closeEdit(); });
+
+  document.getElementById('btnSave').addEventListener('click', () => {
+    const title = document.getElementById('fTitle').value.trim();
+    if (!title) { toast('일정 제목을 입력해 주세요'); return; }
+    const start = document.getElementById('fStart').value || '10:00';
+    const end = document.getElementById('fEnd').value || '11:00';
+    const obj = {
+      id: editId || ('u_' + Date.now().toString(36)),
+      day: Number(document.getElementById('fDay').value),
+      status: document.getElementById('fStatus').value,
+      start,
+      end: toMin(end) > toMin(start) ? end : `${String(Math.min(23, Math.floor((toMin(start)+60)/60))).padStart(2,'0')}:${String((toMin(start)+60)%60).padStart(2,'0')}`,
+      cat: document.getElementById('fCat').value,
+      title,
+      place: document.getElementById('fPlace').value.trim(),
+      note: document.getElementById('fNote').value.trim(),
+    };
+    const idx = state.items.findIndex(x => x.id === obj.id);
+    if (idx >= 0) state.items[idx] = obj;
+    else state.items.push(obj);
+    save(); closeEdit(); render(); toast(editId ? '일정 수정 완료!' : '새 일정 추가 완료!');
+  });
+
+  document.getElementById('btnDelete').addEventListener('click', () => {
+    if (!editId) return;
+    openConfirm('일정 삭제', '이 일정을 타임테이블에서 지울까요?', () => {
+      state.items = state.items.filter(x => x.id !== editId);
+      save(); closeEdit(); render(); toast('일정을 삭제했어요');
+    });
+  });
+
+  function openConfirm(t, d, fn) {
+    document.getElementById('cTitle').textContent = t;
+    document.getElementById('cDesc').textContent = d;
+    confirmCb = fn;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+  document.getElementById('cNo').addEventListener('click', () => document.getElementById('confirmModal').classList.remove('open'));
+  document.getElementById('cYes').addEventListener('click', () => {
+    document.getElementById('confirmModal').classList.remove('open');
+    if (confirmCb) confirmCb();
+  });
+
+  // Share link (encodes edits + votes + comments right into URL hash!)
+  document.getElementById('btnShareLink').addEventListener('click', async () => {
+    try {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const url = `${location.origin}${location.pathname}#s=${encoded}`;
+      if (navigator.clipboard) await navigator.clipboard.writeText(url);
+      history.replaceState(null, '', '#s=' + encoded);
+      toast('공유 링크 복사 완료! 카톡에 붙여 넣으세요');
+    } catch {
+      toast('링크 복사에 실패했어요');
+    }
+  });
+
+  document.getElementById('btnCopySummary').addEventListener('click', async () => {
+    const lines = ['[부산·창원 3인 여행 (12/26~28) · 보성·성모·은수]'];
+    for (const d of DAYS) {
+      lines.push(`\n■ ${d.label}`);
+      state.items.filter(x => Number(x.day) === d.id).sort((a,b) => toMin(a.start)-toMin(b.start)).forEach(it => {
+        const vs = state.votes[it.id] || [null, null, null];
+        const ok = vs.filter(v => v === 'ok').length;
+        lines.push(`- ${it.start} ${it.title} (${ok}/3 동의)`);
+      });
+    }
+    try {
+      if (navigator.clipboard) await navigator.clipboard.writeText(lines.join('\n'));
+      toast('텍스트 요약 복사 완료!');
+    } catch {
+      toast('복사 실패');
+    }
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    openConfirm('초기 일정 복원', '수정한 일정·투표·코멘트를 모두 초기화할까요?', () => {
+      state = { items: DEFAULT_ITEMS.map(x => ({ ...x })), votes: {}, comments: {} };
+      history.replaceState(null, '', location.pathname);
+      save(); render(); toast('초기 일정으로 되돌렸어요');
+    });
+  });
+
+  document.getElementById('btnDriverPerk').addEventListener('click', () => {
+    driverPerk = !driverPerk;
+    renderBudget();
+  });
+
+  renderBudget();
+  render();
+})();
+</script>
+</body>
+</html>
