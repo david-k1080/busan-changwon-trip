@@ -7,11 +7,21 @@
 <meta property="og:title" content="부산·창원 3인 여행 코스 (12/26~28)">
 <meta property="og:description" content="보성 · 성모 · 은수의 겨울 로드트립 수채화 일러스트 가이드">
 <meta property="og:image" content="map.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
-<link href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" rel="stylesheet">
 <style>
+@font-face {
+  font-family: 'BMJUA';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/BMJUA.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BMHANNAAir';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_air@1.0/BMHANNAAir.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --paper: #FAF5EA;
   --paper-2: #F3EBDA;
@@ -32,11 +42,11 @@
   --sage: #638B69;
   --sage-soft: #E6F0E7;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --font-serif: 'MaruBuriSemiBold', 'MaruBuri', 'Noto Serif KR', Georgia, serif;
-  --font-sans: 'SUIT Variable', 'SUIT', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-serif: 'BMJUA', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'BMHANNAAir', 'BMJUA', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; word-break: keep-all; overflow-wrap: break-word; }
 
 html, body {
   margin: 0;
@@ -144,25 +154,33 @@ button { cursor: pointer; }
 }
 .drawer-btn {
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   border: 1.5px solid var(--ribbon-edge);
   background: var(--ribbon-bg);
   color: var(--ink);
   border-radius: 14px;
   font-family: var(--font-serif);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 400;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 0 16px;
   box-shadow: 0 3px 0 rgba(190, 155, 95, 0.22);
 }
+.drawer-btn > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .drawer-btn .d-meta {
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 400;
   color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .drawer-panel {
   width: 100%;
@@ -556,8 +574,8 @@ button { cursor: pointer; }
   </section>
   <div class="drawer-bar">
     <button class="drawer-btn" data-drawer="1">
-      <span>1일차 상세 · 팩트체크 · 투표/코멘트</span>
-      <span class="d-meta" id="meta-1">열기 ▼</span>
+      <span>1일차 상세 · 투표/코멘트</span>
+      <span class="d-meta" id="meta-1">열기 ▾</span>
     </button>
     <div class="drawer-panel" id="panel-1"></div>
   </div>
@@ -570,8 +588,8 @@ button { cursor: pointer; }
   </section>
   <div class="drawer-bar">
     <button class="drawer-btn" data-drawer="2">
-      <span>2일차 상세 · 팩트체크 · 투표/코멘트</span>
-      <span class="d-meta" id="meta-2">열기 ▼</span>
+      <span>2일차 상세 · 투표/코멘트</span>
+      <span class="d-meta" id="meta-2">열기 ▾</span>
     </button>
     <div class="drawer-panel" id="panel-2"></div>
   </div>
@@ -584,8 +602,8 @@ button { cursor: pointer; }
   </section>
   <div class="drawer-bar">
     <button class="drawer-btn" data-drawer="3">
-      <span>3일차 상세 · 팩트체크 · 투표/코멘트</span>
-      <span class="d-meta" id="meta-3">열기 ▼</span>
+      <span>3일차 상세 · 투표/코멘트</span>
+      <span class="d-meta" id="meta-3">열기 ▾</span>
     </button>
     <div class="drawer-panel" id="panel-3"></div>
   </div>
@@ -803,7 +821,7 @@ button { cursor: pointer; }
       const vs = state.votes[it.id] || [];
       return vs[0] === 'ok' && vs[1] === 'ok' && vs[2] === 'ok';
     }).length;
-    meta.textContent = openDrawers.has(day) ? `접기 ▲` : `동의 ${okAll}/${list.length} · 열기 ▼`;
+    meta.textContent = openDrawers.has(day) ? `접기 ▴` : `${okAll}/${list.length} 동의 ▾`;
     panel.classList.toggle('open', openDrawers.has(day));
     if (!openDrawers.has(day)) return;
 
