@@ -467,6 +467,66 @@ button { cursor: pointer; }
   display: block;
   margin: 0 auto;
 }
+/* ===== Cafe Kyungja Polaroid Feature Strip ===== */
+.cafe-card {
+  margin: 8px 16px 12px;
+  padding: 13px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 rgba(190, 155, 95, 0.16);
+}
+.cafe-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cafe-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink);
+}
+.cafe-badge {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #6B594C;
+  background: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cafe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.polaroid {
+  background: #FFF;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 6px 8px;
+  box-shadow: 0 3px 8px rgba(59, 46, 38, 0.08);
+  cursor: pointer;
+  text-align: center;
+  transition: transform .12s ease;
+}
+.polaroid:active { transform: scale(0.97); }
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.polaroid span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
 
 /* ===== Votes & Comments ===== */
 .vote-wrap {
@@ -815,12 +875,28 @@ button { cursor: pointer; }
     <div class="drawer-panel" id="panel-1"></div>
   </div>
 
-  <!-- Day 2 Poster + Collapsible Interactive Drawer -->
+  <!-- Day 2 Poster + Cafe Kyungja Special + Collapsible Interactive Drawer -->
   <section class="poster-section" id="day2">
     <div class="poster-fade-top"></div>
     <img class="poster-img" src="day2.jpg" alt="2일차 부산에서 진해 마산 수채화 여행 코스">
     <div class="poster-fade-bot"></div>
   </section>
+  <div class="cafe-card">
+    <div class="cafe-head">
+      <span class="cafe-title">☕ 카페 경자 · 배우 박진영</span>
+      <span class="cafe-badge">누르면 크게 보기</span>
+    </div>
+    <div class="cafe-grid">
+      <button class="polaroid" type="button" data-proof="jinyoung-photo.jpg" data-proof-title="배우 박진영 (카페 경자 대표)">
+        <img src="jinyoung-photo.jpg" alt="배우 박진영 사진">
+        <span>배우 박진영</span>
+      </button>
+      <button class="polaroid" type="button" data-proof="jinyoung-sign.jpg" data-proof-title="보성♡ 박진영 친필 사인">
+        <img src="jinyoung-sign.jpg" alt="보성 하트 박진영 친필 사인">
+        <span>보성♡ 친필 사인</span>
+      </button>
+    </div>
+  </div>
   <div class="drawer-bar">
     <button class="drawer-btn" data-drawer="2">
       <span>2일차 상세 · 투표/코멘트</span>
@@ -1284,7 +1360,9 @@ button { cursor: pointer; }
 
   const PROOF_MAP = {
     'res-hotel.jpg': 'res-hotel.jpg',
-    'res-tuna.jpg': 'res-tuna.jpg'
+    'res-tuna.jpg': 'res-tuna.jpg',
+    'jinyoung-photo.jpg': 'jinyoung-photo.jpg',
+    'jinyoung-sign.jpg': 'jinyoung-sign.jpg'
   };
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
