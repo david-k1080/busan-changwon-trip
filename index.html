@@ -851,11 +851,14 @@ button { cursor: pointer; }
           <div class="alert-sub">이재모피자 일 휴무 · 서면 동천로 49 (10~23시)</div>
         </div>
       </div>
-      <div class="alert-row">
+      <div class="alert-row is-clickable" data-proof="res-jindong.jpg" data-proof-title="진동수산횟집 명함 · 12/27(일) 18:00 예약 확정">
         <span class="alert-tag">🐟 저녁</span>
         <div class="alert-body">
-          <div class="alert-title">마산 어시장 · 신포장어 · 광포복집</div>
-          <div class="alert-sub">일요일 정상영업 (생스쿠바횟집 일요일 휴무)</div>
+          <div class="alert-title-row">
+            <span class="alert-title">진동수산횟집 · 18:00 예약 확정!</span>
+            <span class="alert-open-hint">명함 ▸</span>
+          </div>
+          <div class="alert-sub">마산합포구 어시장8길 68 · 055-224-2206 (장인어르신 예약)</div>
         </div>
       </div>
     </div>
@@ -1013,7 +1016,7 @@ button { cursor: pointer; }
 
 <script>
 (() => {
-  const STORE_KEY = 'bc26_zine_v3';
+  const STORE_KEY = 'bc26_zine_v4';
   const MEMBERS = ['보성', '성모', '은수'];
   const MEMBER_COLORS = ['#5089A0', '#D96B68', '#638B69'];
 
@@ -1060,12 +1063,13 @@ button { cursor: pointer; }
     { id: 'd2-6', day: 2, start: '15:00', end: '16:30', status: 'recommended', wx: '⛅ 창원 1°C · 바람 약함',
       title: '진해 → 마산 해안 드라이브', place: '귀산동 삼귀해안도로',
       note: '낮 최고 2°C·바람 잦아듦.' },
-    { id: 'd2-7', day: 2, start: '16:30', end: '19:30', status: 'confirmed', wx: '☀️ 창원 1°~0°C · 맑음',
-      title: '마산 어시장 (해산물·저녁)', place: '마산합포구 어시장',
-      note: '✅ 일요일 영업: 신포장어(연중무휴 11:30~24:00 · 무료주차 · 바다뷰) · 광포복집(일 06:30~21:00, 브레이크 15~16시). ⚠️ 생스쿠바횟집은 일요일 휴무!' },
-    { id: 'd2-invite', day: 2, start: '19:30', end: '22:00', status: 'confirmed', wx: '🌙 창원 -1°C · 맑음',
+    { id: 'd2-7', day: 2, start: '18:00', end: '20:00', status: 'confirmed', wx: '☀️ 창원 1°~0°C · 맑음',
+      proof: 'res-jindong.jpg', proofTitle: '진동수산횟집 명함 (12/27 18:00 예약 확정)',
+      title: '진동수산횟집 (18:00 예약 확정!)', place: '창원시 마산합포구 어시장8길 68 (남성동 221-24)',
+      note: '✅ 성모 장인어르신께서 12/27(일) 18:00 예약 완료! 대표 최정희 · 055-224-2206 / 010-2513-8967 · 010-2191-2514 (kg 포장판매 · 단체연회석 완비).' },
+    { id: 'd2-invite', day: 2, start: '20:00', end: '22:00', status: 'confirmed', wx: '🌙 창원 -1°C · 맑음',
       title: '성모 장인어르신 댁 방문 · 인사', place: '창원',
-      note: '초대해 주셔서 인사드리러 방문! (준비한 선물 챙기기 — 12/25 18:00 알림 예약됨)' },
+      note: '식사 후 인사드리러 방문! (준비한 선물 챙기기 — 12/25 18:00 알림 예약됨)' },
     { id: 'd2-8', day: 2, start: '22:00', end: '23:30', status: 'recommended', wx: '🌙 창원 -1°C · 맑음',
       title: '창원 상남동 2차 & 장인어르신 펜션 숙박', place: '성모 장인어르신 펜션',
       note: '2박 창원 숙박은 성모 장인어르신 펜션 (비용 제외!). 2차 후보: 주목(새벽 3~4시) · 락볼링장.' },
@@ -1342,6 +1346,7 @@ button { cursor: pointer; }
   const PROOF_MAP = {
     'res-hotel.jpg': 'res-hotel.jpg',
     'res-tuna.jpg': 'res-tuna.jpg',
+    'res-jindong.jpg': 'res-jindong.jpg',
     'jinyoung-photo.jpg': 'jinyoung-photo.jpg',
     'jinyoung-sign.jpg': 'jinyoung-sign.jpg'
   };
