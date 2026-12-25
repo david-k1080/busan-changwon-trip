@@ -1313,14 +1313,34 @@ button { cursor: pointer; }
   document.getElementById('cNo').addEventListener('click', () => document.getElementById('confirmModal').classList.remove('open'));
   document.getElementById('cYes').addEventListener('click', () => { document.getElementById('confirmModal').classList.remove('open'); if (confirmCb) confirmCb(); });
 
+  const SHORT_HOME = 'https://is.gd/mmME3m';
   document.getElementById('btnShareLink').addEventListener('click', async () => {
+    const hasChanges = Object.keys(state.votes || {}).length > 0 || Object.keys(state.comments || {}).length > 0 || JSON.stringify(state.items) !== JSON.stringify(DEFAULT_ITEMS);
+    if (!hasChanges) {
+      try {
+        if (navigator.clipboard) await navigator.clipboard.writeText(SHORT_HOME);
+        toast('단축 URL 복사 완료! ' + SHORT_HOME);
+      } catch { toast(SHORT_HOME); }
+      return;
+    }
     try {
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-      const url = `${location.origin}${location.pathname}#s=${encoded}`;
-      if (navigator.clipboard) await navigator.clipboard.writeText(url);
+      const fullUrl = `${location.origin}${location.pathname}#s=${encoded}`;
       history.replaceState(null, '', '#s=' + encoded);
-      toast('공유 링크 복사 완료!');
-    } catch { toast('링크 복사 실패'); }
+      let outUrl = fullUrl;
+      if (fullUrl.length < 3500) {
+        try {
+          const r = await fetch('https://is.gd/create.php?format=simple&url=' + encodeURIComponent(fullUrl));
+          const t = (await r.text()).trim();
+          if (r.ok && /^https:\/\/is\.gd\//.test(t)) outUrl = t;
+        } catch {}
+      }
+      if (navigator.clipboard) await navigator.clipboard.writeText(outUrl);
+      toast(outUrl.startsWith('https://is.gd/') ? '단축 공유 링크 복사 완료!' : '공유 링크 복사 완료!');
+    } catch {
+      try { if (navigator.clipboard) await navigator.clipboard.writeText(SHORT_HOME); } catch {}
+      toast('기본 단축 URL 복사 완료!');
+    }
   });
 
   document.getElementById('btnCopySummary').addEventListener('click', async () => {
