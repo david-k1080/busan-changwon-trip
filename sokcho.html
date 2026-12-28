@@ -385,6 +385,149 @@ a { color: inherit; }
 .lightbox-close { border: none; background: var(--paper-2); color: var(--ink); width: 32px; height: 32px; border-radius: 999px; font-size: 16px; flex-shrink: 0; }
 .lightbox-body { overflow-y: auto; background: #F4EFE6; padding: 10px; text-align: center; }
 .lightbox-body img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+
+/* ===== Per-stop Mini Game Button & Modal ===== */
+.react-row { flex-wrap: wrap; }
+.react-btn.game { background: var(--sea-soft); border-color: #BCD5E2; color: var(--sea-deep); padding: 5px 10px; }
+.react-btn.game:active { transform: scale(1.06); background: #D6E8F1; }
+.game-sheet { padding-top: 16px; }
+.gm-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.gm-eyebrow { font-size: 11px; font-weight: 700; color: var(--sea); letter-spacing: .5px; margin-bottom: 3px; }
+.gm-title { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 17px; line-height: 1.3; color: var(--ink); }
+.gm-stop-sub { margin-top: 2px; font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
+.gm-close { flex-shrink: 0; border: 0; background: var(--paper-2); color: var(--ink); width: 32px; height: 32px; border-radius: 999px; font-size: 15px; font-weight: 800; }
+.gm-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 13px; padding: 4px; margin-bottom: 13px; }
+.gm-tab { border: 0; background: transparent; border-radius: 9px; padding: 6px 2px; font-size: 11px; font-weight: 800; color: var(--ink-2); line-height: 1.25; white-space: nowrap; }
+.gm-tab span { display: block; font-size: 16px; line-height: 1.2; margin-bottom: 1px; }
+.gm-tab.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(90, 70, 50, .14); }
+.gm-panel { min-height: 190px; }
+.gm-quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.gm-progress { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.gm-score { font-size: 11.5px; font-weight: 800; color: #8A5E14; background: var(--gold-soft); border: 1px solid #E8CF93; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.gm-q { font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: var(--ink); margin: 4px 0 11px; }
+.gm-opts { display: flex; flex-direction: column; gap: 7px; }
+.gm-opt { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 11px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.4; }
+.gm-opt-tag { flex-shrink: 0; width: 21px; height: 21px; border-radius: 50%; background: var(--paper-2); color: var(--ink-2); font-family: var(--font-serif); font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+.gm-opt.correct { background: var(--pine-soft); border-color: #9CC3A3; color: #27522F; }
+.gm-opt.correct .gm-opt-tag { background: var(--pine); color: #FFFDF9; }
+.gm-opt.wrong { background: var(--coral-soft); border-color: #EAB6A4; color: #9E3820; }
+.gm-opt.wrong .gm-opt-tag { background: var(--coral); color: #FFFDF9; }
+.gm-opt.dim { opacity: .5; }
+.gm-exp { margin-top: 11px; padding: 10px 12px; border-radius: 12px; background: var(--paper); border: 1px dashed var(--line-dash); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.gm-exp b.ok { color: #2D5A35; }
+.gm-exp b.no { color: #9E3820; }
+.gm-next { margin-top: 11px; width: 100%; min-height: 46px; border: 0; border-radius: 13px; background: var(--sea-deep); color: #FFFDF9; font-size: 14px; font-weight: 800; }
+.gm-next.alt { background: var(--ribbon-bg); border: 1.5px solid var(--ribbon-edge); color: var(--ink); }
+.gm-result { text-align: center; padding: 12px 6px 4px; }
+.gm-result-emoji { font-size: 44px; line-height: 1.1; }
+.gm-result-title { font-family: var(--font-serif); font-size: 19px; color: var(--ink); margin-top: 6px; }
+.gm-result-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; line-height: 1.5; }
+.tm-targets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.tm-pick { min-height: 42px; border: 1.5px solid var(--line); background: var(--paper); border-radius: 12px; font-family: var(--font-serif); font-size: 14px; color: var(--ink-2); }
+.tm-pick.active { background: var(--sea-soft); border-color: #A9C9D9; color: var(--sea-deep); }
+.tm-display { text-align: center; font-family: var(--font-serif); font-size: 46px; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); min-height: 58px; margin-top: 4px; }
+.tm-display.hidden-phase { font-size: 42px; letter-spacing: 2px; }
+.tm-hint { text-align: center; font-size: 12px; color: var(--ink-2); min-height: 18px; margin: 2px 0 10px; line-height: 1.4; }
+.tm-btn { width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: var(--coral); color: #FFFDF9; font-size: 16px; font-weight: 800; }
+.tm-btn.stop { background: var(--sea-deep); }
+.tm-btn.again { background: var(--ribbon-bg); border: 1.5px solid var(--ribbon-edge); color: var(--ink); }
+.tm-result-box { margin-top: 10px; padding: 11px 12px; border-radius: 13px; background: var(--paper); border: 1.5px solid var(--line); text-align: center; }
+.tm-rank { font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
+.tm-rank.legend { color: #A06A12; }
+.tm-rank.great { color: #2D5A35; }
+.tm-rank.close { color: #9C4624; }
+.tm-detail { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.tm-newbest { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 800; color: #8A5E14; background: var(--gold-soft); border: 1px solid #E8CF93; padding: 2px 8px; border-radius: 999px; }
+.tm-best { text-align: center; font-size: 11.5px; color: var(--ink-3); margin-top: 10px; line-height: 1.4; }
+.rps-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+.rps-who-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 6px 4px; font-size: 12px; font-weight: 800; }
+.rps-who-btn.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.rps-arena { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 6px 0 4px; text-align: center; }
+.rps-hand { font-size: 46px; line-height: 64px; height: 64px; }
+.rps-hand.reveal { animation: rpsPop .22s ease; }
+@keyframes rpsPop { 0% { transform: scale(.72); } 65% { transform: scale(1.14); } 100% { transform: scale(1); } }
+.rps-name { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.rps-vs { font-family: var(--font-serif); font-size: 13px; color: var(--ink-3); }
+.rps-result { text-align: center; font-family: var(--font-serif); font-size: 15px; color: var(--ink); min-height: 24px; margin: 2px 0 9px; line-height: 1.35; }
+.rps-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.rps-choice { border: 1.5px solid var(--line); background: var(--paper); border-radius: 14px; padding: 7px 2px 6px; font-size: 27px; line-height: 1.15; }
+.rps-choice span { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-2); margin-top: 1px; }
+.rps-choice:disabled { opacity: .5; }
+.rps-choice:active { transform: scale(.97); }
+.rps-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+.rps-stat { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; text-align: center; padding: 6px 2px 5px; font-size: 10.5px; color: var(--ink-3); line-height: 1.25; }
+.rps-stat b { display: block; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.rps-best { text-align: center; font-size: 11.5px; color: var(--ink-3); margin-top: 8px; }
+
+/* ===== Family Chess Duel ===== */
+.chess-lead { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.chess-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 13px; padding: 4px; margin-bottom: 10px; }
+.chess-mode { border: 0; background: transparent; border-radius: 9px; padding: 9px 3px; font-size: 12px; font-weight: 800; color: var(--ink-2); white-space: nowrap; line-height: 1.25; }
+.chess-mode.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(90, 70, 50, .14); }
+.chess-ai-panel, .chess-2p-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 9px; margin-bottom: 10px; }
+.chess-lvl-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.chess-tier-pill { font-family: var(--font-serif); font-size: 12px; color: var(--sea-deep); background: var(--sea-soft); border: 1px solid #BCD5E2; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.chess-tier-pill.t-mid { color: #2D5A35; background: var(--pine-soft); border-color: #B4D2B8; }
+.chess-tier-pill.t-high { color: #8A5E14; background: var(--gold-soft); border-color: #E8CF93; }
+.chess-tier-pill.t-master { color: #9E3820; background: var(--coral-soft); border-color: #EAB6A4; }
+.chess-range { width: 100%; min-width: 0; accent-color: var(--sea); height: 26px; }
+.chess-lvl-num { font-family: var(--font-serif); font-size: 13px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chess-tier-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+.chess-tier { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 10px; padding: 5px 1px 4px; font-size: 11.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.chess-tier small { display: block; font-size: 9.5px; font-weight: 600; color: var(--ink-3); }
+.chess-tier.active { background: var(--sea); border-color: var(--sea); color: #FFFDF9; }
+.chess-tier.active small { color: rgba(255, 253, 249, .85); }
+.chess-side-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.chess-side-lbl { font-size: 11.5px; font-weight: 800; color: var(--ink-3); white-space: nowrap; }
+.chess-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; flex: 1; min-width: 0; background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.chess-seg-btn { border: 0; background: transparent; border-radius: 8px; padding: 6px 2px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.chess-seg-btn.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(90, 70, 50, .14); }
+.chess-ai-record, .chess-family-record { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.45; background: var(--card); border: 1px dashed var(--line-dash); border-radius: 10px; padding: 6px 9px; }
+.chess-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chess-pair { font-size: 11.5px; font-weight: 800; color: var(--ink-3); min-width: 0; }
+.chess-pair select { display: block; width: 100%; min-width: 0; margin-top: 3px; border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 6px; font-size: 12.5px; font-weight: 700; background: #FFFEFC; color: var(--ink); }
+.chess-check-line { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink-2); line-height: 1.35; }
+.chess-check-line input { width: 17px; height: 17px; accent-color: var(--sea); flex-shrink: 0; }
+.chess-status { text-align: center; font-family: var(--font-serif); font-size: 14px; line-height: 1.35; padding: 8px 10px; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); color: var(--ink); margin-bottom: 9px; }
+.chess-status.is-check { background: var(--coral-soft); border-color: #E9B5A2; color: #9E3820; }
+.chess-status.is-thinking { background: var(--sea-soft); border-color: #BCD5E2; color: var(--sea-deep); }
+.chess-status.is-over { background: var(--gold-soft); border-color: #E8CF93; color: #7A5310; }
+.chess-board-wrap { position: relative; width: 100%; max-width: 326px; margin: 0 auto 8px; }
+@media (min-width: 560px) { .chess-board-wrap { max-width: 376px; } }
+.chess-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: 1fr; width: 100%; aspect-ratio: 1 / 1; border-radius: 11px; overflow: hidden; box-shadow: 0 3px 10px rgba(90, 60, 30, .22), 0 0 0 3px #8C6239; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.chess-sq { position: relative; border: 0; padding: 0; margin: 0; min-width: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background-color: #F2E4C9; cursor: pointer; overflow: hidden; }
+.chess-sq.dark { background-color: #B98D62; }
+.chess-sq.last { box-shadow: inset 0 0 0 100px rgba(244, 198, 76, .30); }
+.chess-sq.sel { box-shadow: inset 0 0 0 100px rgba(58, 107, 140, .42); }
+.chess-sq.move::after { content: ''; position: absolute; width: 27%; height: 27%; border-radius: 50%; background: rgba(47, 86, 58, .58); pointer-events: none; }
+.chess-sq.cap::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 3px solid rgba(217, 107, 67, .88); pointer-events: none; }
+.chess-sq.check::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(226, 62, 52, .80) 0%, rgba(226, 62, 52, .30) 58%, rgba(226, 62, 52, 0) 78%); pointer-events: none; }
+.chess-piece { width: 88%; height: 88%; display: block; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .22)); }
+.chess-coord { position: absolute; right: 2px; bottom: 0; font-size: 8px; line-height: 1.1; font-weight: 800; opacity: .55; pointer-events: none; font-family: var(--font-sans); }
+.chess-sq.dark .chess-coord { color: #FFF8EA; }
+.chess-sq:not(.dark) .chess-coord { color: #4A3524; }
+.chess-promo { position: absolute; inset: 0; z-index: 6; background: rgba(58, 47, 40, .55); border-radius: 11px; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.chess-promo[hidden] { display: none; }
+.chess-promo-card { width: 100%; max-width: 250px; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 11px 10px 10px; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.chess-promo-title { font-family: var(--font-serif); font-size: 13.5px; color: var(--ink); margin-bottom: 8px; }
+.chess-promo-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.chess-promo-btn { border: 1.5px solid var(--line); background: var(--paper); border-radius: 11px; padding: 5px 2px 4px; display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 10.5px; font-weight: 800; color: var(--ink-2); }
+.chess-promo-btn svg { width: 36px; height: 36px; display: block; }
+.chess-promo-btn:active { background: var(--ribbon-bg); }
+.chess-captured { margin: 2px 0 8px; display: flex; flex-direction: column; gap: 3px; }
+.chess-cap-row { display: flex; align-items: center; gap: 6px; min-height: 22px; }
+.chess-cap-lbl { flex-shrink: 0; width: 86px; font-size: 10.5px; font-weight: 800; color: var(--ink-3); line-height: 1.25; }
+.chess-cap-pieces { display: flex; flex-wrap: wrap; align-items: center; gap: 1px; min-height: 20px; }
+.chess-cap-pieces svg { width: 20px; height: 20px; display: block; }
+.chess-cap-empty { font-size: 11px; color: var(--ink-3); }
+.chess-history { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; font-size: 12px; line-height: 1.6; color: var(--ink-2); max-height: 86px; overflow-y: auto; font-variant-numeric: tabular-nums; margin-bottom: 9px; }
+.chess-history .h-num { color: var(--ink-3); font-weight: 700; }
+.chess-history .h-mv { font-weight: 800; color: var(--ink); }
+.chess-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.chess-btn { min-height: 42px; border-radius: 11px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-size: 12.5px; font-weight: 800; padding: 0 3px; white-space: nowrap; }
+.chess-btn.primary { background: var(--sea-deep); border-color: var(--sea-deep); color: #FFFDF9; }
+.chess-btn:disabled { opacity: .4; }
+.chess-note { margin: 9px 0 0; font-size: 11px; color: var(--ink-3); line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -399,6 +542,7 @@ a { color: inherit; }
       <a class="j-btn" href="#day3">3일차</a>
       <a class="j-btn" href="#hot">핫플</a>
       <a class="j-btn" href="#budget">예산·체크</a>
+      <a class="j-btn" href="#chess">♟ 체스</a>
     </div>
     <button class="share-mini" id="btnShareLink" type="button">🔗 공유</button>
   </nav>
@@ -771,6 +915,69 @@ a { color: inherit; }
     <div class="wish-list" id="wishList"></div>
   </section>
 
+  <!-- ============ FAMILY CHESS DUEL ============ -->
+  <section class="sheet-card" id="chess">
+    <div class="sum-head">
+      <span class="sum-title">♟️ 가족 체스 대결</span>
+      <span class="sum-badge badge-sea" id="chessBadge">초급 · Lv 3</span>
+    </div>
+    <p class="chess-lead">AI와는 <strong>초급·중급·고급·마스터 20단계</strong>로 대결하고, 가족 2인(보성·아라·온유)은 한 기기로 번갈아 둘 수 있어요.</p>
+    <div class="chess-modes" role="tablist" aria-label="체스 모드">
+      <button class="chess-mode active" type="button" data-chess-mode="ai">🤖 AI 대결 (20단계)</button>
+      <button class="chess-mode" type="button" data-chess-mode="2p">👥 가족 2인 대결</button>
+    </div>
+    <div class="chess-ai-panel" id="chessAiPanel">
+      <div class="chess-lvl-row">
+        <span class="chess-tier-pill" id="chessTierPill">초급</span>
+        <input class="chess-range" id="chessLevel" type="range" min="1" max="20" step="1" value="3" aria-label="AI 레벨">
+        <span class="chess-lvl-num" id="chessLvlNum">Lv 3</span>
+      </div>
+      <div class="chess-tier-row" id="chessTierRow">
+        <button type="button" class="chess-tier" data-chess-tier="3">초급<small>1–5</small></button>
+        <button type="button" class="chess-tier" data-chess-tier="8">중급<small>6–10</small></button>
+        <button type="button" class="chess-tier" data-chess-tier="13">고급<small>11–15</small></button>
+        <button type="button" class="chess-tier" data-chess-tier="18">마스터<small>16–20</small></button>
+      </div>
+      <div class="chess-side-row">
+        <span class="chess-side-lbl">내 기물</span>
+        <div class="chess-seg" role="group" aria-label="내 기물 색">
+          <button type="button" class="chess-seg-btn active" data-chess-side="w">⚪ 백 (선수)</button>
+          <button type="button" class="chess-seg-btn" data-chess-side="b">⚫ 흑 (후수)</button>
+        </div>
+      </div>
+      <div class="chess-ai-record" id="chessAiRecord">🤖 AI 전적: 🏆 0승 · 😅 0패 · 🤝 0무</div>
+    </div>
+    <div class="chess-2p-panel" id="chess2pPanel" style="display:none;">
+      <div class="chess-pair-row">
+        <label class="chess-pair">⚪ 백<select id="chessWhitePlayer"></select></label>
+        <label class="chess-pair">⚫ 흑<select id="chessBlackPlayer"></select></label>
+      </div>
+      <label class="chess-check-line"><input type="checkbox" id="chessFlipTurn"> 차례가 바뀔 때마다 보드 돌리기</label>
+      <div class="chess-family-record" id="chessFamilyRecord"></div>
+    </div>
+    <div class="chess-status" id="chessStatus">⚪ 백 차례</div>
+    <div class="chess-board-wrap" id="chessBoardWrap">
+      <div class="chess-board" id="chessBoard" aria-label="체스 보드"></div>
+      <div class="chess-promo" id="chessPromo" hidden>
+        <div class="chess-promo-card">
+          <div class="chess-promo-title">승격할 기물 선택</div>
+          <div class="chess-promo-btns" id="chessPromoBtns"></div>
+        </div>
+      </div>
+    </div>
+    <div class="chess-captured">
+      <div class="chess-cap-row"><span class="chess-cap-lbl">백이 잡은 기물</span><span class="chess-cap-pieces" id="chessCapByW"></span></div>
+      <div class="chess-cap-row"><span class="chess-cap-lbl">흑이 잡은 기물</span><span class="chess-cap-pieces" id="chessCapByB"></span></div>
+    </div>
+    <div class="chess-history" id="chessHistory">아직 둔 수가 없어요. 백(⚪)부터 시작!</div>
+    <div class="chess-actions">
+      <button type="button" class="chess-btn" id="chessUndo">↩️ 무르기</button>
+      <button type="button" class="chess-btn primary" id="chessNew">🔄 새 게임</button>
+      <button type="button" class="chess-btn" id="chessFlip">🔃 보드 뒤집기</button>
+    </div>
+    <p class="chess-note">💡 기물을 누르면 움직일 수 있는 칸에 점이 떠요. 승격(폰이 끝줄 도착)은 Q/R/B/N 중 고르면 돼요.</p>
+  </section>
+
   <!-- Footer -->
   <div class="footer-note">
     수정한 일정·투표·코멘트·체크는 이 기기에 자동 저장돼요. <strong>🔗 공유</strong> 버튼으로 현재 페이지 주소를 복사해 가족에게 보내세요.
@@ -835,6 +1042,28 @@ a { color: inherit; }
 </div>
 
 <div class="toast" id="toast">저장되었어요</div>
+
+<!-- Per-stop Mini Game Modal -->
+<div class="backdrop" id="gameModal" role="dialog" aria-modal="true" aria-label="일정 퀴즈·게임">
+  <div class="sheet game-sheet">
+    <div class="gm-top">
+      <div style="min-width:0;">
+        <div class="gm-eyebrow">🎮 이 일정의 미니 게임</div>
+        <h2 class="gm-title" id="gmStopTitle">일정</h2>
+        <div class="gm-stop-sub" id="gmStopSub"></div>
+      </div>
+      <button class="gm-close" id="gmClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="gm-tabs" role="tablist" aria-label="미니 게임 종류">
+      <button class="gm-tab active" type="button" data-gm-tab="quiz"><span>🧠</span>맞춤 퀴즈</button>
+      <button class="gm-tab" type="button" data-gm-tab="timer"><span>⏱️</span>시간 멈추기</button>
+      <button class="gm-tab" type="button" data-gm-tab="rps"><span>✊✌️✋</span>가위바위보</button>
+    </div>
+    <div class="gm-panel" id="gmPanelQuiz"></div>
+    <div class="gm-panel" id="gmPanelTimer" style="display:none;"></div>
+    <div class="gm-panel" id="gmPanelRps" style="display:none;"></div>
+  </div>
+</div>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="확인 사진 보기">
@@ -1156,7 +1385,7 @@ a { color: inherit; }
           ${it.note ? `<p class="c-note">${esc(it.note)}</p>` : ''}
           ${(() => { const ru = reviewLinkFor(it); return ru ? `<a class="rev-link" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">★ 리뷰·지도 ↗</a>` : ''; })()}
           ${proofs.map(p => `<button class="proof-btn" type="button" data-proof="${esc(p.img)}" data-proof-title="${esc(p.title)}">${esc(p.label || '🧾 확인 캡처 보기 ▸')}</button>`).join('')}
-          ${(() => { const lk = state.likes[it.id] || { up: 0, down: 0 }; return `<div class="react-row"><button class="react-btn up" type="button" data-like="${esc(it.id)}" data-dir="up">👍 좋아요 <b>${lk.up || 0}</b></button><button class="react-btn down" type="button" data-like="${esc(it.id)}" data-dir="down">👎 싫어요 <b>${lk.down || 0}</b></button></div>`; })()}
+          ${(() => { const lk = state.likes[it.id] || { up: 0, down: 0 }; return `<div class="react-row"><button class="react-btn up" type="button" data-like="${esc(it.id)}" data-dir="up">👍 좋아요 <b>${lk.up || 0}</b></button><button class="react-btn down" type="button" data-like="${esc(it.id)}" data-dir="down">👎 싫어요 <b>${lk.down || 0}</b></button><button class="react-btn game" type="button" data-game="${esc(it.id)}" data-game-title="${esc(it.title)}" data-game-place="${esc(it.place || '')}">🎮 퀴즈·게임</button></div>`; })()}
           <div class="vote-wrap">
             <div class="vote-head">
               <span>우리 가족 동의 체크</span>
@@ -1650,5 +1879,6 @@ a { color: inherit; }
   renderAll();
 })();
 </script>
+<script src="sokcho-games.js"></script>
 </body>
 </html>
