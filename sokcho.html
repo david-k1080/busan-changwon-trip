@@ -6,7 +6,7 @@
 <title>2027 속초 겨울 가족 여행 · 보성·아라·온유</title>
 <meta property="og:title" content="2027 속초 겨울 가족 여행 (1/7~1/9 · 2박 3일)">
 <meta property="og:description" content="보성 · 아라 · 온유의 겨울 수채화 그림책 여행 플래너 — 르컬렉티브 속초중앙 2박 3일">
-<meta property="og:image" content="images/map.jpg">
+<meta property="og:image" content="sokcho-map.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A6B8C'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23FBF7F0'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
 <style>
 @font-face {
@@ -383,7 +383,7 @@ a { color: inherit; }
   <!-- Overview Map -->
   <section class="poster-section" id="overview">
     <div class="poster-wrap map-wrap">
-      <img class="poster-img" src="images/map.jpg" alt="속초 겨울 여행 수채화 지도 — 설악산, 청초호, 르컬렉티브 속초중앙, 속초아이, 속초중앙시장, 아바이마을 갯배, 승진호 홍게, 동해">
+      <img class="poster-img" src="sokcho-map.jpg" alt="속초 겨울 여행 수채화 지도 — 설악산, 청초호, 르컬렉티브 속초중앙, 속초아이, 속초중앙시장, 아바이마을 갯배, 승진호 홍게, 동해">
       <div class="poster-head">
         <div class="poster-title">속초 겨울 여행 지도</div>
         <div class="poster-sub">르컬렉티브 속초중앙 기준 · 2박 3일</div>
@@ -485,7 +485,7 @@ a { color: inherit; }
   <!-- ============ DAY 1 ============ -->
   <section class="poster-section" id="day1">
     <div class="poster-wrap">
-      <img class="poster-img" src="images/day1.jpg" alt="1일차 수채화 — 진한 갈색 싼타페로 속초에 도착한 보성·아라·온유 가족, 등불 켜진 속초중앙시장">
+      <img class="poster-img" src="sokcho-day1.jpg" alt="1일차 수채화 — 진한 갈색 싼타페로 속초에 도착한 보성·아라·온유 가족, 등불 켜진 속초중앙시장">
       <div class="poster-head">
         <div class="poster-title">1일차 · 서울 → 속초</div>
         <div class="poster-sub">1/7 (목) · 11:00 출발 · 보성 · 아라 · 온유</div>
@@ -510,7 +510,7 @@ a { color: inherit; }
   <!-- ============ DAY 2 ============ -->
   <section class="poster-section" id="day2" style="margin-top:18px;">
     <div class="poster-wrap">
-      <img class="poster-img" src="images/day2.jpg" alt="2일차 수채화 — 갯배, 승진호 홍게 한상, 바다 카페, 속초아이와 빛의 바다 야경">
+      <img class="poster-img" src="sokcho-day2.jpg" alt="2일차 수채화 — 갯배, 승진호 홍게 한상, 바다 카페, 속초아이와 빛의 바다 야경">
       <div class="poster-head">
         <div class="poster-title">2일차 · 속초 바다의 날</div>
         <div class="poster-sub">1/8 (금) · 갯배 → 승진호 홍게 → 빛의 바다</div>
@@ -534,7 +534,7 @@ a { color: inherit; }
   <!-- ============ DAY 3 ============ -->
   <section class="poster-section" id="day3" style="margin-top:18px;">
     <div class="poster-wrap">
-      <img class="poster-img" src="images/day3.jpg" alt="3일차 수채화 — 감자옹심이, 설악케이블카, 온천, 진한 갈색 싼타페로 서울 귀가">
+      <img class="poster-img" src="sokcho-day3.jpg" alt="3일차 수채화 — 감자옹심이, 설악케이블카, 온천, 진한 갈색 싼타페로 서울 귀가">
       <div class="poster-head">
         <div class="poster-title">3일차 · 설악 → 서울</div>
         <div class="poster-sub">1/9 (토) · 감자옹심이 10:00 → 케이블카 → 귀가</div>
@@ -1278,7 +1278,7 @@ a { color: inherit; }
     if (!btn) return;
     const key = btn.getAttribute('data-proof');
     lbTitle.textContent = btn.getAttribute('data-proof-title') || '확인 사진';
-    lbImg.src = key.indexOf('images/') === 0 ? key : ('images/' + key);
+    lbImg.src = key.indexOf('sokcho-') === 0 ? key : ('sokcho-' + key);
     lightbox.classList.add('open');
   });
 
