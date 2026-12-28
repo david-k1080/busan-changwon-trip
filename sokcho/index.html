@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>2027 속초 겨울 가족 여행 · 보성·아라·온유</title>
+<meta property="og:title" content="2027 속초 겨울 가족 여행 (1/7~1/9 · 2박 3일)">
+<meta property="og:description" content="보성 · 아라 · 온유의 겨울 수채화 그림책 여행 플래너 — 르컬렉티브 속초중앙 2박 3일">
+<meta property="og:image" content="images/map.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A6B8C'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23FBF7F0'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: 'BMJUA';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/BMJUA.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BMHANNAAir';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.0/BMHANNAAir.woff') format('woff');
+  unicode-range: U+0020-00B6, U+00B8-00D6, U+00D8-2012, U+2016-2021, U+2023-2025, U+2027-218F, U+21FF-245F, U+24FF-2604, U+2606-2664, U+2666-FFFF;
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --paper: #FBF7F0;
+  --paper-2: #F4EDE0;
+  --card: #FFFDF9;
+  --ink: #3A2F28;
+  --ink-2: #6A5A4E;
+  --ink-3: #97877A;
+  --line: #E6DAC6;
+  --line-dash: #CFBEA2;
+  --ribbon-bg: #F6E3C2;
+  --ribbon-edge: #D9BD89;
+  --sea: #3A6B8C;
+  --sea-deep: #2C566F;
+  --sea-soft: #E4EFF5;
+  --coral: #D96B43;
+  --coral-soft: #FBE8DF;
+  --pine: #4B6B58;
+  --pine-soft: #E6EFE8;
+  --gold: #C28E3A;
+  --gold-soft: #FAF0DA;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --font-serif: 'BMJUA', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'BMHANNAAir', 'BMJUA', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; word-break: keep-all; overflow-wrap: break-word; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body {
+  background-image:
+    radial-gradient(rgba(58, 107, 140, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(217, 107, 67, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px, 43px 43px;
+  background-position: 0 0, 14px 19px;
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+.wrap { max-width: 680px; margin: 0 auto; padding-bottom: calc(90px + var(--safe-bottom)); }
+
+/* ===== Sticky Jump Nav ===== */
+.jump-nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(251, 247, 240, 0.93);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 5px;
+}
+.jump-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.jump-links::-webkit-scrollbar { display: none; }
+.j-btn {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  border-radius: 999px; padding: 6px 8px; font-size: 11.5px; font-weight: 700; white-space: nowrap; text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.j-btn:hover { background: var(--paper-2); }
+.j-btn.active { background: var(--sea); border-color: var(--sea); color: #FFFDF9; }
+.share-mini {
+  border: 1px solid var(--coral); background: var(--coral-soft); color: #A8431F;
+  border-radius: 999px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+}
+
+/* ===== Hero Cover ===== */
+.hero {
+  margin: 14px 16px 6px;
+  padding: 24px 16px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #EAF2F6 0%, #F7F2E9 58%, var(--card) 100%);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 4px 16px rgba(58, 107, 140, 0.08);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before, .hero::after {
+  content: '❄'; position: absolute; color: rgba(58, 107, 140, 0.18); font-size: 42px; line-height: 1;
+}
+.hero::before { top: 10px; left: 14px; }
+.hero::after { bottom: 8px; right: 14px; font-size: 34px; }
+.hero-eyebrow { font-size: 11.5px; font-weight: 700; color: var(--sea); letter-spacing: 1.5px; margin-bottom: 8px; }
+.hero-title { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(23px, 6.4vw, 32px); color: var(--ink); line-height: 1.25; }
+.hero-date {
+  display: inline-block; margin-top: 10px; padding: 5px 14px; border-radius: 999px;
+  background: var(--ribbon-bg); border: 1px solid var(--ribbon-edge); color: #6B4A1F;
+  font-family: var(--font-serif); font-size: 14px;
+}
+.hero-chips { margin-top: 13px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); white-space: nowrap; }
+.chip-fam { background: var(--coral-soft); border-color: #F1C8B5; color: #9C4624; }
+.chip-car { background: #F1E9E2; border-color: #D8C5B6; color: #5A4030; }
+.chip-hotel { background: var(--sea-soft); border-color: #BCD5E2; color: var(--sea-deep); }
+.chip-time { background: var(--pine-soft); border-color: #C4D8C9; color: #33563F; }
+
+/* ===== Illustrated Poster Sections ===== */
+.poster-section { position: relative; width: 100%; background: var(--paper); scroll-margin-top: 52px; }
+.poster-wrap { position: relative; width: 100%; }
+.poster-img { width: 100%; display: block; object-fit: cover; }
+.poster-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 38px; background: linear-gradient(to bottom, rgba(251,247,240,0), var(--paper)); pointer-events: none; }
+.poster-head {
+  position: absolute; top: 3.2%; left: 0; right: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; padding: 0 8px;
+}
+.poster-title {
+  font-family: var(--font-serif); font-size: clamp(17px, 5vw, 25px); color: var(--ink);
+  background: rgba(251, 247, 240, 0.9); border: 1.5px solid var(--ribbon-edge); border-radius: 999px;
+  padding: 5px 18px; box-shadow: 0 3px 0 rgba(190, 155, 95, 0.22); white-space: nowrap; max-width: 100%;
+}
+.poster-sub {
+  font-family: var(--font-sans); font-size: clamp(10px, 2.9vw, 12.5px); font-weight: 700; color: #FFFDF9;
+  background: rgba(58, 107, 140, 0.92); border-radius: 999px; padding: 3px 11px; white-space: nowrap;
+}
+
+/* ===== Map Pins ===== */
+.map-wrap .pin { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 1px; background: none; border: 0; padding: 0; cursor: pointer; z-index: 4; }
+.pin.lbl-top { flex-direction: column-reverse; }
+.pin .dot {
+  width: 21px; height: 21px; border-radius: 50%; background: var(--coral); color: #FFFDF9;
+  font-family: var(--font-serif); font-size: 11px; display: flex; align-items: center; justify-content: center;
+  border: 2px solid #FFFDF9; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); flex-shrink: 0;
+}
+.pin.p-sea .dot { background: var(--sea); }
+.pin.p-pine .dot { background: var(--pine); }
+.pin .lbl {
+  font-family: var(--font-sans); font-size: clamp(8.5px, 2.3vw, 10.5px); font-weight: 700; color: var(--ink);
+  background: rgba(255, 253, 249, 0.93); border: 1px solid var(--line); border-radius: 6px; padding: 1px 4px;
+  white-space: nowrap; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); line-height: 1.25;
+}
+.map-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 2px 16px 12px; }
+@media (min-width: 560px) { .map-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mleg { display: flex; align-items: center; gap: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 7px 9px; text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 700; }
+.mleg b { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--coral); color: #FFFDF9; font-family: var(--font-serif); font-size: 10.5px; font-weight: 400; display: flex; align-items: center; justify-content: center; }
+.mleg.p-sea b { background: var(--sea); }
+.mleg.p-pine b { background: var(--pine); }
+.mleg span small { display: block; font-size: 10.5px; font-weight: 400; color: var(--ink-3); }
+
+/* ===== 3-Day Glance Strip ===== */
+.glance-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 16px 12px; }
+.g-pill {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 10px 5px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); box-shadow: 0 2px 0 rgba(180, 150, 100, 0.14); text-align: center;
+  transition: transform .12s ease, background .12s ease;
+}
+.g-pill:active { transform: translateY(1px); background: var(--paper-2); }
+.g-day { font-family: var(--font-serif); font-size: 12.5px; color: var(--sea-deep); white-space: nowrap; }
+.g-ico { font-size: 19px; line-height: 1.15; }
+.g-txt { font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.g-sub { font-size: 10.5px; color: var(--ink-3); line-height: 1.3; }
+
+/* ===== Alert Strip ===== */
+.alert-strip {
+  margin: 0 16px 14px; padding: 14px; border-radius: 16px; background: var(--card);
+  border: 1.5px solid rgba(217, 107, 67, 0.35); box-shadow: 0 3px 0 rgba(217, 107, 67, 0.12);
+}
+.alert-head { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-serif); font-size: 15px; color: #9C4624; margin-bottom: 10px; }
+.alert-badge { font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: #9C4624; background: var(--coral-soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.alert-list { display: flex; flex-direction: column; gap: 8px; }
+.alert-row { display: grid; grid-template-columns: 64px 1fr; align-items: start; gap: 9px; padding: 9px 10px; border-radius: 12px; background: #FDF8F4; border: 1px solid #F2DDD2; }
+.alert-row.is-clickable { cursor: pointer; }
+.alert-row.is-clickable:active { background: #FAF0E8; }
+.alert-tag { font-family: var(--font-serif); font-size: 11.5px; color: #7A4525; background: #F6E5D8; padding: 3px 0; border-radius: 8px; text-align: center; white-space: nowrap; }
+.alert-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.alert-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.alert-title { font-family: var(--font-serif); font-size: 14px; color: var(--ink); line-height: 1.3; }
+.alert-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.alert-open-hint { font-size: 11px; font-weight: 700; color: #9C4624; background: #F6E0D6; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+
+/* ===== Poster Caption ===== */
+.poster-caption { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px 16px 2px; }
+.pstop { display: inline-flex; align-items: center; gap: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px 4px 5px; font-size: 12px; color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+.pstop b { width: 18px; height: 18px; border-radius: 50%; background: var(--sea); color: #FFFDF9; font-family: var(--font-serif); font-size: 10.5px; font-weight: 400; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pstop.hot b { background: var(--coral); }
+.pstop.must b { background: var(--pine); }
+
+/* ===== Day Bar ===== */
+.day-bar { margin: 12px 16px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 2px dashed var(--line); padding-bottom: 8px; scroll-margin-top: 52px; }
+.day-bar h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 18px; color: var(--ink); line-height: 1.25; }
+.day-progress { font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: var(--paper-2); padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+
+/* ===== Timeline Cards ===== */
+.timeline { margin: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.tl-item { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; align-items: start; }
+.tl-time { text-align: right; padding-top: 10px; }
+.t-start { font-family: var(--font-serif); font-size: 14px; color: var(--ink); }
+.t-dur { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; min-width: 0; box-shadow: 0 2px 6px rgba(107, 89, 76, 0.04); }
+.tl-item.is-must .card { border-color: #E9C3AE; background: #FFFBF8; }
+.tl-item.is-fixed .card { border-color: #D6C4AC; }
+.c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.c-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.tag-fixed { background: var(--ink); color: #FFFDF9; }
+.tag-must { background: var(--coral); color: #FFFDF9; }
+.tag-rec { background: var(--pine-soft); color: #355743; }
+.tag-opt { background: var(--gold-soft); color: #8A5E14; }
+.tag-info { background: var(--sea-soft); color: var(--sea-deep); }
+.c-title { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 15.5px; line-height: 1.32; }
+.c-place { margin-top: 3px; font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+.c-note { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); white-space: pre-line; }
+.btn-edit { border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; min-height: 30px; flex-shrink: 0; }
+.proof-btn { display: inline-flex; align-items: center; gap: 5px; margin: 8px 6px 0 0; padding: 7px 11px; border-radius: 10px; border: 1.5px solid var(--ribbon-edge); background: var(--ribbon-bg); color: var(--ink); font-family: var(--font-serif); font-size: 12.5px; }
+.proof-btn:active { transform: scale(0.98); }
+
+/* ===== Votes & Comments ===== */
+.vote-wrap { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.vote-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-bottom: 5px; }
+.agree-pill { font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
+.agree-pill.all { background: var(--pine-soft); color: var(--pine); }
+.vote-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.v-btn { min-height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.v-btn small { font-size: 9.5px; font-weight: 600; opacity: 0.9; }
+.v-btn.ok { background: var(--pine-soft); color: #2D5A35; border-color: #B4D2B8; }
+.v-btn.hold { background: var(--gold-soft); color: #8A5E14; border-color: #E8CF93; }
+.v-btn.no { background: var(--coral-soft); color: #9E3820; border-color: #EAB6A4; }
+.cmt-toggle { margin-top: 6px; border: 0; background: transparent; color: var(--sea); font-size: 12px; font-weight: 700; padding: 3px 2px; }
+.cmt-box { margin-top: 5px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.cmt-row { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; line-height: 1.4; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.cmt-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.cmt-who { font-weight: 800; margin-right: 4px; }
+.cmt-del { border: 0; background: transparent; color: var(--ink-3); font-size: 11px; }
+.cmt-authors { display: flex; gap: 5px; }
+.a-pick { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; }
+.a-pick.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.cmt-input-row { display: flex; gap: 5px; }
+.cmt-input { flex: 1; min-width: 0; min-height: 34px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 0 9px; font-size: 12.5px; }
+.cmt-send { min-height: 34px; border: 0; border-radius: 8px; background: var(--coral); color: #FFFDF9; font-size: 12px; font-weight: 700; padding: 0 12px; }
+.add-in-day { margin: 10px 16px 0; width: calc(100% - 32px); border: 1px dashed var(--line-dash); background: transparent; color: var(--ink-2); border-radius: 10px; padding: 9px; font-size: 12.5px; font-weight: 700; }
+
+/* ===== Sheet Cards (Hot / Budget / Check) ===== */
+.sheet-card { margin: 18px 16px 14px; padding: 15px 16px; background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 4px 14px rgba(107, 89, 76, 0.06); scroll-margin-top: 52px; }
+.sum-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.sum-title { font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
+.sum-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: #8A5E14; white-space: nowrap; }
+.sum-badge.badge-sea { background: var(--sea-soft); color: var(--sea-deep); }
+.sum-badge.badge-pine { background: var(--pine-soft); color: var(--pine); }
+.hot-lead { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.hot-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+@media (min-width: 560px) { .hot-grid { grid-template-columns: 1fr 1fr; } }
+.hot-card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
+.hot-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.hot-cat { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--sea-soft); color: var(--sea-deep); }
+.hot-cat.cat-식당 { background: var(--coral-soft); color: #9C4624; }
+.hot-cat.cat-체험 { background: var(--pine-soft); color: #355743; }
+.hot-cat.cat-디저트 { background: var(--gold-soft); color: #8A5E14; }
+.hot-cat.cat-베이커리 { background: #F3E7D3; color: #7A5A2A; }
+.hot-add { border: 1px solid var(--ribbon-edge); background: var(--ribbon-bg); color: var(--ink); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.hot-add:active { transform: scale(0.97); }
+.hot-name { font-family: var(--font-serif); font-size: 15px; color: var(--ink); line-height: 1.3; }
+.hot-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.hot-meta { font-size: 11.5px; color: var(--ink-3); line-height: 1.4; }
+.hot-sub { margin: 16px 0 8px; font-family: var(--font-serif); font-weight: 400; font-size: 14.5px; color: var(--ink); }
+.hot-mini { display: flex; flex-direction: column; gap: 6px; }
+.hot-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; }
+.hot-mini-main { min-width: 0; }
+.hot-mini-name { font-family: var(--font-serif); font-size: 13.5px; color: var(--ink); }
+.hot-mini-desc { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+
+/* ===== Budget Table ===== */
+.btable { display: flex; flex-direction: column; }
+.brow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); align-items: start; }
+.brow:last-child { border-bottom: 0; }
+.brow-name { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.brow-name small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); line-height: 1.4; margin-top: 1px; }
+.brow-amt { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.brow-tag { grid-column: 1 / -1; justify-self: start; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-top: 1px; }
+.btag-ok { background: var(--pine-soft); color: var(--pine); }
+.btag-part { background: var(--gold-soft); color: #8A5E14; }
+.btag-est { background: var(--sea-soft); color: var(--sea-deep); }
+.btag-check { background: var(--coral-soft); color: #9C4624; }
+.b-sub { display: flex; justify-content: space-between; padding: 7px 10px; margin: 2px 0 4px; background: var(--paper); border: 1px dashed var(--line-dash); border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.b-total { margin-top: 10px; padding: 12px 13px; border-radius: 12px; background: var(--ribbon-bg); border: 1px solid var(--ribbon-edge); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
+.b-note { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.55; }
+.b-note strong { color: #9C4624; }
+
+/* ===== Checklist & Warnings ===== */
+.check-list { display: flex; flex-direction: column; gap: 7px; }
+.check-item { display: flex; align-items: flex-start; gap: 9px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: var(--ink); cursor: pointer; }
+.check-item input[type="checkbox"] { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--coral); flex-shrink: 0; }
+.check-item.done .ctext { color: var(--ink-3); text-decoration: line-through; }
+.check-item .ctext small { display: block; font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+.check-item.urgent { border-color: #E9B5A2; background: #FFF7F3; }
+.warn-list { display: flex; flex-direction: column; gap: 7px; }
+.warn-row { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: start; padding: 9px 10px; border-radius: 12px; background: #FBF6EE; border: 1px solid #EEDFC9; }
+.warn-tag { font-family: var(--font-serif); font-size: 11.5px; color: #6E4B22; background: #F4E6CE; padding: 3px 4px; border-radius: 8px; text-align: center; line-height: 1.3; }
+.warn-title { font-family: var(--font-serif); font-size: 13px; color: var(--ink); line-height: 1.3; }
+.warn-sub { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+.warn-sub b { color: #9C4624; }
+.sec-label { margin: 14px 0 8px; font-family: var(--font-serif); font-weight: 400; font-size: 14.5px; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.sec-label:first-child { margin-top: 0; }
+
+/* ===== Footer ===== */
+.footer-note { margin: 12px 16px 0; padding: 14px; border-radius: 14px; background: var(--paper-2); font-size: 12px; line-height: 1.6; color: var(--ink-2); text-align: center; }
+.footer-btns { margin-top: 9px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.foot-btn { border: 1px solid var(--line-dash); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; }
+.foot-src { margin-top: 9px; font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+
+/* ===== Modals ===== */
+.backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(58, 47, 40, 0.45); display: none; align-items: flex-end; justify-content: center; }
+.backdrop.open { display: flex; }
+@media (min-width: 640px) { .backdrop { align-items: center; padding: 20px; } }
+.sheet { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: var(--card); border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + var(--safe-bottom)); }
+@media (min-width: 640px) { .sheet { border-radius: 18px; } }
+.sheet h2 { margin: 0 0 12px; font-family: var(--font-serif); font-weight: 400; font-size: 18px; }
+.f-grid { display: flex; flex-direction: column; gap: 9px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fld label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-3); margin-bottom: 3px; }
+.fld input, .fld select, .fld textarea { width: 100%; min-height: 40px; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 7px 10px; font-size: 14px; }
+.fld textarea { min-height: 78px; resize: vertical; }
+.m-actions { margin-top: 12px; display: flex; gap: 8px; }
+.btn-save { flex: 1; min-height: 44px; border: 0; border-radius: 12px; background: var(--ink); color: var(--card); font-size: 14px; font-weight: 800; }
+.btn-cancel { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: transparent; font-weight: 700; }
+.btn-del { min-height: 44px; padding: 0 14px; border: 1px solid #EAB6A4; border-radius: 12px; background: var(--coral-soft); color: #9E3820; font-weight: 800; }
+
+.toast { position: fixed; left: 50%; bottom: calc(28px + var(--safe-bottom)); transform: translateX(-50%) translateY(12px); background: var(--ink); color: var(--card); font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 95; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== Lightbox ===== */
+.lightbox { position: fixed; inset: 0; background: rgba(28, 22, 18, 0.86); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; z-index: 120; }
+.lightbox.open { display: flex; }
+.lightbox-card { width: 100%; max-width: 460px; max-height: 88vh; background: var(--card); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-family: var(--font-serif); font-size: 14px; color: var(--ink); }
+.lightbox-close { border: none; background: var(--paper-2); color: var(--ink); width: 32px; height: 32px; border-radius: 999px; font-size: 16px; flex-shrink: 0; }
+.lightbox-body { overflow-y: auto; background: #F4EFE6; padding: 10px; text-align: center; }
+.lightbox-body img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Sticky Jump Nav -->
+  <nav class="jump-nav" aria-label="섹션 이동">
+    <div class="jump-links">
+      <a class="j-btn" href="#overview">전체</a>
+      <a class="j-btn" href="#day1">1일차</a>
+      <a class="j-btn" href="#day2">2일차</a>
+      <a class="j-btn" href="#day3">3일차</a>
+      <a class="j-btn" href="#hot">핫플</a>
+      <a class="j-btn" href="#budget">예산·체크</a>
+    </div>
+    <button class="share-mini" id="btnShareLink" type="button">🔗 공유</button>
+  </nav>
+
+  <!-- Hero Cover -->
+  <header class="hero">
+    <div class="hero-eyebrow">❄ 2027 WINTER FAMILY TRIP ❄</div>
+    <h1 class="hero-title">2027 속초 겨울 가족 여행</h1>
+    <div class="hero-date">1/7 목 ~ 1/9 토 · 2박 3일</div>
+    <div class="hero-chips">
+      <span class="chip chip-fam">👨‍👩‍👦 보성 · 아라 · 온유</span>
+      <span class="chip chip-time">🕚 1/7(목) 11:00 서울 출발</span>
+      <span class="chip chip-car">🚙 진한 갈색 싼타페</span>
+      <span class="chip chip-hotel">🏨 르컬렉티브 속초중앙</span>
+    </div>
+  </header>
+
+  <!-- Overview Map -->
+  <section class="poster-section" id="overview">
+    <div class="poster-wrap map-wrap">
+      <img class="poster-img" src="images/map.jpg" alt="속초 겨울 여행 수채화 지도 — 설악산, 청초호, 르컬렉티브 속초중앙, 속초아이, 속초중앙시장, 아바이마을 갯배, 승진호 홍게, 동해">
+      <div class="poster-head">
+        <div class="poster-title">속초 겨울 여행 지도</div>
+        <div class="poster-sub">르컬렉티브 속초중앙 기준 · 2박 3일</div>
+      </div>
+      <button class="pin p-pine" type="button" style="left:22%; top:28%" data-goto="#day3"><span class="dot">1</span><span class="lbl">설악산</span></button>
+      <button class="pin p-sea" type="button" style="left:42.5%; top:45.5%" data-goto="#day1"><span class="dot">2</span><span class="lbl">숙소 르컬렉티브</span></button>
+      <button class="pin" type="button" style="left:58%; top:43.5%" data-goto="#day1"><span class="dot">3</span><span class="lbl">속초아이</span></button>
+      <button class="pin" type="button" style="left:73%; top:35%" data-goto="#day2"><span class="dot">4</span><span class="lbl">빛의 바다</span></button>
+      <button class="pin p-sea" type="button" style="left:44%; top:58%" data-goto="#day1"><span class="dot">5</span><span class="lbl">청초호</span></button>
+      <button class="pin" type="button" style="left:25%; top:66%" data-goto="#day1"><span class="dot">6</span><span class="lbl">중앙시장</span></button>
+      <button class="pin" type="button" style="left:69%; top:67%" data-goto="#day2"><span class="dot">7</span><span class="lbl">아바이·갯배</span></button>
+      <button class="pin" type="button" style="left:53.5%; top:79%" data-goto="#day2"><span class="dot">8</span><span class="lbl">승진호 홍게</span></button>
+      <button class="pin p-pine" type="button" style="left:24%; top:84%" data-goto="#day1"><span class="dot">9</span><span class="lbl">서울 출발</span></button>
+      <div class="poster-fade-bot"></div>
+    </div>
+    <div class="map-legend">
+      <a class="mleg p-pine" href="#day3"><b>1</b><span>설악산<small>3일차 설악케이블카</small></span></a>
+      <a class="mleg p-sea" href="#day1"><b>2</b><span>르컬렉티브 속초중앙<small>교동 1024-1 · 2박 연박</small></span></a>
+      <a class="mleg" href="#day1"><b>3</b><span>속초아이 대관람차<small>청초호변 · 1일차 저녁</small></span></a>
+      <a class="mleg" href="#day2"><b>4</b><span>속초해수욕장 · 빛의 바다<small>1/8 금 19:00 · 무료</small></span></a>
+      <a class="mleg p-sea" href="#day1"><b>5</b><span>청초호<small>호수 산책 · 야경</small></span></a>
+      <a class="mleg" href="#day1"><b>6</b><span>속초중앙시장<small>1일차 점심 · 필수 코스</small></span></a>
+      <a class="mleg" href="#day2"><b>7</b><span>아바이마을 · 갯배<small>1/8 오전 · 초등 300원</small></span></a>
+      <a class="mleg" href="#day2"><b>8</b><span>승진호 홍게 무한리필<small>1/8 12:00 고정 · 100분</small></span></a>
+      <a class="mleg p-pine" href="#day1"><b>9</b><span>서울 → 속초<small>1/7 11:00 출발 · 갈색 싼타페</small></span></a>
+    </div>
+  </section>
+
+  <!-- 3-Day Glance -->
+  <div class="glance-strip" aria-label="3일 일정 요약">
+    <a class="g-pill" href="#day1">
+      <span class="g-day">1/7 (목)</span>
+      <span class="g-ico">🛒</span>
+      <span class="g-txt">서울 11:00 출발</span>
+      <span class="g-sub">중앙시장 · 속초아이</span>
+    </a>
+    <a class="g-pill" href="#day2">
+      <span class="g-day">1/8 (금)</span>
+      <span class="g-ico">🦀</span>
+      <span class="g-txt">승진호 12:00 고정</span>
+      <span class="g-sub">빛의 바다 19:00</span>
+    </a>
+    <a class="g-pill" href="#day3">
+      <span class="g-day">1/9 (토)</span>
+      <span class="g-ico">🥔</span>
+      <span class="g-txt">감자옹심이 10:00</span>
+      <span class="g-sub">케이블카 · 온천 · 귀가</span>
+    </a>
+  </div>
+
+  <!-- Alert Strip -->
+  <div class="alert-strip">
+    <div class="alert-head">
+      <span>⚠️ 출발 전 체크 포인트</span>
+      <span class="alert-badge">12/28 확인</span>
+    </div>
+    <div class="alert-list">
+      <div class="alert-row">
+        <span class="alert-tag">🏨 숙소</span>
+        <div class="alert-body">
+          <div class="alert-title">2박 모두 확정 · 합계 135,972원</div>
+          <div class="alert-sub">1/7~8 · 57,222원 (261224050018D0YE1) / 1/8~9 · 78,750원 (26122100013F52YE1) · ✅ 연박 요청 완료</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <span class="alert-tag">💳 아고다</span>
+        <div class="alert-body">
+          <div class="alert-title">1812987514 (94,510원) 1/3 자동결제 전 취소 확인!</div>
+          <div class="alert-sub">앱에서 취소 여부 먼저 확인 — 중복 예약이면 1/3 결제 전에 취소해야 합니다.</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <span class="alert-tag">🦀 승진호</span>
+        <div class="alert-body">
+          <div class="alert-title">1/8(금) 점심 고정 · 100분 · 3인 99,000원</div>
+          <div class="alert-sub">성인 37,000×2 + 초등 25,000 · 웨이팅 시 캐치테이블 · 11:40 도착 목표</div>
+        </div>
+      </div>
+      <div class="alert-row is-clickable" data-proof="menu-ongsimi.jpg" data-proof-title="감자옹심이 메뉴판 (사용자 사진)">
+        <span class="alert-tag">🥔 옹심이</span>
+        <div class="alert-body">
+          <div class="alert-title-row">
+            <span class="alert-title">1/9(토) 10:00 감자옹심이 아점 · 월~토 10:00~15:00</span>
+            <span class="alert-open-hint">메뉴판 ▸</span>
+          </div>
+          <div class="alert-sub">동명동 28년 전통 · 일요일 휴무 · 점심 장사만! 주차 약 5대</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <span class="alert-tag">✨ 빛의 바다</span>
+        <div class="alert-body">
+          <div class="alert-title">동절기 금·토 19:00 / 20:00만 상영 · 무료</div>
+          <div class="alert-sub">속초해수욕장 남문 모래사장 — 1/8(금) 저녁 핵심 코스!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DAY 1 ============ -->
+  <section class="poster-section" id="day1">
+    <div class="poster-wrap">
+      <img class="poster-img" src="images/day1.jpg" alt="1일차 수채화 — 진한 갈색 싼타페로 속초에 도착한 보성·아라·온유 가족, 등불 켜진 속초중앙시장">
+      <div class="poster-head">
+        <div class="poster-title">1일차 · 서울 → 속초</div>
+        <div class="poster-sub">1/7 (목) · 11:00 출발 · 보성 · 아라 · 온유</div>
+      </div>
+      <div class="poster-fade-bot"></div>
+    </div>
+    <div class="poster-caption">
+      <span class="pstop hot"><b>1</b>서울 출발 · 갈색 싼타페</span>
+      <span class="pstop must"><b>2</b>속초중앙시장</span>
+      <span class="pstop"><b>3</b>르컬렉티브 속초중앙</span>
+      <span class="pstop"><b>4</b>속초아이 · 청초호</span>
+      <span class="pstop"><b>5</b>도천 짚불구이</span>
+    </div>
+    <div class="day-bar" id="day1bar">
+      <h2>1일차 타임라인 · 1/7 (목)</h2>
+      <span class="day-progress" id="prog-1"></span>
+    </div>
+    <div class="timeline" id="timeline-1"></div>
+    <button class="add-in-day" type="button" data-add-day="1">+ 1일차 일정 추가</button>
+  </section>
+
+  <!-- ============ DAY 2 ============ -->
+  <section class="poster-section" id="day2" style="margin-top:18px;">
+    <div class="poster-wrap">
+      <img class="poster-img" src="images/day2.jpg" alt="2일차 수채화 — 갯배, 승진호 홍게 한상, 바다 카페, 속초아이와 빛의 바다 야경">
+      <div class="poster-head">
+        <div class="poster-title">2일차 · 속초 바다의 날</div>
+        <div class="poster-sub">1/8 (금) · 갯배 → 승진호 홍게 → 빛의 바다</div>
+      </div>
+      <div class="poster-fade-bot"></div>
+    </div>
+    <div class="poster-caption">
+      <span class="pstop"><b>1</b>아바이마을 갯배</span>
+      <span class="pstop must"><b>2</b>승진호 홍게</span>
+      <span class="pstop"><b>3</b>카페 셜터</span>
+      <span class="pstop hot"><b>4</b>빛의 바다 19:00</span>
+    </div>
+    <div class="day-bar" id="day2bar">
+      <h2>2일차 타임라인 · 1/8 (금)</h2>
+      <span class="day-progress" id="prog-2"></span>
+    </div>
+    <div class="timeline" id="timeline-2"></div>
+    <button class="add-in-day" type="button" data-add-day="2">+ 2일차 일정 추가</button>
+  </section>
+
+  <!-- ============ DAY 3 ============ -->
+  <section class="poster-section" id="day3" style="margin-top:18px;">
+    <div class="poster-wrap">
+      <img class="poster-img" src="images/day3.jpg" alt="3일차 수채화 — 감자옹심이, 설악케이블카, 온천, 진한 갈색 싼타페로 서울 귀가">
+      <div class="poster-head">
+        <div class="poster-title">3일차 · 설악 → 서울</div>
+        <div class="poster-sub">1/9 (토) · 감자옹심이 10:00 → 케이블카 → 귀가</div>
+      </div>
+      <div class="poster-fade-bot"></div>
+    </div>
+    <div class="poster-caption">
+      <span class="pstop must"><b>1</b>감자옹심이 아점</span>
+      <span class="pstop"><b>2</b>설악케이블카</span>
+      <span class="pstop"><b>3</b>척산온천</span>
+      <span class="pstop hot"><b>4</b>서울 귀가</span>
+    </div>
+    <div class="day-bar" id="day3bar">
+      <h2>3일차 타임라인 · 1/9 (토)</h2>
+      <span class="day-progress" id="prog-3"></span>
+    </div>
+    <div class="timeline" id="timeline-3"></div>
+    <button class="add-in-day" type="button" data-add-day="3">+ 3일차 일정 추가</button>
+  </section>
+
+  <!-- ============ HOT PLACES ============ -->
+  <section class="sheet-card" id="hot">
+    <div class="sum-head">
+      <span class="sum-title">🧁 핫플 보관함</span>
+      <span class="sum-badge badge-sea">일정에 담기 가능</span>
+    </div>
+    <p class="hot-lead">마음에 드는 곳을 골라 <strong>+ 일정에 담기</strong>를 누르면 일정 추가 창이 열려요. 날짜·시간을 정해 저장하면 타임라인에 바로 들어갑니다.<br><strong>🥐 베이커리 휴무 메모:</strong> 히응커피는 수·목 휴무(1/7 목 쉼, 1/8 금 11:00~18:00), 원강희제과점은 화·수·목 휴무(금~월 06:00~소진), 방앗간베이글은 화·수 휴무(목~일 10:00~19:00), 속초옥수수소금빵은 매일 09:00~19:00.</p>
+    <div class="hot-grid" id="hotGrid"></div>
+    <h3 class="hot-sub">함께 고려할 곳</h3>
+    <div class="hot-mini" id="hotMini"></div>
+  </section>
+
+  <!-- ============ BUDGET ============ -->
+  <section class="sheet-card" id="budget">
+    <div class="sum-head">
+      <span class="sum-title">💰 예산 요약 · 3인 가족</span>
+      <span class="sum-badge badge-pine">2박 3일</span>
+    </div>
+    <div class="btable">
+      <div class="brow">
+        <div class="brow-name">숙소 1박차 · 1/7(목) 15:00 ~ 1/8(금) 11:00<small>르컬렉티브 속초중앙 · 스튜디오 패밀리 [객실 업그레이드 제공] · 토스페이 · 예약번호 261224050018D0YE1 · 무료취소 1/5 17:00</small></div>
+        <div class="brow-amt">57,222원</div>
+        <span class="brow-tag btag-ok">확정 · 실결제</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">숙소 2박차 · 1/8(금) 15:00 ~ 1/9(토) 11:00<small>르컬렉티브 속초중앙 · 스튜디오 패밀리 [룸온리] · 카카오페이 · 예약번호 26122100013F52YE1 · 숙소 1FEYH40 · 무료취소 1/6 17:00</small></div>
+        <div class="brow-amt">78,750원</div>
+        <span class="brow-tag btag-ok">확정 · 실결제</span>
+      </div>
+      <div class="b-sub"><span>🏨 숙소 2박 합계 (1박 평균 67,986원)</span><span>135,972원</span></div>
+      <div class="brow">
+        <div class="brow-name">승진호 홍게 무한리필 (3인)<small>1/8(금) 점심 고정 · 성인 37,000×2 + 초등 25,000 · 100분</small></div>
+        <div class="brow-amt">99,000원</div>
+        <span class="brow-tag btag-ok">확정</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">감자옹심이 아점 (3인)<small>1/9(토) 10:00 · 감자옹심이 11,000×3 + 감자전 9,000</small></div>
+        <div class="brow-amt">42,000원</div>
+        <span class="brow-tag btag-ok">메뉴판 기준</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">속초아이 대관람차 (3인)<small>대인 12,000×2 + 초등 6,000 · 온풍기 가동</small></div>
+        <div class="brow-amt">30,000원</div>
+        <span class="brow-tag btag-ok">확정 요금</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">설악케이블카 왕복 (3인)<small>대인 16,000×2 + 초등 12,000 · 사전예약 불가</small></div>
+        <div class="brow-amt">44,000원</div>
+        <span class="brow-tag btag-ok">확정 요금</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">척산온천휴양촌 실내 사우나 (성인 2)<small>대인 11,000×2 · 초등 요금은 현장 확인</small></div>
+        <div class="brow-amt">22,000원~</div>
+        <span class="brow-tag btag-part">초등 요금 확인</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">갯배 왕복 (3인)<small>편도 대인 500×2 + 초등 300 = 1,300 → 왕복 2,600 · 신용카드 전용</small></div>
+        <div class="brow-amt">2,600원</div>
+        <span class="brow-tag btag-ok">확정 요금</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">식비·카페 (3일 · 3인)<small>중앙시장 점심·도천 저녁·카페·물회 저녁·설악젤라또·간식 합산</small></div>
+        <div class="brow-amt">약 305,000원</div>
+        <span class="brow-tag btag-est">추정</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">주유비<small>서울↔속초 약 380km 왕복 · 진한 갈색 싼타페</small></div>
+        <div class="brow-amt">약 60,000원</div>
+        <span class="brow-tag btag-est">추정</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">통행료<small>서울양양고속도로 왕복</small></div>
+        <div class="brow-amt">약 24,000원</div>
+        <span class="brow-tag btag-est">추정</span>
+      </div>
+      <div class="brow">
+        <div class="brow-name">뮤지엄엑스 입장료 (3인)<small>1/8 오후 실내 미디어아트 — 요금·운영시간 현장 확인</small></div>
+        <div class="brow-amt">미정</div>
+        <span class="brow-tag btag-check">현장 확인</span>
+      </div>
+    </div>
+    <div class="b-total">
+      <span>총 약 764,600원</span>
+      <span>1인 약 254,900원</span>
+    </div>
+    <p class="b-note">
+      ※ 뮤지엄엑스 입장료와 척산온천 초등 요금은 총액에서 제외한 추정치예요.
+      <strong>⚠️ 아고다 1812987514 (94,510원 · 1/3 자동결제)</strong>가 취소되지 않으면 이 금액 위에 94,510원이 더 청구됩니다 — 앱에서 먼저 확인!
+    </p>
+  </section>
+
+  <!-- ============ WINTER CHECKLIST ============ -->
+  <section class="sheet-card" id="check">
+    <div class="sum-head">
+      <span class="sum-title">✅ 겨울 체크리스트 · 헛걸음 주의</span>
+      <span class="sum-badge">출발 전 확인</span>
+    </div>
+    <h3 class="sec-label">📌 예약·준비 체크 (눌러서 체크)</h3>
+    <div class="check-list" id="checkList">
+      <label class="check-item urgent"><input type="checkbox" data-check="c1"><span class="ctext">아고다 1812987514 (94,510원 · 1/3 자동결제) 취소 여부 앱에서 확인<small>중복 예약이면 1/3 결제 전에 취소 — 안 하면 94,510원 추가 청구</small></span></label>
+      <label class="check-item"><input type="checkbox" data-check="c2"><span class="ctext">도천 짚불구이 본점 1/7(목) 저녁 네이버 예약<small>청초호반로 60 · 12:00~23:00 · 네이버 예약 가능</small></span></label>
+      <label class="check-item"><input type="checkbox" data-check="c3"><span class="ctext">승진호 1/8(금) 11:40 도착 → 캐치테이블 웨이팅 등록<small>12:00 고정 · 100분 · 3인 99,000원</small></span></label>
+      <label class="check-item"><input type="checkbox" data-check="c4"><span class="ctext">1/8(금) 오전 프런트에 연박(같은 객실) 최종 확인<small>연박 요청 완료 · 1박차 11:00 마감, 2박차 15:00 시작 (예약 2건)</small></span></label>
+      <label class="check-item"><input type="checkbox" data-check="c5"><span class="ctext">설악케이블카 기상 통제·현장 발권 상황 당일 아침 확인<small>사전예약 불가 · 캐빈 난방 없음</small></span></label>
+      <label class="check-item"><input type="checkbox" data-check="c6"><span class="ctext">방한 준비 — 핫팩·장갑·목도리·모자·여분 양말<small>온유(11살) 방한 장갑 여분까지</small></span></label>
+      <label class="check-item"><input type="checkbox" data-check="c7"><span class="ctext">차량 점검 — 주유·타이어 공기압·보조배터리<small>서울 ↔ 속초 약 380km 왕복</small></span></label>
+    </div>
+
+    <h3 class="sec-label">🚫 겨울 헛걸음 주의</h3>
+    <div class="warn-list">
+      <div class="warn-row">
+        <span class="warn-tag">척산족욕공원</span>
+        <div><div class="warn-title">12~1월 겨울 휴장</div><div class="warn-sub">족욕 대신 실내 <b>척산온천휴양촌</b>(대인 11,000원) 이용</div></div>
+      </div>
+      <div class="warn-row">
+        <span class="warn-tag">외옹치<br>바다향기로</span>
+        <div><div class="warn-title">전 구간 통행금지</div><div class="warn-sub">해안 산책로는 계획에서 빼기</div></div>
+      </div>
+      <div class="warn-row">
+        <span class="warn-tag">감자옹심이</span>
+        <div><div class="warn-title">월~토 10:00~15:00 · 일요일 휴무</div><div class="warn-sub">점심 장사만! 1/9(토) 10:00 오픈하자마자 아점으로 → <b>15:00에 닫아요</b></div></div>
+      </div>
+      <div class="warn-row">
+        <span class="warn-tag">속초시립박물관</span>
+        <div><div class="warn-title">겨울 입장 마감 16:00</div><div class="warn-sub">17:00 종료 — 오후 늦게 가면 못 들어감</div></div>
+      </div>
+      <div class="warn-row">
+        <span class="warn-tag">설악케이블카</span>
+        <div><div class="warn-title">캐빈 내 난방 없음</div><div class="warn-sub">핫팩·방한 필수 · 기상 통제 확인 · 사전예약 불가</div></div>
+      </div>
+      <div class="warn-row">
+        <span class="warn-tag">빛의 바다</span>
+        <div><div class="warn-title">금·토 19:00·20:00만 상영</div><div class="warn-sub">일~목 미운영 · 동절기 11~2월 기준 · 무료 · 속초해수욕장 남문</div></div>
+      </div>
+      <div class="warn-row">
+        <span class="warn-tag">갯배</span>
+        <div><div class="warn-title">신용카드 전용</div><div class="warn-sub">편도 대인 500 / 초등 300 · 11~4월 05:30~22:30</div></div>
+      </div>
+      <div class="warn-row">
+        <span class="warn-tag">승진호</span>
+        <div><div class="warn-title">100분 제한 · 웨이팅 캐치테이블</div><div class="warn-sub">11:40~11:50 도착해 이름 올려두고 12:00 시작</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    수정한 일정·투표·코멘트·체크는 이 기기에 자동 저장돼요. <strong>🔗 공유</strong> 버튼으로 현재 페이지 주소를 복사해 가족에게 보내세요.
+    <div class="footer-btns">
+      <button class="foot-btn" id="btnCopySummary" type="button">텍스트 요약 복사</button>
+      <button class="foot-btn" id="btnReset" type="button">초기 일정으로 복원</button>
+    </div>
+    <div class="foot-src">요금·운영시간은 2026-12-28 확인 기준 · 방문 전 공식 안내 재확인 권장 · 그림은 수채화 그림책풍 일러스트</div>
+  </div>
+</div>
+
+<!-- Edit / Add Sheet -->
+<div class="backdrop" id="editModal">
+  <div class="sheet">
+    <h2 id="modalTitle">일정 수정</h2>
+    <div class="f-grid">
+      <div class="two">
+        <div class="fld">
+          <label for="fDay">날짜</label>
+          <select id="fDay">
+            <option value="1">1일차 (1/7 목 · 서울→속초)</option>
+            <option value="2">2일차 (1/8 금 · 속초 바다)</option>
+            <option value="3">3일차 (1/9 토 · 설악→서울)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="fStatus">구분</label>
+          <select id="fStatus">
+            <option value="fixed">고정</option>
+            <option value="must">필수</option>
+            <option value="rec">추천</option>
+            <option value="opt">선택</option>
+          </select>
+        </div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="fStart">시작</label><input id="fStart" type="time"></div>
+        <div class="fld"><label for="fEnd">종료</label><input id="fEnd" type="time"></div>
+      </div>
+      <div class="fld"><label for="fTitle">일정 제목</label><input id="fTitle" type="text"></div>
+      <div class="fld"><label for="fPlace">장소</label><input id="fPlace" type="text"></div>
+      <div class="fld"><label for="fNote">메모·팁</label><textarea id="fNote"></textarea></div>
+    </div>
+    <div class="m-actions">
+      <button class="btn-del" id="btnDelete" type="button" style="display:none;">삭제</button>
+      <button class="btn-cancel" id="btnCancel" type="button">취소</button>
+      <button class="btn-save" id="btnSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Sheet -->
+<div class="backdrop" id="confirmModal">
+  <div class="sheet">
+    <h2 id="cTitle">확인</h2>
+    <p id="cDesc" style="margin:0 0 12px; font-size:14px; color:var(--ink-2);"></p>
+    <div class="m-actions">
+      <button class="btn-cancel" id="cNo" type="button">취소</button>
+      <button class="btn-del" id="cYes" type="button">진행</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">저장되었어요</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="확인 사진 보기">
+  <div class="lightbox-card">
+    <div class="lightbox-head">
+      <span id="lbTitle">확인 사진</span>
+      <button class="lightbox-close" id="lbClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lbImg" src="" alt="확인 스크린샷">
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORE_KEY = 'sokcho27_zine_v1';
+  const MEMBERS = ['보성', '아라', '온유'];
+  const MEMBER_COLORS = ['#3A6B8C', '#D96B43', '#4B6B58'];
+  const STATUS = {
+    fixed: { label: '고정', cls: 'tag-fixed' },
+    must: { label: '필수', cls: 'tag-must' },
+    rec: { label: '추천', cls: 'tag-rec' },
+    opt: { label: '선택', cls: 'tag-opt' }
+  };
+
+  const DEFAULT_ITEMS = [
+    // ---------- Day 1 ----------
+    { id: 'd1-1', day: 1, start: '11:00', end: '13:20', status: 'fixed', info: '🚙 약 190km · 2시간 20분',
+      title: '서울 출발 → 속초 (진한 갈색 싼타페)',
+      place: '서울 → 서울양양고속도로 → 속초',
+      note: '1/7(목) 11:00 출발! 온유 겨울방학 첫 여행.\n중간 휴게소 한 번 짧게 들러 화장실·간식만 챙기기. 출발 전 주유·타이어 공기압 확인.' },
+    { id: 'd1-2', day: 1, start: '13:20', end: '14:00', status: 'fixed', info: '🏨 체크인 15:00 · 연박 요청 완료',
+      title: '르컬렉티브 속초중앙 도착 · 짐 맡기기',
+      place: '강원특별자치도 속초시 교동 1024-1 (체스터톤스 속초 건물)',
+      note: '스튜디오 패밀리 [객실 업그레이드 제공] 1박 + [룸온리] 1박 · 2박 모두 실결제 확정(합계 135,972원).\n1/7~8 예약번호 261224050018D0YE1 · 57,222원 (토스페이 · 무료취소 1/5 17:00).\n1/8~9 예약번호 26122100013F52YE1 · 숙소 1FEYH40 · 78,750원 (카카오페이 · 무료취소 1/6 17:00).\n✅ 연박(같은 객실) 요청 완료 — 체크인 때 프런트에서 한 번 더 확인.\n체크인 15:00 전이라 짐 보관 가능한지 프런트에 문의.' },
+    { id: 'd1-3', day: 1, start: '14:00', end: '15:30', status: 'must', info: '🛒 기본 필수 코스',
+      title: '속초중앙시장 점심 & 구경',
+      place: '속초시 중앙로 147 일대 (속초중앙시장)',
+      note: '기본 필수 코스! 시장 안을 한 바퀴 돌며 점심 해결.\n대표 먹거리: 닭강정 · 오징어순대/아바이순대 · 홍게다리·홍게라면 · 씨앗호떡.\n겨울이라 실내 시장 안이 따뜻하고 구경거리가 많아요.' },
+    { id: 'd1-4', day: 1, start: '15:30', end: '16:05', status: 'rec', info: '🍦 다다미방 디저트',
+      title: '카센 (중앙시장 옆 · 2층 다다미방)',
+      place: '속초중앙시장 바로 옆',
+      note: '2층 다다미방에서 홋카이도 스타일 우유 아이스크림 한 그릇.\n시장 구경 끝에 실내에서 잠깐 쉬기 좋아요.' },
+    { id: 'd1-5', day: 1, start: '16:05', end: '16:40', status: 'fixed', info: '🔑 스튜디오 패밀리 · 2박 연박',
+      title: '호텔 체크인 (르컬렉티브 속초중앙)',
+      place: '교동 1024-1 · 체스터톤스 속초 건물',
+      proofs: [
+        { img: 'res-hotel-1.jpg', title: '1박차 예약확정 (1/7~8 · 57,222원 · 261224050018D0YE1)', label: '🏨 1박차 예약확정 보기 ▸' },
+        { img: 'res-hotel-2.jpg', title: '2박차 예약확정 (1/8~9 · 78,750원 · 26122100013F52YE1)', label: '🏨 2박차 예약확정 보기 ▸' }
+      ],
+      note: '스튜디오 패밀리 [객실 업그레이드 제공] → 다음 날 [룸온리].\n✅ 연박 요청 완료 · 프런트에서 같은 객실 유지 & 2박차(15:00 체크인) 다시 확인.\n1/8~9 예약번호 26122100013F52YE1 · 실결제 78,750원 · 무료취소 1/6 17:00.\n⚠️ 아고다 1812987514 (94,510원 · 1/3 자동결제)는 취소 여부 앱에서 확인!' },
+    { id: 'd1-6', day: 1, start: '17:00', end: '18:00', status: 'rec', info: '🎡 대인 12,000 / 초등 6,000',
+      title: '속초아이 대관람차 + 청초호 일몰',
+      place: '청초호변 (호텔에서 가까움)',
+      note: '대인 12,000원 / 초등 6,000원 · 온풍기 가동 · 1/27 선고 전 운영 중.\n겨울 일몰 시간대에 타면 노을 + 호수 야경을 한 번에.' },
+    { id: 'd1-7', day: 1, start: '18:30', end: '20:00', status: 'rec', info: '🍖 12:00~23:00 · 예약 가능',
+      title: '도천 짚불구이 본점 저녁',
+      place: '강원 속초시 청초호반로 60',
+      note: '우대갈비·숙성 삼겹살 짚불구이.\n네이버 예약 가능 — 저녁 시간대 미리 예약해 두면 대기 없이 입장.' },
+    { id: 'd1-8', day: 1, start: '20:00', end: '21:00', status: 'opt', info: '🥖 소금빵 or 푸딩',
+      title: '칠성조선소 소금빵 or 코에오 디저트',
+      place: '칠성조선소 (청초호) · 코에오 (교동)',
+      note: '청초호 야경 산책 겸 칠성조선소 소금빵 포장, 또는 교동 코에오(이태원·성수 출신 로스터리)의 유키·푸딩.\n피곤하면 바로 숙소 복귀.' },
+    { id: 'd1-9', day: 1, start: '21:00', end: '22:00', status: 'opt', info: '🌙 내일 12:00 승진호',
+      title: '호텔 휴식 · 내일 준비',
+      place: '르컬렉티브 속초중앙',
+      note: '내일 1/8(금) 12:00 승진호 홍게 무한리필(고정).\n11:40 도착 목표로 09:00 전후 기상. 핫팩·장갑 챙겨 두기.' },
+
+    // ---------- Day 2 ----------
+    { id: 'd2-1', day: 2, start: '08:30', end: '09:30', status: 'rec', info: '☕ 룸온리 · 조식 없음',
+      title: '아침 커피 & 빵 (코에오 or 칠성조선소)',
+      place: '코에오 (교동) · 칠성조선소 (청초호)',
+      note: '호텔 조식이 없는 룸온리라 가볍게 해결.\n코에오 로스터리 커피·푸딩 또는 칠성조선소 소금빵 + 커피. (겨울 영업시간 현장 확인)\n*1/8(금) 오전: 1박차 체크아웃 11:00 · 2박차 체크인 15:00인 두 건 예약 — 연박 요청 완료 상태라 프런트에 한 번 더 확인.' },
+    { id: 'd2-2', day: 2, start: '09:30', end: '10:40', status: 'rec', info: '⛴️ 편도 대인 500 / 초등 300',
+      title: '아바이마을 & 갯배 체험',
+      place: '속초시 청호동 아바이마을 · 갯배 선착장',
+      note: '손으로 줄을 당겨 건너는 속초 명물 갯배!\n편도 대인 500원 / 초등 300원 (3인 왕복 2,600원) · 신용카드 전용 · 11~4월 05:30~22:30.\n눈 덮인 아바이마을 골목 산책 + 아바이순대 구경.' },
+    { id: 'd2-3', day: 2, start: '10:50', end: '11:40', status: 'rec', info: '☕ ★4.6 · 10:00~22:00',
+      title: '카페 셜터 SHLTR (바다 보며 몸 녹이기)',
+      place: '속초시 청호동 청호해안길 97',
+      note: '청호해안길 바다 카페 · ★4.6 · 10:00~22:00.\n승진호·속초해수욕장 동선이라 갯배 후 잠깐 들르기 딱 좋아요.\n따뜻한 음료로 12:00 홍게 전 워밍업.' },
+    { id: 'd2-4', day: 2, start: '12:00', end: '13:40', status: 'fixed', info: '🦀 100분 · 3인 99,000원',
+      title: '승진호 홍게 무한리필 (고정)',
+      place: '강원 속초시 설악금강대교로 105-1 · 033-631-2220',
+      note: '1/8(금) 점심 고정! 성인 37,000원×2 + 초등 25,000원 = 99,000원 · 100분.\n웨이팅 시 캐치테이블로 줄 서기 — 11:40~11:50쯤 도착해 이름 올려두기.\n속초 단골 홍게집, 뜨거운 홍게살로 배 채우기.' },
+    { id: 'd2-5', day: 2, start: '14:00', end: '15:20', status: 'rec', info: '🎬 실내 AI·VR 미디어아트',
+      title: '뮤지엄엑스 (실내 미디어아트)',
+      place: '속초시 영랑동',
+      note: '4층 규모 AI·VR 미디어아트 + 미끄럼틀(키 130cm 이상) — 온유가 좋아할 실내 체험.\n추위·눈을 피하며 1시간 남짓 놀기 좋아요. (운영시간·요금 현장 확인)' },
+    { id: 'd2-6', day: 2, start: '15:30', end: '16:30', status: 'opt', info: '🏔️ 무료 · 실내 암벽체험',
+      title: '국립산악박물관 (무료 실내)',
+      place: '속초시 노학동',
+      note: '무료 · 3m 암벽체험·고산체험실 — 에너지 넘치는 온유에게 추천.\n뮤지엄엑스 대신 시간이 남으면 이쪽으로. (또는 얼라이브 하트·다이내믹 메이즈 액션패키지 18,000원)' },
+    { id: 'd2-7', day: 2, start: '17:00', end: '18:20', status: 'rec', info: '🐟 물회·전복죽·오징어순대',
+      title: '저녁: 청초수물회 속초본점',
+      place: '속초시 엑스포로 12-36',
+      note: '물회·전복죽·오징어순대 — 홍게 뒤엔 시원한 물회가 딱.\n대안: 88생선구이(모듬정식 20,000원 · 15~16:30 브레이크) / 상남자스테이크 엑스포점(온유 취향 파스타 8,900원~).' },
+    { id: 'd2-8', day: 2, start: '19:00', end: '19:40', status: 'must', info: '✨ 무료 · 금·토 19:00 / 20:00',
+      title: '빛의 바다, 속초 (1/8 금요일 저녁 핵심!)',
+      place: '속초해수욕장 남문 모래사장 (속초시 해오름로 190)',
+      note: '무료 대형 미디어아트 · 가로 70m×세로 15m · 1·2부 합쳐 40분.\n동절기(11~2월) 금·토 19:00·20:00만 상영 → 1/8(금) 저녁이 기회!\n주차는 속초해수욕장 공영주차장(유료) · 바닷바람 차니 핫팩·목도리 필수. 20:00 회차로 여유 있게 봐도 OK.' },
+    { id: 'd2-9', day: 2, start: '20:20', end: '21:00', status: 'opt', info: '🌊 밤바다 산책',
+      title: '속초해수욕장 밤바다 산책 후 호텔 복귀',
+      place: '속초해수욕장 → 르컬렉티브 속초중앙',
+      note: '빛의 바다 끝나고 해변 산책 한 바퀴.\n체감 온도가 낮으니 30분 넘기지 않기. 호텔에서 따뜻한 차 한 잔.' },
+
+    // ---------- Day 3 ----------
+    { id: 'd3-1', day: 3, start: '09:00', end: '09:40', status: 'rec', info: '🧳 체크아웃 준비',
+      title: '기상 · 짐 정리 · 커피 한 잔',
+      place: '르컬렉티브 속초중앙 (스튜디오 패밀리)',
+      note: '체크아웃 11:00 · 일찍 나가려고 09:40에 짐 싣기.\n감자송편·소금빵 살 자리도 가방에 남겨 두기.' },
+    { id: 'd3-2', day: 3, start: '09:40', end: '10:00', status: 'fixed', info: '🔑 짐은 차에 싣기',
+      title: '호텔 체크아웃 → 동명동 이동',
+      place: '교동 1024-1 → 동명동 번영로105번길 (차 약 5분)',
+      note: '체크아웃 후 차로 5분 거리 감자옹심이로 이동.\n주차는 가게 앞/건물 마당 약 5대 가능.' },
+    { id: 'd3-3', day: 3, start: '10:00', end: '11:00', status: 'must', info: '🥔 10:00~15:00 · 일 휴무',
+      title: '감자옹심이 아점 (동명동 · 1999년 28년 전통)',
+      place: '강원특별자치도 속초시 번영로105번길 30 (동명동 513-79) · 033-633-8766',
+      proofs: [
+        { img: 'menu-ongsimi.jpg', title: '감자옹심이 메뉴판 (직접 찍어 보내준 사진)', label: '📷 메뉴판 사진 보기 ▸' }
+      ],
+      note: '1/9(토) 10:00 오픈하자마자 아점! 월~토 10:00~15:00 (일요일 휴무 · 점심 장사만) · 2025.12 모범음식점.\n메뉴: 감자옹심이 11,000 / 감자옹심이칼국수 10,000 / 감자전 9,000 (주문 시 강판에 갈아 바로 만듦) / 감자송편 6,000 / 감자술 7,000.\n3인 추천: 감자옹심이 3그릇 + 감자전 1 = 42,000원.\n포장·택배 가능 — 옹심이 1인분 300g 11,000원(육수 포함, 5인분 이상), 감자송편 5인분 35,000원 / 10인분 65,000원.' },
+    { id: 'd3-4', day: 3, start: '11:00', end: '11:15', status: 'rec', info: '🍦 도보 1분',
+      title: '설악젤라또 디저트 (바로 옆 골목)',
+      place: '속초시 번영로105번길 13 (감자옹심이에서 도보 1분)',
+      note: '같은 길에 있는 설악젤라또 — 초당옥수수·메밀리조.\n아침 영업 여부는 현장에서 확인.' },
+    { id: 'd3-5', day: 3, start: '11:20', end: '11:50', status: 'rec', info: '🚙 차 약 25분',
+      title: '설악동 이동',
+      place: '동명동 → 설악동 케이블카 승강장',
+      note: '토요일 오전 주차장이 붐빌 수 있어 서둘러 이동.' },
+    { id: 'd3-6', day: 3, start: '12:00', end: '13:20', status: 'rec', info: '🚡 왕복 대인 16,000 / 초등 12,000',
+      title: '설악케이블카 (권금성 설경)',
+      place: '속초시 설악동 케이블카 승강장',
+      note: '왕복 대인 16,000원 / 초등 12,000원 · 사전예약 불가(현장 발권).\n⚠️ 캐빈 내 난방 없음 → 핫팩·방한 필수. 바람·기상 통제 여부 당일 아침 확인.' },
+    { id: 'd3-7', day: 3, start: '13:30', end: '14:40', status: 'rec', info: '♨️ 실내 사우나 대인 11,000',
+      title: '척산온천휴양촌 (실내 사우나로 몸 녹이기)',
+      place: '속초시 노학동 척산온천',
+      note: '실내 사우나 대인 11,000원. ⚠️ 척산족욕공원은 12~1월 겨울 휴장 → 실내 척산온천휴양촌 이용.\n설악동에서 차로 가깝고, 서울 올라가는 길에 들르기 좋아요.' },
+    { id: 'd3-8', day: 3, start: '15:00', end: '17:30', status: 'fixed', info: '🚙 약 190km · 2시간 20분',
+      title: '속초 출발 → 서울 귀가 (진한 갈색 싼타페)',
+      place: '속초 → 서울양양고속도로 → 서울',
+      note: '15:00 출발 → 17:20~17:40 서울 도착 예상.\n인제·홍천 방향 토요일 오후 정체 가능 — 출발 전 교통 확인. 안전 운전!\n포장한 감자송편·소금빵 챙기기.' }
+  ];
+
+  // Hot place vault
+  const HOT = [
+    { cat: '카페', name: '코에오', desc: '교동 · 이태원·성수 출신 로스터리. 시그니처 유키와 푸딩.', meta: '📍 교동', day: 2, place: '속초시 교동', note: '이태원·성수 출신 로스터리 · 시그니처 유키·푸딩. (영업시간 현장 확인)' },
+    { cat: '카페', name: '카페 셜터 SHLTR', desc: '청호동 청호해안길 97 · ★4.6 · 10:00~22:00. 승진호·해수욕장 동선, 바다 보며 커피.', meta: '📍 청호동 청호해안길 97', day: 2, place: '속초시 청호동 청호해안길 97', note: '★4.6 · 10:00~22:00 · 바다 보며 커피. 승진호·속초해수욕장 동선.' },
+    { cat: '카페', name: '카센', desc: '중앙시장 옆 · 2층 다다미방 + 홋카이도 스타일 우유 아이스크림.', meta: '📍 속초중앙시장 옆', day: 1, place: '속초중앙시장 바로 옆', note: '2층 다다미방 + 홋카이도 스타일 우유 아이스크림.' },
+    { cat: '카페', name: '칠성조선소', desc: '청초호변 · 소금빵. 저녁 산책 겸 포장하기 좋아요.', meta: '📍 청초호변', day: 1, place: '속초 청초호변', note: '청초호변 소금빵. 저녁 산책 겸 포장.' },
+    { cat: '디저트', name: '설악젤라또', desc: '동명동 번영로105번길 13 · 초당옥수수·메밀리조. 감자옹심이에서 도보 1분!', meta: '📍 번영로105번길 13', day: 3, place: '속초시 번영로105번길 13 (감자옹심이 도보 1분)', note: '초당옥수수·메밀리조 젤라또. 감자옹심이 바로 옆 골목.' },
+    { cat: '식당', name: '청초수물회 속초본점', desc: '엑스포로 12-36 · 물회·전복죽·오징어순대.', meta: '📍 엑스포로 12-36', day: 2, place: '속초시 엑스포로 12-36', note: '물회·전복죽·오징어순대.' },
+    { cat: '식당', name: '88생선구이', desc: '모듬정식 20,000원 · 15:00~16:30 브레이크.', meta: '⏰ 브레이크 15:00~16:30', day: 2, place: '속초', note: '모듬정식 20,000원. 15:00~16:30 브레이크 타임.' },
+    { cat: '식당', name: '상남자스테이크 엑스포점', desc: '온유 취향 파스타 8,900원~.', meta: '📍 엑스포점', day: 2, place: '속초 엑스포점', note: '아이 취향 파스타 8,900원~.' },
+    { cat: '체험', name: '과자의성', desc: '베이킹 체험 — 온유랑 달콤한 시간 보내기.', meta: '🧁 베이킹 체험', day: 2, place: '속초', note: '베이킹 체험. (예약·요금 현장 확인)' },
+    { cat: '베이커리', name: '원강희제과점', desc: '노학동 울산바위길 9-1 · 쫄식빵 8,000원·기둥빵 10,000원·마카다미아·카야버터 · 1인 3박스 제한 · 무료 커피.', meta: '🕕 금~월 06:00~소진 · 화·수·목 휴무', day: 2, start: '08:30', end: '09:10', place: '속초시 노학동 울산바위길 9-1', note: '금~월 06:00~소진 시 마감 · 화·수·목 휴무 (1/8 금 열림!).\n쫄식빵 8,000원 · 기둥빵 10,000원 · 마카다미아 · 카야버터.\n1인 3박스 제한 · 무료 커피. 이른 아침 빵 사러 가기 좋아요.' },
+    { cat: '베이커리', name: '히응커피', desc: '교동 945-4 · ★4.6 · 소금빵·샌드위치.', meta: '🕚 금~일 11:00~18:00 · 수·목 휴무', day: 2, start: '15:30', end: '16:30', place: '속초시 교동 945-4', note: '★4.6 · 소금빵·샌드위치.\n금~일 11:00~18:00 · 수·목 휴무 → 1/7(목)은 쉬고, 1/8(금)에 열려요.' },
+    { cat: '베이커리', name: '속초옥수수소금빵', desc: '중앙시장 입구 수복로187번길 1 · 매일 09:00~19:00 · 옥수수소금빵·아이스크림.', meta: '🕘 매일 09:00~19:00', day: 1, start: '14:30', end: '15:15', place: '속초시 수복로187번길 1 (중앙시장 입구)', note: '매일 09:00~19:00 · 옥수수소금빵·아이스크림.\n중앙시장 구경 끝에 들르기 딱 좋아요.' },
+    { cat: '베이커리', name: '방앗간베이글', desc: '중앙시장 옆 수복로187번길 3 · ★5.0 · 목~일 10:00~19:00 (화·수 휴무).', meta: '🥯 목~일 10:00~19:00 · 화·수 휴무', day: 1, start: '15:00', end: '15:30', place: '속초시 수복로187번길 3 (중앙시장 옆)', note: '★5.0 · 목~일 10:00~19:00 · 화·수 휴무 → 1/7(목)~1/9(토) 모두 영업.\n중앙시장 바로 옆.' },
+    { cat: '베이커리', name: '사잇베이커리', desc: '교동 · 즉석 그릴드치즈 샌드위치.', meta: '📍 교동', day: 2, start: '15:30', end: '16:20', place: '속초시 교동', note: '즉석 그릴드치즈 샌드위치. (영업시간 현장 확인)' },
+    { cat: '베이커리', name: '카페너래', desc: '노학동 · 울산바위 설경 통창 + 옥수수라테 대형 베이커리 카페.', meta: '📍 노학동 · 설경 통창', day: 2, start: '15:30', end: '16:40', place: '속초시 노학동', note: '울산바위 설경이 보이는 통창 + 옥수수라테. 대형 베이커리 카페. (영업시간 현장 확인)' }
+  ];
+  const HOT_MINI = [
+    { name: '뮤지엄엑스', desc: '영랑동 · 4층 AI·VR 미디어아트 + 미끄럼틀(키 130cm↑)', day: 2, place: '속초시 영랑동', note: '4층 AI·VR 미디어아트 + 미끄럼틀(키 130cm 이상).' },
+    { name: '국립산악박물관', desc: '노학동 · 무료 · 3m 암벽체험·고산체험실', day: 2, place: '속초시 노학동', note: '무료 실내 · 3m 암벽체험·고산체험실.' },
+    { name: '얼라이브 하트 & 다이내믹 메이즈', desc: '노학동 · 액션패키지 18,000원', day: 2, place: '속초시 노학동', note: '액션패키지 18,000원.' },
+    { name: '도천 짚불구이 본점', desc: '청초호반로 60 · 우대갈비·숙성 삼겹살 · 12:00~23:00 · 네이버 예약 가능', day: 1, place: '속초시 청초호반로 60', note: '우대갈비·숙성 삼겹살 · 12:00~23:00 · 네이버 예약 가능.' },
+    { name: '속초시립박물관', desc: '겨울 입장 마감 16:00 (17:00 종료)', day: 2, place: '속초시립박물관', note: '겨울 입장 마감 16:00, 17:00 종료.' }
+  ];
+
+  function loadState() {
+    try {
+      const s = localStorage.getItem(STORE_KEY);
+      if (s) {
+        const p = JSON.parse(s);
+        if (p && Array.isArray(p.items)) return { items: p.items, votes: p.votes || {}, comments: p.comments || {}, checks: p.checks || {} };
+      }
+    } catch (e) {}
+    return { items: DEFAULT_ITEMS.map(x => JSON.parse(JSON.stringify(x))), votes: {}, comments: {}, checks: {} };
+  }
+  let state = loadState();
+  const openCmts = new Set();
+  let activeAuthor = 0;
+  let editId = null;
+  let confirmCb = null;
+
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function toMin(hhmm) { const a = (hhmm || '00:00').split(':').map(Number); return (isNaN(a[0]) ? 0 : a[0]) * 60 + (isNaN(a[1]) ? 0 : a[1]); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+  function defaultItem(id) { return DEFAULT_ITEMS.find(x => x.id === id); }
+
+  function renderDay(day) {
+    const panel = document.getElementById('timeline-' + day);
+    const prog = document.getElementById('prog-' + day);
+    if (!panel) return;
+    const list = state.items.filter(x => Number(x.day) === day).sort((a, b) => toMin(a.start) - toMin(b.start));
+    const okAll = list.filter(it => { const vs = state.votes[it.id] || []; return vs[0] === 'ok' && vs[1] === 'ok' && vs[2] === 'ok'; }).length;
+    if (prog) prog.textContent = list.length ? ('전원 동의 ' + okAll + '/' + list.length) : '일정 없음';
+
+    panel.innerHTML = list.map(it => {
+      const vs = state.votes[it.id] || [null, null, null];
+      const okCnt = vs.filter(v => v === 'ok').length;
+      const cmts = state.comments[it.id] || [];
+      const isOpen = openCmts.has(it.id);
+      const st = STATUS[it.status] || STATUS.rec;
+      const d = defaultItem(it.id) || {};
+      const proofs = it.proofs || d.proofs || [];
+      return `
+      <div class="tl-item is-${esc(it.status)}">
+        <div class="tl-time"><div class="t-start">${esc(it.start)}</div>${it.end ? `<div class="t-dur">~${esc(it.end)}</div>` : ''}</div>
+        <article class="card">
+          <div class="c-top">
+            <div style="min-width:0; flex:1;">
+              <div class="c-tags">
+                <span class="tag ${st.cls}">${st.label}</span>
+                ${it.info ? `<span class="tag tag-info">${esc(it.info)}</span>` : ''}
+              </div>
+              <h3 class="c-title">${esc(it.title)}</h3>
+            </div>
+            <button class="btn-edit" type="button" data-edit="${esc(it.id)}">수정</button>
+          </div>
+          ${it.place ? `<div class="c-place">📍 ${esc(it.place)}</div>` : ''}
+          ${it.note ? `<p class="c-note">${esc(it.note)}</p>` : ''}
+          ${proofs.map(p => `<button class="proof-btn" type="button" data-proof="${esc(p.img)}" data-proof-title="${esc(p.title)}">${esc(p.label || '🧾 확인 캡처 보기 ▸')}</button>`).join('')}
+          <div class="vote-wrap">
+            <div class="vote-head">
+              <span>우리 가족 동의 체크</span>
+              <span class="agree-pill ${okCnt === 3 ? 'all' : ''}">${okCnt === 3 ? '3/3 전원 동의' : okCnt + '/3'}</span>
+            </div>
+            <div class="vote-grid">
+              ${[0, 1, 2].map(i => {
+                const v = vs[i];
+                const cls = v === 'ok' ? 'ok' : (v === 'hold' ? 'hold' : (v === 'no' ? 'no' : ''));
+                const txt = v === 'ok' ? '✓ 동의' : (v === 'hold' ? '? 보류' : (v === 'no' ? '✕ 패스' : '미응답'));
+                return `<button class="v-btn ${cls}" type="button" data-vote="${esc(it.id)}" data-m="${i}">${MEMBERS[i]}<small>${txt}</small></button>`;
+              }).join('')}
+            </div>
+            <button class="cmt-toggle" type="button" data-toggle="${esc(it.id)}">💬 코멘트 ${cmts.length ? '(' + cmts.length + ')' : '남기기'} ${isOpen ? '▲' : '▼'}</button>
+            ${isOpen ? `
+            <div class="cmt-box">
+              ${cmts.map(c => `
+                <div class="cmt-row">
+                  <div><span class="cmt-who" style="color:${MEMBER_COLORS[c.a]}">${MEMBERS[c.a]}</span>${esc(c.t)}</div>
+                  <button class="cmt-del" type="button" data-del-cmt="${esc(it.id)}" data-cid="${esc(c.id)}">✕</button>
+                </div>`).join('') || `<div style="font-size:11.5px; color:var(--ink-3);">첫 코멘트를 남겨 보세요!</div>`}
+              <div class="cmt-authors">
+                ${[0, 1, 2].map(i => `<button type="button" class="a-pick ${activeAuthor === i ? 'active' : ''}" data-author="${i}">${MEMBERS[i]}</button>`).join('')}
+              </div>
+              <div class="cmt-input-row">
+                <input class="cmt-input" type="text" placeholder="${MEMBERS[activeAuthor]}님 의견..." data-input="${esc(it.id)}">
+                <button type="button" class="cmt-send" data-send="${esc(it.id)}">등록</button>
+              </div>
+            </div>` : ''}
+          </div>
+        </article>
+      </div>`;
+    }).join('') || `<div style="padding:14px; text-align:center; font-size:13px; color:var(--ink-3);">아직 일정이 없어요. 아래 버튼으로 추가해 보세요!</div>`;
+  }
+
+  function renderHot() {
+    const grid = document.getElementById('hotGrid');
+    if (grid) {
+      grid.innerHTML = HOT.map((h, i) => `
+        <div class="hot-card">
+          <div class="hot-top">
+            <span class="hot-cat cat-${esc(h.cat)}">${esc(h.cat)}</span>
+            <button class="hot-add" type="button" data-add-hot="${i}">+ 일정에 담기</button>
+          </div>
+          <div class="hot-name">${esc(h.name)}</div>
+          <div class="hot-desc">${esc(h.desc)}</div>
+          <div class="hot-meta">${esc(h.meta)}</div>
+        </div>`).join('');
+    }
+    const mini = document.getElementById('hotMini');
+    if (mini) {
+      mini.innerHTML = HOT_MINI.map((h, i) => `
+        <div class="hot-mini-row">
+          <div class="hot-mini-main">
+            <div class="hot-mini-name">${esc(h.name)}</div>
+            <div class="hot-mini-desc">${esc(h.desc)}</div>
+          </div>
+          <button class="hot-add" type="button" data-add-mini="${i}">+ 담기</button>
+        </div>`).join('');
+    }
+  }
+
+  function renderChecks() {
+    document.querySelectorAll('[data-check]').forEach(inp => {
+      const id = inp.getAttribute('data-check');
+      inp.checked = !!state.checks[id];
+      const lab = inp.closest('.check-item');
+      if (lab) lab.classList.toggle('done', inp.checked);
+    });
+  }
+
+  function renderAll() { [1, 2, 3].forEach(renderDay); renderChecks(); }
+
+  // ----- global click handlers -----
+  document.body.addEventListener('click', e => {
+    const nav = e.target.closest('[data-goto]');
+    if (nav) {
+      const el = document.querySelector(nav.getAttribute('data-goto'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const vb = e.target.closest('[data-vote]');
+    if (vb) {
+      const id = vb.getAttribute('data-vote'), m = Number(vb.getAttribute('data-m'));
+      const cur = (state.votes[id] || [null, null, null]).slice();
+      cur[m] = cur[m] === 'ok' ? 'hold' : (cur[m] === 'hold' ? 'no' : (cur[m] === 'no' ? null : 'ok'));
+      state.votes[id] = cur;
+      save(); renderAll(); return;
+    }
+    const eb = e.target.closest('[data-edit]');
+    if (eb) { openEdit(eb.getAttribute('data-edit')); return; }
+    const ab = e.target.closest('[data-add-day]');
+    if (ab) { openEdit(null, Number(ab.getAttribute('data-add-day'))); return; }
+    const ah = e.target.closest('[data-add-hot]');
+    if (ah) {
+      const h = HOT[Number(ah.getAttribute('data-add-hot'))];
+      if (h) openEdit(null, h.day, { title: h.name, place: h.place, note: h.note + '\n(핫플 보관함에서 담음 — 시간은 자유롭게 수정)', start: h.start, end: h.end }, true);
+      return;
+    }
+    const am = e.target.closest('[data-add-mini]');
+    if (am) {
+      const h = HOT_MINI[Number(am.getAttribute('data-add-mini'))];
+      if (h) openEdit(null, h.day, { title: h.name, place: h.place, note: h.note + '\n(핫플 보관함에서 담음 — 시간은 자유롭게 수정)', start: h.start, end: h.end }, true);
+      return;
+    }
+    const tb = e.target.closest('[data-toggle]');
+    if (tb) {
+      const id = tb.getAttribute('data-toggle');
+      if (openCmts.has(id)) openCmts.delete(id); else openCmts.add(id);
+      renderAll(); return;
+    }
+    const au = e.target.closest('[data-author]');
+    if (au) { activeAuthor = Number(au.getAttribute('data-author')); renderAll(); return; }
+    const sb = e.target.closest('[data-send]');
+    if (sb) {
+      const id = sb.getAttribute('data-send');
+      const inp = document.querySelector('[data-input="' + CSS.escape(id) + '"]');
+      const t = (inp && inp.value || '').trim();
+      if (!t) return;
+      state.comments[id] = state.comments[id] || [];
+      state.comments[id].push({ id: Date.now().toString(36), a: activeAuthor, t: t });
+      save(); renderAll(); toast('코멘트 등록!'); return;
+    }
+    const dc = e.target.closest('[data-del-cmt]');
+    if (dc) {
+      const id = dc.getAttribute('data-del-cmt'), cid = dc.getAttribute('data-cid');
+      state.comments[id] = (state.comments[id] || []).filter(c => c.id !== cid);
+      save(); renderAll(); toast('삭제했어요');
+    }
+  });
+
+  document.body.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('[data-input]')) {
+      const id = e.target.getAttribute('data-input');
+      const btn = document.querySelector('[data-send="' + CSS.escape(id) + '"]');
+      if (btn) btn.click();
+    }
+  });
+
+  document.body.addEventListener('change', e => {
+    const cb = e.target.closest('[data-check]');
+    if (cb) {
+      state.checks[cb.getAttribute('data-check')] = cb.checked;
+      save();
+      const lab = cb.closest('.check-item');
+      if (lab) lab.classList.toggle('done', cb.checked);
+      toast(cb.checked ? '체크 완료!' : '체크 해제');
+    }
+  });
+
+  // ----- edit modal -----
+  const editModal = document.getElementById('editModal');
+  let addFromHot = false;
+  function openEdit(id, defDay, prefill, fromHot) {
+    editId = id;
+    addFromHot = !!fromHot;
+    const isNew = !id;
+    document.getElementById('modalTitle').textContent = isNew ? '새 일정 추가' : '일정 수정';
+    document.getElementById('btnDelete').style.display = isNew ? 'none' : 'inline-block';
+    if (isNew) {
+      document.getElementById('fDay').value = String(defDay || 1);
+      document.getElementById('fStatus').value = 'rec';
+      document.getElementById('fStart').value = prefill && prefill.start ? prefill.start : '15:00';
+      document.getElementById('fEnd').value = prefill && prefill.end ? prefill.end : '16:00';
+      document.getElementById('fTitle').value = prefill ? prefill.title : '';
+      document.getElementById('fPlace').value = prefill ? (prefill.place || '') : '';
+      document.getElementById('fNote').value = prefill ? (prefill.note || '') : '';
+    } else {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('fDay').value = String(it.day);
+      document.getElementById('fStatus').value = STATUS[it.status] ? it.status : 'rec';
+      document.getElementById('fStart').value = it.start || '10:00';
+      document.getElementById('fEnd').value = it.end || '11:00';
+      document.getElementById('fTitle').value = it.title || '';
+      document.getElementById('fPlace').value = it.place || '';
+      document.getElementById('fNote').value = it.note || '';
+    }
+    editModal.classList.add('open');
+  }
+  const closeEdit = () => editModal.classList.remove('open');
+  document.getElementById('btnCancel').addEventListener('click', closeEdit);
+  editModal.addEventListener('click', e => { if (e.target === editModal) closeEdit(); });
+  document.getElementById('btnSave').addEventListener('click', () => {
+    const title = document.getElementById('fTitle').value.trim();
+    if (!title) { toast('제목을 입력해 주세요'); return; }
+    const prev = editId ? state.items.find(x => x.id === editId) : null;
+    const def = editId ? defaultItem(editId) : null;
+    const obj = {
+      id: editId || ('u_' + Date.now().toString(36)),
+      day: Number(document.getElementById('fDay').value),
+      status: document.getElementById('fStatus').value,
+      start: document.getElementById('fStart').value || '10:00',
+      end: document.getElementById('fEnd').value || '11:00',
+      info: (prev && prev.info) || '',
+      title: title,
+      place: document.getElementById('fPlace').value.trim(),
+      note: document.getElementById('fNote').value.trim()
+    };
+    const proofs = (prev && prev.proofs) || (def && def.proofs) || [];
+    if (proofs.length) obj.proofs = JSON.parse(JSON.stringify(proofs));
+    const idx = state.items.findIndex(x => x.id === obj.id);
+    if (idx >= 0) state.items[idx] = obj; else state.items.push(obj);
+    save(); closeEdit(); renderAll();
+    toast(idx >= 0 ? '수정 완료!' : '일정에 담았어요!');
+    if (idx < 0) {
+      const target = document.getElementById('day' + obj.day);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    }
+  });
+  document.getElementById('btnDelete').addEventListener('click', () => {
+    if (!editId) return;
+    openConfirm('일정 삭제', '이 일정을 지울까요?', () => {
+      state.items = state.items.filter(x => x.id !== editId);
+      save(); closeEdit(); renderAll(); toast('삭제했어요');
+    });
+  });
+
+  function openConfirm(t, d, fn) {
+    document.getElementById('cTitle').textContent = t;
+    document.getElementById('cDesc').textContent = d;
+    confirmCb = fn;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+  document.getElementById('cNo').addEventListener('click', () => document.getElementById('confirmModal').classList.remove('open'));
+  document.getElementById('cYes').addEventListener('click', () => {
+    document.getElementById('confirmModal').classList.remove('open');
+    if (confirmCb) confirmCb();
+  });
+
+  // ----- share (copies current page URL) -----
+  async function copyText(text) {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  document.getElementById('btnShareLink').addEventListener('click', async () => {
+    const url = location.href;
+    const ok = await copyText(url);
+    toast(ok ? '현재 페이지 주소 복사 완료!' : url);
+  });
+
+  document.getElementById('btnCopySummary').addEventListener('click', async () => {
+    const lines = ['[2027 속초 겨울 가족 여행 · 1/7~1/9 · 2박 3일]'];
+    [1, 2, 3].forEach(d => {
+      lines.push('');
+      lines.push('■ ' + d + '일차');
+      state.items.filter(x => Number(x.day) === d).sort((a, b) => toMin(a.start) - toMin(b.start)).forEach(it => {
+        const st = STATUS[it.status] ? STATUS[it.status].label : '추천';
+        const vs = state.votes[it.id] || [];
+        lines.push('- ' + it.start + ' [' + st + '] ' + it.title + ' (' + vs.filter(v => v === 'ok').length + '/3 동의)');
+      });
+    });
+    const ok = await copyText(lines.join('\n'));
+    toast(ok ? '텍스트 요약 복사 완료!' : '복사 실패');
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    openConfirm('초기 일정 복원', '수정·투표·코멘트·체크를 모두 처음 상태로 돌릴까요?', () => {
+      state = { items: DEFAULT_ITEMS.map(x => JSON.parse(JSON.stringify(x))), votes: {}, comments: {}, checks: {} };
+      save(); renderAll(); toast('초기화 완료');
+    });
+  });
+
+  // ----- lightbox -----
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTitle = document.getElementById('lbTitle');
+  const closeLb = () => { lightbox.classList.remove('open'); lbImg.src = ''; };
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-proof]');
+    if (!btn) return;
+    const key = btn.getAttribute('data-proof');
+    lbTitle.textContent = btn.getAttribute('data-proof-title') || '확인 사진';
+    lbImg.src = key.indexOf('images/') === 0 ? key : ('images/' + key);
+    lightbox.classList.add('open');
+  });
+
+  // ----- nav active highlight -----
+  const navBtns = Array.from(document.querySelectorAll('.jump-links .j-btn'));
+  const sectionIds = navBtns.map(b => b.getAttribute('href').slice(1));
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const id = en.target.id;
+          navBtns.forEach(b => b.classList.toggle('active', b.getAttribute('href') === '#' + id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sectionIds.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+  }
+
+  renderHot();
+  renderAll();
+})();
+</script>
+</body>
+</html>
