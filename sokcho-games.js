@@ -7,6 +7,9 @@
   'use strict';
 
   var GAME_KEY = 'sokcho27_games_v1';
+  // Original <script src> of this file, captured while it is executing (used to
+  // locate the same-origin Stockfish Web Worker next to this script).
+  var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
 
   function safeGet(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -1305,12 +1308,389 @@
   }
 
   // ============================================================
+  // STOCKFISH (real UCI engine in a Web Worker — pure-JS asm.js single file,
+  // no SharedArrayBuffer / COOP / COEP required; silent JS fallback if it fails)
+  // ============================================================
+  function nowMs() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+  function sqFromName(name) {
+    if (!name || name.length < 2) return -1;
+    var c = FILES.indexOf(name.charAt(0));
+    var r = Number(name.charAt(1));
+    if (c < 0 || !(r >= 1 && r <= 8)) return -1;
+    return (8 - r) * 8 + c;
+  }
+
+  // FEN from the live chess.st (piece placement, side to move, castling, ep, clocks)
+  function buildFEN(st) {
+    var b = st.board;
+    var rows = [];
+    for (var r = 0; r < 8; r++) {
+      var s = '', empty = 0;
+      for (var c = 0; c < 8; c++) {
+        var p = b[r * 8 + c];
+        if (!p) { empty++; continue; }
+        if (empty) { s += String(empty); empty = 0; }
+        s += p;
+      }
+      if (empty) s += String(empty);
+      rows.push(s);
+    }
+    var cas = '';
+    if (st.castling.wk && b[60] === 'K' && b[63] === 'R') cas += 'K';
+    if (st.castling.wq && b[60] === 'K' && b[56] === 'R') cas += 'Q';
+    if (st.castling.bk && b[4] === 'k' && b[7] === 'r') cas += 'k';
+    if (st.castling.bq && b[4] === 'k' && b[0] === 'r') cas += 'q';
+    if (!cas) cas = '-';
+    var ep = '-';
+    if (st.ep >= 0 && st.ep < 64) ep = sqName(st.ep);
+    var hm = (typeof st.halfmove === 'number' && isFinite(st.halfmove)) ? Math.max(0, Math.round(st.halfmove)) : 0;
+    var fm = (typeof st.fullmove === 'number' && isFinite(st.fullmove) && st.fullmove > 0) ? Math.round(st.fullmove) : 1;
+    return rows.join('/') + ' ' + (st.turn === 'b' ? 'b' : 'w') + ' ' + cas + ' ' + ep + ' ' + hm + ' ' + fm;
+  }
+
+  // Map Lv 1–20 to Stockfish UCI strength settings.
+  // 초급 1–5 / 중급 6–10 / 고급 11–15 / 마스터 16–20 (20 = 최대 강도)
+  var SF_LEVEL_TABLE = [
+    { skill: 0,  depth: 1,  movetime: 120 },   // Lv 1  초급
+    { skill: 1,  depth: 1,  movetime: 150 },   // Lv 2
+    { skill: 2,  depth: 2,  movetime: 180 },   // Lv 3
+    { skill: 3,  depth: 2,  movetime: 220 },   // Lv 4
+    { skill: 5,  depth: 3,  movetime: 250 },   // Lv 5
+    { skill: 7,  depth: 5,  movetime: 400 },   // Lv 6  중급
+    { skill: 9,  depth: 5,  movetime: 450 },   // Lv 7
+    { skill: 10, depth: 6,  movetime: 520 },   // Lv 8
+    { skill: 11, depth: 7,  movetime: 600 },   // Lv 9
+    { skill: 12, depth: 8,  movetime: 700 },   // Lv 10
+    { skill: 14, depth: 10, movetime: 900 },   // Lv 11 고급
+    { skill: 15, depth: 10, movetime: 1000 },  // Lv 12
+    { skill: 16, depth: 11, movetime: 1100 },  // Lv 13
+    { skill: 17, depth: 12, movetime: 1250 },  // Lv 14
+    { skill: 18, depth: 13, movetime: 1400 },  // Lv 15
+    { skill: 19, depth: 14, movetime: 1700 },  // Lv 16 마스터
+    { skill: 19, depth: 15, movetime: 1900 },  // Lv 17
+    { skill: 20, depth: 16, movetime: 2100 },  // Lv 18
+    { skill: 20, depth: 17, movetime: 2300 },  // Lv 19
+    { skill: 20, depth: 0,  movetime: 2500 }   // Lv 20 = MAX (Skill 20, UCI_LimitStrength false, 2.5s deep search)
+  ];
+  function stockfishLevelConfig(level) {
+    var lv = clamp(Math.round(Number(level) || 1), 1, 20);
+    var c = SF_LEVEL_TABLE[lv - 1];
+    return { lv: lv, skill: c.skill, depth: c.depth, movetime: c.movetime, limitStrength: false };
+  }
+
+  // UCI bestmove (e2e4, e7e8q, ...) -> legal move object from our own generator
+  function uciToLegalMove(st, uci) {
+    if (!uci) return null;
+    uci = String(uci).trim();
+    if (uci.length < 4 || uci === '(none)') return null;
+    var from = sqFromName(uci.slice(0, 2));
+    var to = sqFromName(uci.slice(2, 4));
+    var promo = uci.length > 4 ? uci.charAt(4).toUpperCase() : '';
+    if (from < 0 || to < 0) return null;
+    var legal = genLegal(st);
+    for (var i = 0; i < legal.length; i++) {
+      var m = legal[i];
+      var mp = m.promo ? m.promo.toUpperCase() : '';
+      if (m.from === from && m.to === to && mp === promo) return m;
+    }
+    return null;
+  }
+
+  function stockfishCandidates() {
+    var out = [];
+    function add(u) { if (u && out.indexOf(u) < 0) out.push(u); }
+    try {
+      if (SCRIPT_SRC) {
+        var u = new URL(SCRIPT_SRC, location.href);
+        var file = u.pathname.split('/').pop() || '';
+        var dir = u.pathname.slice(0, u.pathname.length - file.length);
+        var isSokchoBundle = file.indexOf('sokcho') === 0;
+        add(dir + (isSokchoBundle ? 'sokcho-stockfish.js' : 'stockfish.js'));
+        add(dir + (isSokchoBundle ? 'stockfish.js' : 'sokcho-stockfish.js'));
+      }
+    } catch (e) { /* ignore URL errors */ }
+    add('sokcho-stockfish.js');
+    add('stockfish.js');
+    return out;
+  }
+
+  var sf = {
+    state: 'idle',        // idle | loading | ready | failed
+    worker: null,
+    version: '',
+    lastDepth: 0,
+    readyPromise: null,
+    current: null,        // active search request
+    queue: null,          // next search request waiting for bestmove/stop
+    probeIdx: 0,
+    initTimer: null
+  };
+  var SF_UCI_TIMEOUT = 10000;
+
+  function updateEngineBadge() {
+    var el = $id('chessEngineStatus');
+    if (!el) return;
+    if (sf.state === 'idle') { el.hidden = true; return; }
+    el.hidden = false;
+    el.setAttribute('data-engine-state', sf.state);
+    if (sf.state === 'loading') {
+      el.textContent = '⚡ Stockfish 준비 중...';
+      el.className = 'chess-engine-badge is-loading';
+    } else if (sf.state === 'ready') {
+      el.textContent = '⚡ Stockfish 엔진 활성';
+      el.className = 'chess-engine-badge is-ready';
+      el.title = sf.version ? (sf.version + ' · Web Worker에서 실행 중') : 'Web Worker 엔진';
+    } else {
+      el.textContent = '내장 AI 모드';
+      el.className = 'chess-engine-badge is-fallback';
+      el.title = 'Stockfish를 불러오지 못해 내장 AI 엔진으로 둬요';
+    }
+  }
+
+  function sfHandleLine(line) {
+    if (!line) return;
+    if (line.indexOf('id name ') === 0) {
+      sf.version = line.slice(8).trim();
+      return;
+    }
+    if (line.indexOf('info ') === 0) {
+      var dm = /\bdepth (\d+)/.exec(line);
+      if (dm) sf.lastDepth = Number(dm[1]);
+      return;
+    }
+    if (line.indexOf('bestmove') === 0) {
+      var parts = line.split(/\s+/);
+      var best = parts[1] || '';
+      var cur = sf.current;
+      sf.current = null;
+      if (cur) {
+        if (cur.timer) { clearTimeout(cur.timer); cur.timer = null; }
+        if (!cur.canceled && cur.cb) {
+          var cb = cur.cb; cur.cb = null;
+          cb(best === '(none)' ? '' : best);
+        }
+      }
+      if (sf.queue) {
+        var q = sf.queue; sf.queue = null;
+        sfBeginSearch(q);
+      }
+    }
+  }
+
+  function sfHandleMessage(e) {
+    var data = e && e.data;
+    var text = '';
+    if (typeof data === 'string') text = data;
+    else if (data && typeof data === 'object') text = String(data.data != null ? data.data : data);
+    else text = String(data);
+    var lines = text.split(/[\r\n]+/);
+    for (var i = 0; i < lines.length; i++) sfHandleLine(lines[i]);
+  }
+
+  function sfFailCurrent() {
+    var cur = sf.current;
+    sf.current = null;
+    if (cur) {
+      if (cur.timer) { clearTimeout(cur.timer); cur.timer = null; }
+      if (!cur.canceled && cur.cb) {
+        var cb = cur.cb; cur.cb = null;
+        cb(null);
+      }
+    }
+    var q = sf.queue;
+    sf.queue = null;
+    if (q && !q.canceled && q.cb) { var qcb = q.cb; q.cb = null; qcb(null); }
+  }
+
+  function sfMarkFailed(worker) {
+    if (worker && sf.worker !== worker) return;
+    if (sf.state === 'failed') return;
+    sf.state = 'failed';
+    if (sf.initTimer) { clearTimeout(sf.initTimer); sf.initTimer = null; }
+    try { if (sf.worker) sf.worker.terminate(); } catch (e) { /* ignore */ }
+    sf.worker = null;
+    sfFailCurrent();
+    updateEngineBadge();
+  }
+
+  function sfBootWorker() {
+    return new Promise(function (resolve) {
+      var cands = stockfishCandidates();
+      if (sf.probeIdx >= cands.length) { sf.state = 'failed'; updateEngineBadge(); resolve(false); return; }
+      var url = cands[sf.probeIdx++];
+      var worker;
+      try {
+        worker = new Worker(url);
+      } catch (e) {
+        resolve(sfBootWorker());
+        return;
+      }
+      sf.worker = worker;
+      var gotUci = false, gotReady = false, settled = false;
+      var startedAt = nowMs();
+      var finish = function (ok, tryNext) {
+        if (settled) return;
+        settled = true;
+        if (sf.initTimer) { clearTimeout(sf.initTimer); sf.initTimer = null; }
+        if (ok) {
+          sf.state = 'ready';
+          try { worker.postMessage('setoption name Hash value 16'); } catch (e2) { /* ignore */ }
+          updateEngineBadge();
+          resolve(true);
+        } else {
+          try { worker.terminate(); } catch (e3) { /* ignore */ }
+          if (sf.worker === worker) sf.worker = null;
+          // Fast failures (bad URL / throw) move on to the next candidate path;
+          // a full 10s timeout means the engine itself is unusable -> fallback.
+          if (tryNext !== false && sf.probeIdx < stockfishCandidates().length) {
+            sfBootWorker().then(resolve);
+          } else {
+            sf.state = 'failed';
+            updateEngineBadge();
+            resolve(false);
+          }
+        }
+      };
+      worker.onmessage = function (e) {
+        var data = e && e.data;
+        var text = typeof data === 'string' ? data : (data && typeof data === 'object' && data.data != null ? String(data.data) : String(data));
+        if (!gotUci && text.indexOf('id name ') >= 0) {
+          var m = /id name ([^\r\n]+)/.exec(text);
+          if (m) sf.version = m[1].trim();
+        }
+        if (!gotUci && text.indexOf('uciok') >= 0) {
+          gotUci = true;
+          try { worker.postMessage('isready'); } catch (e4) { finish(false, true); return; }
+          if (sf.initTimer) clearTimeout(sf.initTimer);
+          sf.initTimer = setTimeout(function () { if (!gotReady) finish(false, false); }, SF_UCI_TIMEOUT);
+          return;
+        }
+        if (gotUci && !gotReady && text.indexOf('readyok') >= 0) {
+          gotReady = true;
+          finish(true);
+          return;
+        }
+        if (gotReady) sfHandleMessage(e);
+      };
+      worker.onerror = function () { finish(false, (nowMs() - startedAt) < 1500); };
+      worker.onmessageerror = function () { finish(false, true); };
+      sf.initTimer = setTimeout(function () { if (!gotUci) finish(false, false); }, SF_UCI_TIMEOUT);
+      try { worker.postMessage('uci'); } catch (e5) { finish(false, true); }
+    });
+  }
+
+  function ensureStockfish() {
+    if (sf.state === 'ready') return Promise.resolve(true);
+    if (sf.state === 'failed') return Promise.resolve(false);
+    if (sf.readyPromise) return sf.readyPromise;
+    sf.state = 'loading';
+    updateEngineBadge();
+    sf.readyPromise = sfBootWorker().then(function (ok) {
+      sf.readyPromise = null;
+      return ok;
+    });
+    return sf.readyPromise;
+  }
+
+  function sfBeginSearch(req) {
+    if (sf.state !== 'ready' || !sf.worker) {
+      if (req.cb) { var c = req.cb; req.cb = null; c(null); }
+      return;
+    }
+    sf.current = req;
+    req.canceled = false;
+    var cfg = req.cfg || stockfishLevelConfig(req.level);
+    sf.lastDepth = 0;
+    try {
+      sf.worker.postMessage('setoption name Skill Level value ' + cfg.skill);
+      sf.worker.postMessage('setoption name UCI_LimitStrength value ' + (cfg.limitStrength ? 'true' : 'false'));
+      sf.worker.postMessage('position fen ' + (req.fen || buildFEN(chess.st)));
+      var go = cfg.depth > 0
+        ? ('go depth ' + cfg.depth + ' movetime ' + cfg.movetime)
+        : ('go movetime ' + cfg.movetime);
+      sf.worker.postMessage(go);
+    } catch (e) {
+      sf.current = null;
+      if (req.cb) { var cb2 = req.cb; req.cb = null; cb2(null); }
+      return;
+    }
+    var guard = cfg.movetime + 8000;
+    req.timer = setTimeout(function () {
+      if (sf.current !== req) return;
+      req.canceled = true;
+      req.timer = null;
+      try { if (sf.worker) sf.worker.postMessage('stop'); } catch (e2) { /* ignore */ }
+      if (req.cb) { var cb3 = req.cb; req.cb = null; cb3(null); }
+    }, guard);
+  }
+
+  function sfRequestSearch(req) {
+    if (sf.state !== 'ready' || !sf.worker) {
+      if (req.cb) { var c = req.cb; req.cb = null; c(null); }
+      return;
+    }
+    if (sf.current) {
+      // Stop the in-flight search first; the new request starts when its bestmove arrives.
+      if (!sf.current.canceled) {
+        sf.current.canceled = true;
+        if (sf.current.timer) { clearTimeout(sf.current.timer); sf.current.timer = null; }
+        try { sf.worker.postMessage('stop'); } catch (e) { /* ignore */ }
+      }
+      if (sf.queue && sf.queue.cb) { var qc = sf.queue.cb; sf.queue.cb = null; qc(null); }
+      sf.queue = req;
+      return;
+    }
+    sfBeginSearch(req);
+  }
+
+  function cancelStockfishSearch() {
+    if (sf.queue) {
+      if (sf.queue.cb) { var qc = sf.queue.cb; sf.queue.cb = null; qc(null); }
+      sf.queue = null;
+    }
+    if (sf.current) {
+      sf.current.canceled = true;
+      if (sf.current.timer) { clearTimeout(sf.current.timer); sf.current.timer = null; }
+      if (sf.worker && sf.state === 'ready') {
+        try { sf.worker.postMessage('stop'); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+
+  // Direct test/debug helper: search any FEN at a given level with real Stockfish
+  function stockfishSearchFEN(fen, level) {
+    return ensureStockfish().then(function (ok) {
+      if (!ok) return null;
+      return new Promise(function (resolve) {
+        var t0 = nowMs();
+        var cfg = stockfishLevelConfig(level);
+        sfRequestSearch({
+          fen: fen, level: cfg.lv, cfg: cfg, cb: function (uci) {
+            if (!uci) { resolve(null); return; }
+            resolve({
+              move: uci,
+              ms: Math.round(nowMs() - t0),
+              depth: sf.lastDepth,
+              level: cfg.lv,
+              skill: cfg.skill,
+              movetime: cfg.movetime,
+              version: sf.version
+            });
+          }
+        });
+      });
+    });
+  }
+
+  // ============================================================
   // CHESS UI
   // ============================================================
   var PIECE_SHAPES = {
     P: '<circle cx="22.5" cy="13" r="5.5"/><path d="M18 19h9c-.3 3.6 1.2 7.6 3.5 11H14.5c2.3-3.4 3.8-7.4 3.5-11z"/><rect x="10" y="31" width="25" height="7" rx="2.2"/>',
     R: '<path d="M10 10h5v4h4v-4h7v4h4v-4h5v10l-3 2.5V31l4 3v5H9v-5l4-3V22.5L10 20z"/>',
-    N: '<path d="M13.5 31.5V25.5C10.5 24.5 7.8 22.2 7 19.5l2.8-7.2 2 5.2 3.7-5.2c1.6-1.8 3.8-2.8 6.2-2.8 5.8 0 9.8 4.6 10.3 10.7.4 4.8-1.5 8.6-2.6 12.3z"/><rect x="10.5" y="31.5" width="25" height="7" rx="2.2"/>',
+    N: '<path d="M22 9.6c9.6 1 15 7.4 13.4 22.2H15.6c0-8.6 9.4-6.2 7.4-20.6"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/><path d="M25.4 12.6c1.9 1.4 3.3 3.4 4.1 5.7M29.2 17.8c1.4 1.7 2.5 3.7 3.1 6.1M32.2 24.4c.5 1.8.8 3.7.9 5.8" fill="none"/>__KNIGHT_DETAIL__<rect x="10" y="31.6" width="25.6" height="6.9" rx="2.2"/>',
     B: '<circle cx="22.5" cy="7.5" r="2.6"/><path d="M22.5 11C28 15 31 19.5 31 24c0 3.5-3.5 5.5-8.5 5.5S14 27.5 14 24c0-4.5 3-9 8.5-13z"/><path d="M22.5 15.5v9M18.5 20.5h8" fill="none"/><rect x="12" y="29.5" width="21" height="3.6" rx="1.5"/><path d="M10.5 33.2h24l2 5.8H8.5z"/>',
     Q: '<circle cx="8.5" cy="14.5" r="3"/><circle cx="16" cy="9.5" r="3"/><circle cx="22.5" cy="7" r="3.3"/><circle cx="29" cy="9.5" r="3"/><circle cx="36.5" cy="14.5" r="3"/><path d="M8.5 15.5l4.2 13h19.6l4.2-13-7.2 5.6-6.8-9.6-6.8 9.6z"/><rect x="11.5" y="29" width="22" height="3.6" rx="1.5"/><path d="M10.5 33h24l2 5.8H8.5z"/>',
     K: '<path d="M22.5 3.5v9M18 6.5h9" fill="none" stroke-width="2.8"/><path d="M12 29.5c0-4.2 2.2-7.2 5.3-9.2L15 15.5l4.8 3.4L22.5 12l2.7 6.9 4.8-3.4-2.3 4.8c3.1 2 5.3 5 5.3 9.2z"/><rect x="11.5" y="29.5" width="22" height="3.6" rx="1.5"/><path d="M10.5 33.5h24l2 5.5H8.5z"/>'
@@ -1326,7 +1706,9 @@
     var sw = white ? '1.6' : '1.4';
     var shape = PIECE_SHAPES[up] || '';
     if (up === 'N') {
-      shape = shape.replace('z"/>', 'z"/><circle cx="18.4" cy="15" r="1.25" fill="' + stroke + '" stroke="none"/>');
+      shape = shape.replace('__KNIGHT_DETAIL__',
+        '<ellipse cx="14.7" cy="15.6" rx="0.85" ry="1.55" transform="rotate(30 14.7 15.6)" fill="' + stroke + '" stroke="none"/>' +
+        '<circle cx="8.9" cy="24.9" r="0.8" fill="' + stroke + '" stroke="none"/>');
     }
     var svg = '<svg class="chess-piece" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round" stroke-linecap="round">' + shape + '</svg>';
     pieceSvgCache[piece] = svg;
@@ -1394,6 +1776,7 @@
   function startNewChessGame(silent) {
     chess.gameToken++;
     if (chess.aiTimer) { clearTimeout(chess.aiTimer); chess.aiTimer = null; }
+    cancelStockfishSearch();
     chess.aiThinking = false;
     chess.st = initialState();
     chess.history = [];
@@ -1532,6 +1915,37 @@
     if (chess.mode === 'ai' && chess.st.turn === chess.aiColor && !chess.gameOver) scheduleAIMove();
   }
 
+  function finishAIMove(token, mv, elapsed) {
+    if (token !== chess.gameToken) return;
+    var finish = function () {
+      if (token !== chess.gameToken) return;
+      chess.aiTimer = null;
+      chess.aiThinking = false;
+      if (!mv) { chess.gameOver = evaluateGameStatus(chess.st) || { result: 'draw', reason: 'stalemate' }; renderChessAll(); return; }
+      applyChessMove(mv, true);
+    };
+    var minWait = 260;
+    if (elapsed < minWait) chess.aiTimer = setTimeout(finish, minWait - elapsed);
+    else finish();
+  }
+
+  // Silent fallback: existing built-in JS minimax engine
+  function fallbackAIMove(token, startedAt) {
+    if (token !== chess.gameToken) return;
+    chess.aiTimer = setTimeout(function () {
+      if (token !== chess.gameToken) return;
+      chess.aiTimer = null;
+      var t0 = nowMs();
+      var mv = null;
+      try { mv = chooseAIMove(chess.st, chess.aiLevel); } catch (e) { mv = null; }
+      if (!mv) {
+        try { var all = genLegal(chess.st); mv = all.length ? all[0] : null; } catch (e2) { mv = null; }
+      }
+      var elapsed = (nowMs() - t0) + 40;
+      finishAIMove(token, mv, elapsed);
+    }, 40);
+  }
+
   function scheduleAIMove() {
     if (chess.mode !== 'ai' || chess.gameOver || chess.st.turn !== chess.aiColor) return;
     var token = chess.gameToken;
@@ -1539,26 +1953,43 @@
     chess.selected = -1;
     chess.legal = [];
     renderChessAll();
-    chess.aiTimer = setTimeout(function () {
-      if (token !== chess.gameToken) return;
-      var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-      var mv = null;
-      try { mv = chooseAIMove(chess.st, chess.aiLevel); } catch (e) { mv = null; }
-      if (!mv) {
-        try { var all = genLegal(chess.st); mv = all.length ? all[0] : null; } catch (e2) { mv = null; }
-      }
-      var now = (window.performance && performance.now) ? performance.now() : Date.now();
-      var elapsed = now - t0;
-      var finish = function () {
-        if (token !== chess.gameToken) return;
-        chess.aiThinking = false;
-        if (!mv) { chess.gameOver = evaluateGameStatus(chess.st) || { result: 'draw', reason: 'stalemate' }; renderChessAll(); return; }
-        applyChessMove(mv, true);
-      };
-      var minWait = 260;
-      if (elapsed < minWait) chess.aiTimer = setTimeout(finish, minWait - elapsed);
-      else finish();
-    }, 40);
+    cancelStockfishSearch();
+    var startedAt = nowMs();
+    ensureStockfish().then(function (ok) {
+      if (token !== chess.gameToken || !chess.aiThinking) return;
+      if (!ok || sf.state !== 'ready') { fallbackAIMove(token, startedAt); return; }
+      var cfg = stockfishLevelConfig(chess.aiLevel);
+      sfRequestSearch({
+        fen: buildFEN(chess.st),
+        level: cfg.lv,
+        cfg: cfg,
+        cb: function (uci) {
+          if (token !== chess.gameToken) return;
+          var mv = null;
+          if (uci) {
+            try { mv = uciToLegalMove(chess.st, uci); } catch (e) { mv = null; }
+          }
+          if (!mv) { fallbackAIMove(token, startedAt); return; }
+          finishAIMove(token, mv, nowMs() - startedAt);
+        }
+      });
+    }).catch(function () {
+      if (token === chess.gameToken) fallbackAIMove(token, startedAt);
+    });
+  }
+
+  function onAILevelChanged() {
+    if (chess.mode === 'ai' && chess.aiThinking && !chess.gameOver && chess.st.turn === chess.aiColor) {
+      // Level changed mid-thought: stop the in-flight search and think again at the new level.
+      chess.gameToken++;
+      if (chess.aiTimer) { clearTimeout(chess.aiTimer); chess.aiTimer = null; }
+      chess.aiThinking = false;
+      cancelStockfishSearch();
+      scheduleAIMove();
+      return;
+    }
+    renderChessPanels();
+    renderChessStatus();
   }
 
   function handleChessSquare(sq) {
@@ -1678,7 +2109,8 @@
       else text = '🤝 무승부';
     } else if (chess.aiThinking) {
       el.classList.add('is-thinking');
-      text = '🤖 AI(Lv ' + chess.aiLevel + ' · ' + levelConfig(chess.aiLevel).tier + ') 생각 중...';
+      var engTag = (sf.state === 'ready' && chess.mode === 'ai') ? '⚡ Stockfish' : '🤖 AI';
+      text = engTag + '(Lv ' + chess.aiLevel + ' · ' + levelConfig(chess.aiLevel).tier + ') 생각 중...';
     } else {
       var chk = isInCheck(st, st.turn);
       if (chk) el.classList.add('is-check');
@@ -1843,8 +2275,7 @@
         chess.aiLevel = clamp(lv, 1, 20);
         data.chess.prefs.aiLevel = chess.aiLevel;
         saveData();
-        renderChessPanels();
-        renderChessStatus();
+        onAILevelChanged();
         return;
       }
       var sideBtn = e.target.closest('[data-chess-side]');
@@ -1903,8 +2334,7 @@
         chess.aiLevel = clamp(Math.round(Number(rng.value) || 1), 1, 20);
         data.chess.prefs.aiLevel = chess.aiLevel;
         saveData();
-        renderChessPanels();
-        renderChessStatus();
+        onAILevelChanged();
       });
     }
     function bindPlayerSelect(sel, key) {
@@ -1939,7 +2369,21 @@
       });
     }
     chess.initialized = true;
+    updateEngineBadge();
     startNewChessGame(true);
+    // Lazy-load Stockfish only when the Chess section is about to enter view
+    try {
+      if (typeof IntersectionObserver === 'function') {
+        var io = new IntersectionObserver(function (entries) {
+          for (var k = 0; k < entries.length; k++) {
+            if (entries[k].isIntersecting) { io.disconnect(); ensureStockfish(); break; }
+          }
+        }, { rootMargin: '400px 0px' });
+        io.observe(sec);
+      } else if (typeof window.addEventListener === 'function') {
+        window.addEventListener('load', function () { setTimeout(function () { ensureStockfish(); }, 600); });
+      }
+    } catch (eIo) { /* lazy init is optional */ }
   }
 
   // Expose for debugging / verification
@@ -1952,7 +2396,17 @@
       makeMove: makeMove, undoMove: undoMove, isAttacked: isAttacked, isInCheck: isInCheck,
       findKing: findKing, toSAN: toSAN, positionKey: positionKey, perft: perft,
       evaluateWhite: evaluateWhite, levelConfig: levelConfig, chooseAIMove: chooseAIMove,
-      sqName: sqName, insufficientMaterial: insufficientMaterial
+      sqName: sqName, insufficientMaterial: insufficientMaterial, buildFEN: buildFEN,
+      uciToLegalMove: uciToLegalMove, stockfishLevelConfig: stockfishLevelConfig
+    },
+    stockfish: {
+      status: function () { return sf.state; },
+      version: function () { return sf.version; },
+      ensure: ensureStockfish,
+      fen: function () { return buildFEN(chess.st); },
+      configForLevel: stockfishLevelConfig,
+      cancel: cancelStockfishSearch,
+      searchFEN: stockfishSearchFEN
     },
     startNewChessGame: startNewChessGame,
     pickQuizQuestions: pickQuizQuestions

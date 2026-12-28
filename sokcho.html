@@ -492,6 +492,12 @@ a { color: inherit; }
 .chess-status.is-check { background: var(--coral-soft); border-color: #E9B5A2; color: #9E3820; }
 .chess-status.is-thinking { background: var(--sea-soft); border-color: #BCD5E2; color: var(--sea-deep); }
 .chess-status.is-over { background: var(--gold-soft); border-color: #E8CF93; color: #7A5310; }
+.chess-engine-row { display: flex; justify-content: flex-end; margin: -2px 0 6px; }
+.chess-engine-badge { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-sans); font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-3); }
+.chess-engine-badge[hidden] { display: none; }
+.chess-engine-badge.is-loading { background: var(--gold-soft); border-color: #E8CF93; color: #7A5310; }
+.chess-engine-badge.is-ready { background: var(--sea-soft); border-color: #BCD5E2; color: var(--sea-deep); }
+.chess-engine-badge.is-fallback { background: var(--paper-2); border-color: var(--line); color: var(--ink-2); }
 .chess-board-wrap { position: relative; width: 100%; max-width: 326px; margin: 0 auto 8px; }
 @media (min-width: 560px) { .chess-board-wrap { max-width: 376px; } }
 .chess-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: 1fr; width: 100%; aspect-ratio: 1 / 1; border-radius: 11px; overflow: hidden; box-shadow: 0 3px 10px rgba(90, 60, 30, .22), 0 0 0 3px #8C6239; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -955,6 +961,7 @@ a { color: inherit; }
       <label class="chess-check-line"><input type="checkbox" id="chessFlipTurn"> 차례가 바뀔 때마다 보드 돌리기</label>
       <div class="chess-family-record" id="chessFamilyRecord"></div>
     </div>
+    <div class="chess-engine-row"><span class="chess-engine-badge" id="chessEngineStatus" hidden>⚡ Stockfish 준비 중...</span></div>
     <div class="chess-status" id="chessStatus">⚪ 백 차례</div>
     <div class="chess-board-wrap" id="chessBoardWrap">
       <div class="chess-board" id="chessBoard" aria-label="체스 보드"></div>
