@@ -956,6 +956,32 @@ a { color: inherit; }
     toast._t = setTimeout(() => el.classList.remove('show'), 2100);
   }
   function defaultItem(id) { return DEFAULT_ITEMS.find(x => x.id === id); }
+  const REVIEW_QUERY = {
+    'd1-2': '르컬렉티브 속초중앙',
+    'd1-3': '속초중앙시장',
+    'd1-4': '속초 카센',
+    'd1-5': '르컬렉티브 속초중앙',
+    'd1-6': '속초아이 대관람차',
+    'd1-7': '속초 도천 짚불구이 본점',
+    'd1-8': '속초 칠성조선소',
+    'd1-9': '',
+    'd2-1': '속초 코에오',
+    'd2-2': '속초 아바이마을 갯배',
+    'd2-3': '속초 카페 셜터',
+    'd2-4': '속초 승진호 홍게 무한리필',
+    'd2-5': '속초 뮤지엄엑스',
+    'd2-6': '속초 국립산악박물관',
+    'd2-7': '청초수물회 속초본점',
+    'd2-8': '빛의 바다 속초',
+    'd2-9': '속초해수욕장',
+    'd3-1': '',
+    'd3-2': '',
+    'd3-3': '속초 동명동 감자옹심이',
+    'd3-4': '설악젤라또',
+    'd3-5': '',
+    'd3-6': '설악케이블카',
+    'd3-7': '척산온천휴양촌'
+  };
   function cleanPlaceQuery(raw) {
     let s = String(raw || '')
       .replace(/\([^)]*\)/g, ' ')
@@ -965,19 +991,21 @@ a { color: inherit; }
     if (!s) return '';
     return s.indexOf('속초') >= 0 || s.indexOf('설악') >= 0 || s.indexOf('동명') >= 0 || s.indexOf('청초') >= 0 || s.indexOf('아바이') >= 0 || s.indexOf('척산') >= 0 ? s : ('속초 ' + s);
   }
+  function naverMobileUrl(q) {
+    return q ? ('https://m.map.naver.com/search?query=' + encodeURIComponent(q)) : '';
+  }
   function reviewLinkFor(it) {
     if (!it) return '';
     if (it.reviewUrl) return it.reviewUrl;
+    if (Object.prototype.hasOwnProperty.call(REVIEW_QUERY, it.id)) return naverMobileUrl(REVIEW_QUERY[it.id]);
     const t = String(it.title || '');
     if (/서울\s*출발|체크아웃|귀가|숙소\s*휴식|이동/.test(t)) return '';
-    const src = (it.place && !/강원\s*속초|도보|약\s*\d+|자차/.test(it.place)) ? it.place : t;
-    const q = cleanPlaceQuery(src);
-    if (!q || q === '속초') return '';
-    return 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+    const q = cleanPlaceQuery(t);
+    return (q && q !== '속초') ? naverMobileUrl(q) : '';
   }
   function hotReviewLink(name) {
     const q = cleanPlaceQuery(String(name || '').replace(/^[^\p{L}\p{N}]+/u, ''));
-    return q ? ('https://map.naver.com/p/search/' + encodeURIComponent(q)) : '';
+    return naverMobileUrl(q);
   }
 
   function renderDay(day) {
