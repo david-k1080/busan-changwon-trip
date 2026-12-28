@@ -231,6 +231,38 @@ a { color: inherit; }
 .rev-link:active { transform: scale(0.98); background: #E3EFF3; }
 .hot-actions { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 .hot-actions .rev-link { margin: 0; padding: 4px 9px; font-size: 11px; }
+/* ===== Wishlist / Packing ===== */
+.pack-cat { font-size: 11.5px; font-weight: 700; color: var(--sea-deep); margin: 12px 0 6px; padding-left: 2px; }
+.pack-cat:first-of-type { margin-top: 2px; }
+.pack-add-row { display: flex; gap: 6px; margin-top: 10px; }
+.pack-add-row input { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; background: #FFFEFC; color: var(--ink); font-family: inherit; }
+.pack-add-row button { border: none; border-radius: 10px; background: var(--sea-deep); color: #fff; font-weight: 700; font-size: 12.5px; padding: 0 13px; white-space: nowrap; }
+.pack-del { border: none; background: none; color: var(--ink-3); font-size: 12px; padding: 2px 4px; margin-left: auto; }
+.wish-form { display: flex; flex-direction: column; gap: 7px; background: #FBF7F1; border: 1.5px dashed #DECBB2; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.wish-form input, .wish-form select, .wish-form textarea { width: 100%; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; background: #FFFEFC; color: var(--ink); font-family: inherit; }
+.wish-form textarea { min-height: 54px; resize: vertical; }
+.wish-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.wish-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+.wish-btn { border: none; border-radius: 10px; padding: 9px 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.wish-btn.primary { background: var(--coral); color: #fff; }
+.wish-btn.send { background: var(--sea-deep); color: #fff; }
+.wish-btn.soft { background: var(--ribbon-bg); border: 1.5px solid var(--ribbon-edge); color: var(--ink); width: 100%; margin-top: 6px; }
+.wish-import { margin-top: 8px; display: none; flex-direction: column; gap: 6px; }
+.wish-import.open { display: flex; }
+.wish-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.wish-card { background: #FFFDF9; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.wish-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.wish-who { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
+.wish-name { font-family: var(--font-serif); font-size: 15px; color: var(--ink); margin-top: 4px; }
+.wish-cmt { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; white-space: pre-wrap; }
+.wish-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.wish-empty { text-align: center; font-size: 12.5px; color: var(--ink-3); padding: 12px 6px; border: 1px dashed var(--line); border-radius: 12px; }
+.react-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.react-btn { display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid var(--line); background: #FFFDF9; color: var(--ink-2); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .08s ease, background .12s ease; user-select: none; -webkit-tap-highlight-color: transparent; }
+.react-btn:active { transform: scale(1.12); }
+.react-btn.up:active { background: #E9F6EE; border-color: #7BB994; color: #266A43; }
+.react-btn.down:active { background: #FCECE8; border-color: #E3A08E; color: #9C3A24; }
+.react-btn b { font-variant-numeric: tabular-nums; font-size: 12px; }
 
 /* ===== Votes & Comments ===== */
 .vote-wrap { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
@@ -695,6 +727,50 @@ a { color: inherit; }
     </div>
   </section>
 
+  <!-- ============ PACKING CHECKLIST ============ -->
+  <section class="sheet-card" id="packing">
+    <div class="sum-head">
+      <span class="sum-title">🧳 가족 여행 준비물 체크리스트</span>
+      <span class="sum-badge" id="packBadge">0/0</span>
+    </div>
+    <div id="packGroups"></div>
+    <div class="pack-add-row">
+      <input id="packNewInput" type="text" placeholder="추가할 준비물 입력 (예: 손난로, 간식)">
+      <button id="packNewBtn" type="button">+ 추가</button>
+    </div>
+  </section>
+
+  <!-- ============ WISHLIST / RECOMMEND ============ -->
+  <section class="sheet-card" id="wishlist">
+    <div class="sum-head">
+      <span class="sum-title">💌 이런 곳에 가고 싶어요</span>
+      <span class="sum-badge">주인장에게 추천하기</span>
+    </div>
+    <div class="wish-form">
+      <div class="wish-two">
+        <select id="wishWho">
+          <option value="아라">👩 아라</option>
+          <option value="온유">🧒 온유</option>
+          <option value="보성">👨 보성</option>
+        </select>
+        <input id="wishWhen" type="text" placeholder="희망 시간 (예: 2일차 오후)">
+      </div>
+      <input id="wishPlace" type="text" placeholder="가고 싶은 장소명 * (예: 원강희제과점)">
+      <input id="wishLink" type="url" placeholder="참고 링크 (선택 · 인스타/블로그/지도 URL)">
+      <textarea id="wishComment" placeholder="코멘트 (예: 여기 쫄식빵 꼭 먹고 싶어요!)"></textarea>
+      <div class="wish-btns">
+        <button class="wish-btn primary" id="btnWishAdd" type="button">+ 추천 목록에 올리기</button>
+        <button class="wish-btn send" id="btnWishSend" type="button">📤 주인장에게 보내기</button>
+      </div>
+      <button class="wish-btn soft" id="btnWishImportToggle" type="button">📥 가족이 보낸 추천 링크·문구 불러오기</button>
+      <div class="wish-import" id="wishImportBox">
+        <textarea id="wishImportText" placeholder="카톡으로 받은 추천 링크 또는 문구를 붙여넣고 아래 버튼을 눌러 주세요."></textarea>
+        <button class="wish-btn send" id="btnWishImport" type="button">추천 목록에 불러오기</button>
+      </div>
+    </div>
+    <div class="wish-list" id="wishList"></div>
+  </section>
+
   <!-- Footer -->
   <div class="footer-note">
     수정한 일정·투표·코멘트·체크는 이 기기에 자동 저장돼요. <strong>🔗 공유</strong> 버튼으로 현재 페이지 주소를 복사해 가족에게 보내세요.
@@ -930,15 +1006,53 @@ a { color: inherit; }
     { name: '속초시립박물관', desc: '겨울 입장 마감 16:00 (17:00 종료)', day: 2, place: '속초시립박물관', note: '겨울 입장 마감 16:00, 17:00 종료.' }
   ];
 
+  const DEFAULT_PACKING = [
+    { id: 'p1', cat: '🧥 의류·방한', text: '두꺼운 패딩 · 히트텍(내복) · 기모 바지' },
+    { id: 'p2', cat: '🧥 의류·방한', text: '장갑 · 목도리 · 비니/모자 (온유 여분 장갑까지)' },
+    { id: 'p3', cat: '🧥 의류·방한', text: '핫팩 넉넉히 (설악케이블카·빛의 바다 필수!)' },
+    { id: 'p4', cat: '🧥 의류·방한', text: '여분 양말 · 잠옷 · 편한 방한 신발' },
+    { id: 'p5', cat: '♨️ 온천·세면', text: '칫솔 · 치약 · 클렌징 · 개인 세면도구' },
+    { id: 'p6', cat: '♨️ 온천·세면', text: '보습 로션 · 립밤 · 핸드크림 (바닷바람 건조 대비)' },
+    { id: 'p7', cat: '♨️ 온천·세면', text: '여분 속옷 · 젖은 옷 담을 지퍼백/비닐' },
+    { id: 'p8', cat: '🧒 온유·디지털', text: '온유 간식 · 물통 · 간단한 놀이템' },
+    { id: 'p9', cat: '🧒 온유·디지털', text: '휴대폰 충전기 · 멀티탭 · 보조배터리' },
+    { id: 'p10', cat: '🧒 온유·디지털', text: '어린이 확인 서류/학생증 (초등 할인 확인용)' },
+    { id: 'p11', cat: '🚙 차량·필수', text: '신분증 · 신용카드 (갯배는 신용카드 전용!)' },
+    { id: 'p12', cat: '🚙 차량·필수', text: '상비약 (멀미약 · 해열진통제 · 밴드)' },
+    { id: 'p13', cat: '🚙 차량·필수', text: '물티슈 · 휴지 · 쓰레기봉투 · 차 안 담요' },
+    { id: 'p14', cat: '🚙 차량·필수', text: '아이스박스/보냉백 (중앙시장·홍게·빵 포장용)' }
+  ];
+  function b64e(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64d(str) {
+    let s = str.trim().replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    const bin = atob(s);
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
   function loadState() {
     try {
       const s = localStorage.getItem(STORE_KEY);
       if (s) {
         const p = JSON.parse(s);
-        if (p && Array.isArray(p.items)) return { items: p.items, votes: p.votes || {}, comments: p.comments || {}, checks: p.checks || {} };
+        if (p && Array.isArray(p.items)) return {
+          items: p.items,
+          votes: p.votes || {},
+          comments: p.comments || {},
+          checks: p.checks || {},
+          likes: p.likes || {},
+          packChecks: p.packChecks || {},
+          packCustom: Array.isArray(p.packCustom) ? p.packCustom : [],
+          recs: Array.isArray(p.recs) ? p.recs : []
+        };
       }
     } catch (e) {}
-    return { items: DEFAULT_ITEMS.map(x => JSON.parse(JSON.stringify(x))), votes: {}, comments: {}, checks: {} };
+    return { items: DEFAULT_ITEMS.map(x => JSON.parse(JSON.stringify(x))), votes: {}, comments: {}, checks: {}, likes: {}, packChecks: {}, packCustom: [], recs: [] };
   }
   let state = loadState();
   const openCmts = new Set();
@@ -1042,6 +1156,7 @@ a { color: inherit; }
           ${it.note ? `<p class="c-note">${esc(it.note)}</p>` : ''}
           ${(() => { const ru = reviewLinkFor(it); return ru ? `<a class="rev-link" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">★ 리뷰·지도 ↗</a>` : ''; })()}
           ${proofs.map(p => `<button class="proof-btn" type="button" data-proof="${esc(p.img)}" data-proof-title="${esc(p.title)}">${esc(p.label || '🧾 확인 캡처 보기 ▸')}</button>`).join('')}
+          ${(() => { const lk = state.likes[it.id] || { up: 0, down: 0 }; return `<div class="react-row"><button class="react-btn up" type="button" data-like="${esc(it.id)}" data-dir="up">👍 좋아요 <b>${lk.up || 0}</b></button><button class="react-btn down" type="button" data-like="${esc(it.id)}" data-dir="down">👎 싫어요 <b>${lk.down || 0}</b></button></div>`; })()}
           <div class="vote-wrap">
             <div class="vote-head">
               <span>우리 가족 동의 체크</span>
@@ -1115,7 +1230,77 @@ a { color: inherit; }
     });
   }
 
-  function renderAll() { [1, 2, 3].forEach(renderDay); renderChecks(); }
+  function renderAll() { [1, 2, 3].forEach(renderDay); renderChecks(); renderPacking(); renderWishlist(); }
+
+  function renderPacking() {
+    const box = document.getElementById('packGroups');
+    const badge = document.getElementById('packBadge');
+    if (!box) return;
+    const all = DEFAULT_PACKING.concat(state.packCustom.map(x => ({ id: x.id, cat: '➕ 직접 추가', text: x.text, custom: true })));
+    const done = all.filter(x => !!state.packChecks[x.id]).length;
+    if (badge) badge.textContent = done + '/' + all.length;
+    const cats = [];
+    all.forEach(x => { if (!cats.includes(x.cat)) cats.push(x.cat); });
+    box.innerHTML = cats.map(cat => `
+      <div class="pack-cat">${esc(cat)}</div>
+      <div class="check-list">
+        ${all.filter(x => x.cat === cat).map(x => `
+          <label class="check-item ${state.packChecks[x.id] ? 'done' : ''}">
+            <input type="checkbox" data-pack="${esc(x.id)}" ${state.packChecks[x.id] ? 'checked' : ''}>
+            <span class="ctext">${esc(x.text)}</span>
+            ${x.custom ? `<button class="pack-del" type="button" data-pack-del="${esc(x.id)}" aria-label="삭제">✕</button>` : ''}
+          </label>`).join('')}
+      </div>`).join('');
+  }
+
+  function renderWishlist() {
+    const box = document.getElementById('wishList');
+    if (!box) return;
+    if (!state.recs.length) {
+      box.innerHTML = `<div class="wish-empty">아직 추천된 장소가 없어요. 위에서 가고 싶은 곳·링크·코멘트를 남겨 주세요!</div>`;
+      return;
+    }
+    box.innerHTML = state.recs.map((r, i) => {
+      const rv = naverMobileUrl(cleanPlaceQuery(r.place));
+      const safeLink = r.link && /^https?:\/\//i.test(r.link) ? r.link : '';
+      return `
+      <div class="wish-card">
+        <div class="wish-top">
+          <span class="wish-who">${esc(r.who || '가족')} 추천${r.when ? ' · ' + esc(r.when) : ''}</span>
+          <button class="pack-del" type="button" data-wish-del="${i}">✕</button>
+        </div>
+        <div class="wish-name">${esc(r.place)}</div>
+        ${r.comment ? `<div class="wish-cmt">${esc(r.comment)}</div>` : ''}
+        <div class="wish-actions">
+          ${rv ? `<a class="rev-link" style="margin:0;" href="${esc(rv)}" target="_blank" rel="noopener noreferrer">★ 리뷰·지도 ↗</a>` : ''}
+          ${safeLink ? `<a class="rev-link" style="margin:0;background:#FFF4EA;border-color:#E7CBB1;color:#8D4B22;" href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">🔗 참고 링크 ↗</a>` : ''}
+          <button class="hot-add" type="button" data-wish-add="${i}">+ 일정에 담기</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function mergeIncomingRecs(list) {
+    if (!Array.isArray(list)) return 0;
+    let added = 0;
+    list.forEach(r => {
+      if (!r || !r.place) return;
+      const dup = state.recs.some(x => x.place === r.place && (x.comment || '') === (r.comment || '') && (x.who || '') === (r.who || ''));
+      if (!dup) {
+        state.recs.unshift({
+          id: r.id || ('r_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)),
+          who: String(r.who || '가족').slice(0, 12),
+          when: String(r.when || '').slice(0, 30),
+          place: String(r.place).slice(0, 80),
+          link: String(r.link || '').slice(0, 300),
+          comment: String(r.comment || '').slice(0, 300)
+        });
+        added++;
+      }
+    });
+    if (added > 0) { save(); renderWishlist(); }
+    return added;
+  }
 
   // ----- global click handlers -----
   document.body.addEventListener('click', e => {
@@ -1192,7 +1377,122 @@ a { color: inherit; }
       if (lab) lab.classList.toggle('done', cb.checked);
       toast(cb.checked ? '체크 완료!' : '체크 해제');
     }
+    const pcb = e.target.closest('[data-pack]');
+    if (pcb) {
+      state.packChecks[pcb.getAttribute('data-pack')] = pcb.checked;
+      save(); renderPacking();
+    }
   });
+
+  // Packing add / delete
+  document.getElementById('packNewBtn').addEventListener('click', () => {
+    const inp = document.getElementById('packNewInput');
+    const txt = inp.value.trim();
+    if (!txt) { toast('준비물을 입력해 주세요'); return; }
+    state.packCustom.push({ id: 'pc_' + Date.now().toString(36), text: txt });
+    inp.value = ''; save(); renderPacking(); toast('준비물 추가 완료!');
+  });
+  document.getElementById('packNewInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('packNewBtn').click();
+  });
+  document.body.addEventListener('click', e => {
+    const lbtn = e.target.closest('[data-like]');
+    if (lbtn) {
+      const id = lbtn.getAttribute('data-like');
+      const dir = lbtn.getAttribute('data-dir');
+      if (!state.likes[id]) state.likes[id] = { up: 0, down: 0 };
+      state.likes[id][dir] = (state.likes[id][dir] || 0) + 1;
+      save();
+      const b = lbtn.querySelector('b');
+      if (b) b.textContent = state.likes[id][dir];
+      return;
+    }
+    const pdel = e.target.closest('[data-pack-del]');
+    if (pdel) {
+      e.preventDefault();
+      const id = pdel.getAttribute('data-pack-del');
+      state.packCustom = state.packCustom.filter(x => x.id !== id);
+      delete state.packChecks[id];
+      save(); renderPacking(); return;
+    }
+    const wdel = e.target.closest('[data-wish-del]');
+    if (wdel) {
+      const idx = Number(wdel.getAttribute('data-wish-del'));
+      state.recs.splice(idx, 1); save(); renderWishlist(); toast('추천 삭제했어요'); return;
+    }
+    const wadd = e.target.closest('[data-wish-add]');
+    if (wadd) {
+      const r = state.recs[Number(wadd.getAttribute('data-wish-add'))];
+      if (!r) return;
+      const dayGuess = /3일|토/.test(r.when || '') ? 3 : (/2일|금/.test(r.when || '') ? 2 : 1);
+      openEdit(null, dayGuess, {
+        title: r.place,
+        place: r.place,
+        note: (r.who ? r.who + ' 추천' : '') + (r.comment ? ' · ' + r.comment : '') + (r.link ? '\n' + r.link : '')
+      }, false);
+    }
+  });
+
+  function readWishForm() {
+    const place = document.getElementById('wishPlace').value.trim();
+    if (!place) return null;
+    return {
+      id: 'r_' + Date.now().toString(36),
+      who: document.getElementById('wishWho').value,
+      when: document.getElementById('wishWhen').value.trim(),
+      place: place,
+      link: document.getElementById('wishLink').value.trim(),
+      comment: document.getElementById('wishComment').value.trim()
+    };
+  }
+  function clearWishForm() {
+    ['wishPlace', 'wishWhen', 'wishLink', 'wishComment'].forEach(id => { document.getElementById(id).value = ''; });
+  }
+  document.getElementById('btnWishAdd').addEventListener('click', () => {
+    const r = readWishForm();
+    if (!r) { toast('가고 싶은 장소명을 입력해 주세요'); return; }
+    state.recs.unshift(r);
+    save(); clearWishForm(); renderWishlist();
+    toast('추천 목록에 올렸어요!');
+  });
+  document.getElementById('btnWishSend').addEventListener('click', async () => {
+    const r = readWishForm();
+    if (r) { state.recs.unshift(r); save(); clearWishForm(); renderWishlist(); }
+    if (!state.recs.length) { toast('보낼 추천 장소를 먼저 입력해 주세요'); return; }
+    const payload = r ? [r] : state.recs.slice(0, 10);
+    const url = location.origin + location.pathname + '?rec=' + b64e(payload) + '#wishlist';
+    const summary = payload.map(x => '• [' + x.who + '] ' + x.place + (x.when ? ' (' + x.when + ')' : '') + (x.comment ? ' — ' + x.comment : '') + (x.link ? '\n  ' + x.link : '')).join('\n');
+    const msg = '[속초 여행 추천]\n' + summary + '\n\n눌러서 바로 보기:\n' + url;
+    const ok = await copyText(msg);
+    toast(ok ? '추천 링크 복사 완료! 카톡으로 보내 주세요' : '복사 실패');
+  });
+  document.getElementById('btnWishImportToggle').addEventListener('click', () => {
+    document.getElementById('wishImportBox').classList.toggle('open');
+  });
+  document.getElementById('btnWishImport').addEventListener('click', () => {
+    const raw = document.getElementById('wishImportText').value.trim();
+    if (!raw) { toast('받은 링크나 문구를 붙여넣어 주세요'); return; }
+    const m = raw.match(/[?&]rec=([A-Za-z0-9\-_]+)/);
+    if (m) {
+      try {
+        const added = mergeIncomingRecs(b64d(m[1]));
+        document.getElementById('wishImportText').value = '';
+        toast(added ? ('추천 ' + added + '건을 불러왔어요!') : '이미 들어 있는 추천이에요');
+        return;
+      } catch (e) {}
+    }
+    toast('추천 링크(?rec=...)를 찾지 못했어요');
+  });
+
+  // Auto-import ?rec=... on load
+  try {
+    const rp = new URLSearchParams(location.search).get('rec');
+    if (rp) {
+      const added = mergeIncomingRecs(b64d(rp));
+      if (added) setTimeout(() => toast('가족 추천 ' + added + '건이 도착했어요!'), 300);
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+    }
+  } catch (e) {}
 
   // ----- edit modal -----
   const editModal = document.getElementById('editModal');
@@ -1309,7 +1609,7 @@ a { color: inherit; }
 
   document.getElementById('btnReset').addEventListener('click', () => {
     openConfirm('초기 일정 복원', '수정·투표·코멘트·체크를 모두 처음 상태로 돌릴까요?', () => {
-      state = { items: DEFAULT_ITEMS.map(x => JSON.parse(JSON.stringify(x))), votes: {}, comments: {}, checks: {} };
+      state = { items: DEFAULT_ITEMS.map(x => JSON.parse(JSON.stringify(x))), votes: {}, comments: {}, checks: {}, likes: {}, packChecks: {}, packCustom: [], recs: [] };
       save(); renderAll(); toast('초기화 완료');
     });
   });
