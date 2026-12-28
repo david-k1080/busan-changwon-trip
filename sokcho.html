@@ -227,6 +227,10 @@ a { color: inherit; }
 .btn-edit { border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; min-height: 30px; flex-shrink: 0; }
 .proof-btn { display: inline-flex; align-items: center; gap: 5px; margin: 8px 6px 0 0; padding: 7px 11px; border-radius: 10px; border: 1.5px solid var(--ribbon-edge); background: var(--ribbon-bg); color: var(--ink); font-family: var(--font-serif); font-size: 12.5px; }
 .proof-btn:active { transform: scale(0.98); }
+.rev-link { display: inline-flex; align-items: center; gap: 4px; margin: 8px 6px 0 0; padding: 5px 10px; border-radius: 999px; border: 1px solid #C6D8DF; background: #F1F7F9; color: var(--sea-deep); font-size: 11.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.rev-link:active { transform: scale(0.98); background: #E3EFF3; }
+.hot-actions { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.hot-actions .rev-link { margin: 0; padding: 4px 9px; font-size: 11px; }
 
 /* ===== Votes & Comments ===== */
 .vote-wrap { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
@@ -375,7 +379,7 @@ a { color: inherit; }
     <div class="hero-chips">
       <span class="chip chip-fam">👨‍👩‍👦 보성 · 아라 · 온유</span>
       <span class="chip chip-time">🕚 1/7(목) 11:00 서울 출발</span>
-      <span class="chip chip-car">🚙 진한 갈색 싼타페</span>
+      <span class="chip chip-car">🚙 자차 이동</span>
       <span class="chip chip-hotel">🏨 르컬렉티브 속초중앙</span>
     </div>
   </header>
@@ -408,7 +412,7 @@ a { color: inherit; }
       <a class="mleg" href="#day1"><b>6</b><span>속초중앙시장<small>1일차 점심 · 필수 코스</small></span></a>
       <a class="mleg" href="#day2"><b>7</b><span>아바이마을 · 갯배<small>1/8 오전 · 초등 300원</small></span></a>
       <a class="mleg" href="#day2"><b>8</b><span>승진호 홍게 무한리필<small>1/8 12:00 고정 · 100분</small></span></a>
-      <a class="mleg p-pine" href="#day1"><b>9</b><span>서울 → 속초<small>1/7 11:00 출발 · 갈색 싼타페</small></span></a>
+      <a class="mleg p-pine" href="#day1"><b>9</b><span>서울 → 속초<small>1/7 11:00 출발 · 자차 이동</small></span></a>
     </div>
   </section>
 
@@ -485,7 +489,7 @@ a { color: inherit; }
   <!-- ============ DAY 1 ============ -->
   <section class="poster-section" id="day1">
     <div class="poster-wrap">
-      <img class="poster-img" src="sokcho-day1.jpg" alt="1일차 수채화 — 진한 갈색 싼타페로 속초에 도착한 보성·아라·온유 가족, 등불 켜진 속초중앙시장">
+      <img class="poster-img" src="sokcho-day1.jpg" alt="1일차 수채화 — 자차로 속초에 도착한 보성·아라·온유 가족, 등불 켜진 속초중앙시장">
       <div class="poster-head">
         <div class="poster-title">1일차 · 서울 → 속초</div>
         <div class="poster-sub">1/7 (목) · 11:00 출발 · 보성 · 아라 · 온유</div>
@@ -493,7 +497,7 @@ a { color: inherit; }
       <div class="poster-fade-bot"></div>
     </div>
     <div class="poster-caption">
-      <span class="pstop hot"><b>1</b>서울 출발 · 갈색 싼타페</span>
+      <span class="pstop hot"><b>1</b>서울 출발 · 자차</span>
       <span class="pstop must"><b>2</b>속초중앙시장</span>
       <span class="pstop"><b>3</b>르컬렉티브 속초중앙</span>
       <span class="pstop"><b>4</b>속초아이 · 청초호</span>
@@ -534,7 +538,7 @@ a { color: inherit; }
   <!-- ============ DAY 3 ============ -->
   <section class="poster-section" id="day3" style="margin-top:18px;">
     <div class="poster-wrap">
-      <img class="poster-img" src="sokcho-day3.jpg" alt="3일차 수채화 — 감자옹심이, 설악케이블카, 온천, 진한 갈색 싼타페로 서울 귀가">
+      <img class="poster-img" src="sokcho-day3.jpg" alt="3일차 수채화 — 감자옹심이, 설악케이블카, 온천, 서울 귀가">
       <div class="poster-head">
         <div class="poster-title">3일차 · 설악 → 서울</div>
         <div class="poster-sub">1/9 (토) · 감자옹심이 10:00 → 케이블카 → 귀가</div>
@@ -621,7 +625,7 @@ a { color: inherit; }
         <span class="brow-tag btag-est">추정</span>
       </div>
       <div class="brow">
-        <div class="brow-name">주유비<small>서울↔속초 약 380km 왕복 · 진한 갈색 싼타페</small></div>
+        <div class="brow-name">주유비<small>서울↔속초 약 380km 왕복 · 자차</small></div>
         <div class="brow-amt">약 60,000원</div>
         <span class="brow-tag btag-est">추정</span>
       </div>
@@ -793,7 +797,7 @@ a { color: inherit; }
   const DEFAULT_ITEMS = [
     // ---------- Day 1 ----------
     { id: 'd1-1', day: 1, start: '11:00', end: '13:20', status: 'fixed', info: '🚙 약 190km · 2시간 20분',
-      title: '서울 출발 → 속초 (진한 갈색 싼타페)',
+      title: '서울 출발 → 속초 (자차)',
       place: '서울 → 서울양양고속도로 → 속초',
       note: '1/7(목) 11:00 출발! 온유 겨울방학 첫 여행.\n중간 휴게소 한 번 짧게 들러 화장실·간식만 챙기기. 출발 전 주유·타이어 공기압 확인.' },
     { id: 'd1-2', day: 1, start: '13:20', end: '14:00', status: 'fixed', info: '🏨 체크인 15:00 · 연박 요청 완료',
@@ -904,7 +908,7 @@ a { color: inherit; }
       place: '속초시 노학동 척산온천',
       note: '실내 사우나 대인 11,000원. ⚠️ 척산족욕공원은 12~1월 겨울 휴장 → 실내 척산온천휴양촌 이용.\n설악동에서 차로 가깝고, 서울 올라가는 길에 들르기 좋아요.' },
     { id: 'd3-8', day: 3, start: '15:00', end: '17:30', status: 'fixed', info: '🚙 약 190km · 2시간 20분',
-      title: '속초 출발 → 서울 귀가 (진한 갈색 싼타페)',
+      title: '속초 출발 → 서울 귀가 (자차)',
       place: '속초 → 서울양양고속도로 → 서울',
       note: '15:00 출발 → 17:20~17:40 서울 도착 예상.\n인제·홍천 방향 토요일 오후 정체 가능 — 출발 전 교통 확인. 안전 운전!\n포장한 감자송편·소금빵 챙기기.' }
   ];
@@ -961,6 +965,29 @@ a { color: inherit; }
     toast._t = setTimeout(() => el.classList.remove('show'), 2100);
   }
   function defaultItem(id) { return DEFAULT_ITEMS.find(x => x.id === id); }
+  function cleanPlaceQuery(raw) {
+    let s = String(raw || '')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/[·•,/+→~]|아점|점심|저녁|아침|간식|카페|야경|체크인|산책|구경|체험|포장|고정|추천|필수|선택/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!s) return '';
+    return s.indexOf('속초') >= 0 || s.indexOf('설악') >= 0 || s.indexOf('동명') >= 0 || s.indexOf('청초') >= 0 || s.indexOf('아바이') >= 0 || s.indexOf('척산') >= 0 ? s : ('속초 ' + s);
+  }
+  function reviewLinkFor(it) {
+    if (!it) return '';
+    if (it.reviewUrl) return it.reviewUrl;
+    const t = String(it.title || '');
+    if (/서울\s*출발|체크아웃|귀가|숙소\s*휴식|이동/.test(t)) return '';
+    const src = (it.place && !/강원\s*속초|도보|약\s*\d+|자차/.test(it.place)) ? it.place : t;
+    const q = cleanPlaceQuery(src);
+    if (!q || q === '속초') return '';
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+  }
+  function hotReviewLink(name) {
+    const q = cleanPlaceQuery(String(name || '').replace(/^[^\p{L}\p{N}]+/u, ''));
+    return q ? ('https://map.naver.com/p/search/' + encodeURIComponent(q)) : '';
+  }
 
   function renderDay(day) {
     const panel = document.getElementById('timeline-' + day);
@@ -994,6 +1021,7 @@ a { color: inherit; }
           </div>
           ${it.place ? `<div class="c-place">📍 ${esc(it.place)}</div>` : ''}
           ${it.note ? `<p class="c-note">${esc(it.note)}</p>` : ''}
+          ${(() => { const ru = reviewLinkFor(it); return ru ? `<a class="rev-link" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">★ 리뷰·지도 ↗</a>` : ''; })()}
           ${proofs.map(p => `<button class="proof-btn" type="button" data-proof="${esc(p.img)}" data-proof-title="${esc(p.title)}">${esc(p.label || '🧾 확인 캡처 보기 ▸')}</button>`).join('')}
           <div class="vote-wrap">
             <div class="vote-head">
@@ -1042,6 +1070,7 @@ a { color: inherit; }
           <div class="hot-name">${esc(h.name)}</div>
           <div class="hot-desc">${esc(h.desc)}</div>
           <div class="hot-meta">${esc(h.meta)}</div>
+          ${(() => { const ru = hotReviewLink(h.name); return ru ? `<div class="hot-actions"><a class="rev-link" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">★ 리뷰·지도 ↗</a></div>` : ''; })()}
         </div>`).join('');
     }
     const mini = document.getElementById('hotMini');
@@ -1051,6 +1080,7 @@ a { color: inherit; }
           <div class="hot-mini-main">
             <div class="hot-mini-name">${esc(h.name)}</div>
             <div class="hot-mini-desc">${esc(h.desc)}</div>
+            ${(() => { const ru = hotReviewLink(h.name); return ru ? `<a class="rev-link" style="margin-top:6px;" href="${esc(ru)}" target="_blank" rel="noopener noreferrer">★ 리뷰·지도 ↗</a>` : ''; })()}
           </div>
           <button class="hot-add" type="button" data-add-mini="${i}">+ 담기</button>
         </div>`).join('');
